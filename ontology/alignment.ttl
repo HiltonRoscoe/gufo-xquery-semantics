@@ -233,7 +233,7 @@ xqsem:VariableDeclaration markup:alignsWith xquery31:VariableDeclaration .
     owl:annotatedSource xqsem:VariableDeclaration ;
     owl:annotatedProperty markup:alignsWith ;
     owl:annotatedTarget xquery31:VariableDeclaration ;
-    rdfs:comment "This owner axiom is false: xquery31:VariableDeclaration says the bound value is one sequence, and that sequence may hold a function item. A 2010 variable value is not a function item. Not a subclass. Not an import." .
+    rdfs:comment "xquery31:VariableDeclaration binds a variable whose value is one sequence. That is the 2010 variable declaration. The modeled edition is XQuery 3.1, 21 March 2017, so the class is not a subclass and the ontology is not imported." .
 
 xqsem:BoundarySpacePolicy markup:alignsWith xquery31:BoundarySpacePolicy .
 [] a owl:Axiom ;

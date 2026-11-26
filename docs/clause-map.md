@@ -48,11 +48,10 @@ These rows are the reference decisions. They are copied into the language-module
 | `xqsem:FunctionDeclaration` | `xquery31:FunctionDeclaration` definition "The function item is the XDM class." A 2010 function declaration does not denote a function item. |
 | `xqsem:CoreValidateExpression` | `xquery31:ValidateExpression` is an XPath 3.1 expression whose value is one sequence that may contain a function item, a map, or an array. A 2010 core validate expression does not. |
 | `xqsem:CoreExtensionExpression` | `xquery31:ExtensionExpression` is an XPath 3.1 expression whose value is one sequence that may contain a function item, a map, or an array. A 2010 core extension expression does not. |
-| `xqsem:VariableDeclaration` | `xquery31:VariableDeclaration` says the bound value is one sequence, and that sequence may hold a function item. A 2010 variable value is not a function item. |
 
 Each row above is also an `rdfs:comment` on the `markup:alignsWith` axiom in `ontology/alignment.ttl`. This table is not the only record.
 
-`xqsem:QueryModule` aligns with `xquery31:Query`, `xqsem:LibraryModule` with `xquery31:LibraryModule`, and `xqsem:Prolog` with `xquery31:Prolog`. The five 2010 policy classes align with `xquery31:BoundarySpacePolicy`, `xquery31:ConstructionMode`, `xquery31:OrderingMode`, `xquery31:EmptyOrderMode`, and `xquery31:CopyNamespacesMode`. Those ideas are the same. The modeled edition is 21 March 2017, so none is a subclass and none is an import.
+`xqsem:QueryModule` aligns with `xquery31:Query`, `xqsem:LibraryModule` with `xquery31:LibraryModule`, `xqsem:Prolog` with `xquery31:Prolog`, and `xqsem:VariableDeclaration` with `xquery31:VariableDeclaration`. The 2017 declaration binds a variable whose value is one sequence, and that is the 2010 variable declaration. The five 2010 policy classes align with `xquery31:BoundarySpacePolicy`, `xquery31:ConstructionMode`, `xquery31:OrderingMode`, `xquery31:EmptyOrderMode`, and `xquery31:CopyNamespacesMode`. Those ideas are the same. The modeled edition is 21 March 2017, so none is a subclass and none is an import.
 
 `xqsem:Axis` aligns with `xpath31:Axis`. The thirteen axes, including the namespace axis, are the 2010 set, and the 2017 equivalent class of those thirteen is not false. The class is still not imported and not a subclass, because the modeled language is XPath 3.1, 21 March 2017.
 
