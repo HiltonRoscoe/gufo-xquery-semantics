@@ -44,8 +44,17 @@ These rows are the reference decisions. They are copied into the language-module
 | `xqsem:StaticAnalysis` | `xpath31:StaticAnalysis` definition "An event in which a processor analyzes one expression." Analysis of a module applies a prolog. |
 | `xqsem:ModuleEvaluation` | `xquery31:hasQueryResult rdfs:range xdm:Sequence`, together with the item union that includes `xdm:FunctionItem`. A 2010 result is not a function item. |
 | `xqsem:Atomization` | `xpath31:Atomization` comment "A function item has no typed value, and atomizing one raises a type error." A 2010 atomization has no function-item case. |
+| `xqsem:Focus` | `xpath31:contextItem rdfs:range xdm:Item`, and `xdm:Item` includes a function item. A 2010 context item is not a function item. |
+| `xqsem:FunctionDeclaration` | `xquery31:FunctionDeclaration` definition "The function item is the XDM class." A 2010 function declaration does not denote a function item. |
+| `xqsem:CoreValidateExpression` | `xquery31:ValidateExpression` is an XPath 3.1 expression whose value is one sequence that may contain a function item, a map, or an array. A 2010 core validate expression does not. |
+| `xqsem:CoreExtensionExpression` | `xquery31:ExtensionExpression` is an XPath 3.1 expression whose value is one sequence that may contain a function item, a map, or an array. A 2010 core extension expression does not. |
+| `xqsem:VariableDeclaration` | `xquery31:VariableDeclaration` says the bound value is one sequence, and that sequence may hold a function item. A 2010 variable value is not a function item. |
 
-No clause was left without a row. Where no owner axiom is false, the class is still not imported and not a subclass, because T2 already matched on the edition. `xqsem:Axis` is that case: the thirteen axes, including the namespace axis, are the 2010 set, and `xpath31:Axis owl:equivalentClass` of those thirteen is not false. The class is still new because the modeled language is XPath 3.1, 21 March 2017.
+Each row above is also an `rdfs:comment` on the `markup:alignsWith` axiom in `ontology/alignment.ttl`. This table is not the only record.
+
+`xqsem:QueryModule` aligns with `xquery31:Query`, `xqsem:LibraryModule` with `xquery31:LibraryModule`, and `xqsem:Prolog` with `xquery31:Prolog`. The five 2010 policy classes align with `xquery31:BoundarySpacePolicy`, `xquery31:ConstructionMode`, `xquery31:OrderingMode`, `xquery31:EmptyOrderMode`, and `xquery31:CopyNamespacesMode`. Those ideas are the same. The modeled edition is 21 March 2017, so none is a subclass and none is an import.
+
+`xqsem:Axis` aligns with `xpath31:Axis`. The thirteen axes, including the namespace axis, are the 2010 set, and the 2017 equivalent class of those thirteen is not false. The class is still not imported and not a subclass, because the modeled language is XPath 3.1, 21 March 2017.
 
 ## Phases
 

@@ -24,10 +24,11 @@
 # The ontologies model 5 April 2012. Not imported. No schema type is declared.
 # XQuery 1.0 and XPath 2.0, both 14 December 2010, are not the 21 March 2017 ontologies.
 # Those ontologies are not imported and no class here subclasses one of their classes.
-# markup:alignsWith is stated only in ontology/alignment.ttl and names each false axiom.
-# xpath31:Axis owl:equivalentClass of the thirteen axes, including the namespace axis,
-# is not false of the 2010 axis set. The class is still new because the modeled
-# language is XPath 3.1, 21 March 2017. That is T2, not a false-axiom stop.
+# markup:alignsWith is stated only in ontology/alignment.ttl.
+# Each false owner axiom is an rdfs:comment on that triple.
+# xpath31:Axis is equivalent to the thirteen axes, including the namespace axis.
+# That axiom is not false. The class is aligned and is not imported or subclassed,
+# because the modeled language is XPath 3.1, 21 March 2017.
 
 <https://hiltonroscoe.com/ns/gufo/xqsem#language> a owl:Ontology ;
     owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
@@ -370,7 +371,7 @@ xqsem:Axis a owl:Class , gufo:AbstractIndividualType ;
     rdfs:label "axis"@en ;
     skos:definition "One of the thirteen axes of the 14 December 2010 formal semantics, including the namespace axis."@en ;
     cov:clauseNumber "axes" ;
-    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom of the 21 March 2017 axis class is false of this set. The class is not a subclass and the ontology is not imported, because that ontology models a different edition."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The 21 March 2017 axis class still includes the namespace axis, so that axiom is not false. The class is aligned and is not a subclass, and the ontology is not imported."@en ;
     rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
 
 xqsem:childAxis a xqsem:Axis ; rdfs:label "child"@en .
@@ -505,7 +506,7 @@ xqsem:Focus a owl:Class , gufo:AbstractIndividualType ;
     rdfs:label "focus"@en ;
     skos:definition "The context item, context position, and context size of a dynamic environment."@en ;
     cov:clauseNumber "jd_func_qname_expands_to" ;
-    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The context item is not ranged to a 2017 item class."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The 2017 context-item range includes a function item. That range is named on the alignment and is not imported."@en ;
     rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
 
 # Policies are closed enumerations of abstract individuals.
