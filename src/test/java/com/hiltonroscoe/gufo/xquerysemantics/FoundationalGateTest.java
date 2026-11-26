@@ -6,6 +6,7 @@ import com.hiltonroscoe.gufo.harness.gate.CqCatalog;
 import com.hiltonroscoe.gufo.harness.gate.CqSpec;
 import com.hiltonroscoe.gufo.harness.gate.Gate;
 import com.hiltonroscoe.gufo.harness.gate.PublicationTransform;
+import com.hiltonroscoe.gufo.harness.gate.ReferenceAudit;
 import com.hiltonroscoe.gufo.harness.gate.SupportOntology;
 import com.hiltonroscoe.gufo.harness.html.ProvisionExtractor;
 import org.apache.jena.rdf.model.Model;
@@ -27,10 +28,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Phase 1. The spine declares no domain class.
- * The catalog {@code cq/foundational-cq.ttl} is the question list the gate runs.
- * A pinned edition in {@code references/} is re-extracted and compared with
- * {@code ontology/extracted-manifest.txt} and {@code ontology/provisions.tsv}.
+ * The spine declares no domain class. Language, examples, and alignment
+ * are the reasoned modules. Citation records are audited and are not reasoned.
  */
 class FoundationalGateTest {
 
@@ -45,22 +44,81 @@ class FoundationalGateTest {
 
     @Test
     void spinePassesTheGlobalGate() throws Exception {
-        var files = List.of(
+        var spine = List.of(
                 ROOT.resolve("ontology/foundational.ttl"),
                 ROOT.resolve("ontology/foundational-abox.ttl"));
-        assertEquals(0, PublicationTransform.countSpecQuotes(NS + "specQuote", files));
-        assertEquals(0, domainClassCount(files));
+        var files = List.of(
+                ROOT.resolve("ontology/foundational.ttl"),
+                ROOT.resolve("ontology/foundational-abox.ttl"),
+                ROOT.resolve("ontology/language.ttl"),
+                ROOT.resolve("ontology/language-abox.ttl"),
+                ROOT.resolve("ontology/alignment.ttl"));
+        var recorded = new java.util.ArrayList<>(files);
+        recorded.add(ROOT.resolve("ontology/references.ttl"));
+        recorded.add(ROOT.resolve("ontology/clauses.ttl"));
+        recorded.add(ROOT.resolve("ontology/coverage.ttl"));
+        recorded.add(ROOT.resolve("cq/foundational-cq.ttl"));
+        assertEquals(0, PublicationTransform.countSpecQuotes(NS + "specQuote", recorded));
+        assertEquals(0, domainClassCount(spine));
 
-        for (var relative : List.of(
-                "ontology/foundational.ttl",
-                "ontology/foundational-abox.ttl",
-                "ontology/clauses.ttl",
-                "ontology/coverage.ttl",
-                "cq/foundational-cq.ttl")) {
-            var text = Files.readString(ROOT.resolve(relative), StandardCharsets.UTF_8);
-            assertFalse(text.contains("xqsem:Document"), relative);
+        for (Path file : files) {
+            String text = Files.readString(file, StandardCharsets.UTF_8);
+            for (String iri : List.of(
+                    "https://hiltonroscoe.com/ns/gufo/xml#",
+                    "https://hiltonroscoe.com/ns/gufo/xml11#",
+                    "https://hiltonroscoe.com/ns/gufo/xmlns#",
+                    "https://hiltonroscoe.com/ns/gufo/xmlns11#",
+                    "https://hiltonroscoe.com/ns/gufo/xpath10#",
+                    "https://hiltonroscoe.com/ns/gufo/xpath31#",
+                    "https://hiltonroscoe.com/ns/gufo/xquery#",
+                    "https://hiltonroscoe.com/ns/gufo/xdm#",
+                    "https://hiltonroscoe.com/ns/gufo/xpath-functions#",
+                    "https://hiltonroscoe.com/ns/gufo/serialization#",
+                    "https://hiltonroscoe.com/ns/gufo/xsddt#",
+                    "https://hiltonroscoe.com/ns/gufo/xsdstr#",
+                    "https://hiltonroscoe.com/ns/gufo/citation#",
+                    "https://hiltonroscoe.com/ns/gufo/coverage#",
+                    "https://w3id.org/")) {
+                assertFalse(importsExact(text, iri), file + " imports " + iri);
+            }
+            String axioms = text.lines()
+                    .filter(line -> !line.trim().startsWith("#"))
+                    .reduce("", (a, b) -> a + "\n" + b);
+            assertFalse(axioms.contains("owl:sameAs"), file + " uses owl:sameAs");
+            assertFalse(axioms.contains("alignsWith a owl:ObjectProperty"),
+                    file + " redeclares alignsWith");
+            for (String banned : List.of(
+                    "rdfs:subClassOf xdm:Item",
+                    "rdfs:subClassOf xdm:Node",
+                    "rdfs:subClassOf xdm:Sequence",
+                    "rdfs:subClassOf xpath31:Expression",
+                    "rdfs:subClassOf fo31:FunctionSignature",
+                    "owl:imports <https://hiltonroscoe.com/ns/gufo/coverage#>")) {
+                assertFalse(axioms.contains(banned), file + " contains " + banned);
+            }
         }
-        assertFalse(Files.exists(ROOT.resolve("ontology/smoke-test.ttl")));
+        String references = Files.readString(ROOT.resolve("ontology/references.ttl"), StandardCharsets.UTF_8);
+        assertTrue(importsExact(references, "https://hiltonroscoe.com/ns/gufo/citation#"));
+        assertFalse(importsExact(references, "https://hiltonroscoe.com/ns/gufo/xdm#"));
+        assertFalse(importsExact(references, "https://hiltonroscoe.com/ns/gufo/xpath31#"));
+        assertFalse(importsExact(references, "https://hiltonroscoe.com/ns/gufo/xquery#"));
+
+        String spineText = Files.readString(ROOT.resolve("ontology/foundational.ttl"), StandardCharsets.UTF_8);
+        assertTrue(importsExact(spineText, "http://purl.org/nemo/gufo#"));
+        assertTrue(importsExact(spineText, MARKUP));
+        String languageText = Files.readString(ROOT.resolve("ontology/language.ttl"), StandardCharsets.UTF_8);
+        assertTrue(importsExact(languageText, "http://purl.org/nemo/gufo#"));
+        assertTrue(importsExact(languageText, MARKUP));
+        assertFalse(importsExact(languageText, NS), "the language module does not import the spine");
+        assertFalse(languageText.lines().anyMatch(line ->
+                        !line.trim().startsWith("#") && line.contains("markup:alignsWith")),
+                "alignment stays in ontology/alignment.ttl");
+
+        var support = List.of(
+                new SupportOntology(Bundled.GUFO_IRI, Bundled.gufoOntology()),
+                new SupportOntology(MARKUP, markup()));
+        var editionViolations = ReferenceAudit.check(NS, recorded, support);
+        assertTrue(editionViolations.isEmpty(), editionViolations.toString());
 
         var editions = editionFiles();
         String clauses = Files.readString(ROOT.resolve("ontology/clauses.ttl"), StandardCharsets.UTF_8);
@@ -84,8 +142,7 @@ class FoundationalGateTest {
         var openWorld = cqs.stream().filter(CqSpec::openWorldNegative).map(CqSpec::id).toList();
         assertTrue(openWorld.isEmpty(), "open-world negative does not count: " + openWorld);
 
-        Path markup = ROOT.resolve("..").resolve("gufo-markup").resolve("ontology").resolve("foundational.ttl")
-                .normalize();
+        Path markup = markup();
         assertTrue(Files.isRegularFile(markup),
                 "sibling ontology is required and was not found: " + markup);
 
@@ -94,12 +151,35 @@ class FoundationalGateTest {
                 ROOT.resolve("ontology/coverage.ttl"),
                 null, null, null,
                 ROOT.resolve("ontology/provisions.tsv"));
-        var gate = new Gate(NS, files, List.of(
-                new SupportOntology(Bundled.GUFO_IRI, Bundled.gufoOntology()),
-                new SupportOntology(MARKUP, markup)),
-                List.of(Bundled.gufoShapes()), cqs, coverage);
+        var gate = new Gate(NS, files, support, List.of(Bundled.gufoShapes()), cqs, coverage);
         var result = gate.run();
         assertTrue(result.passed(), result.report());
+    }
+
+    private static Path markup() {
+        return ROOT.resolve("..").resolve("gufo-markup").resolve("ontology").resolve("foundational.ttl")
+                .normalize();
+    }
+
+    private static boolean importsExact(String text, String iri) {
+        String needle = "<" + iri + ">";
+        boolean inImports = false;
+        for (String line : text.split("\n", -1)) {
+            String trimmed = line.trim();
+            if (trimmed.startsWith("#")) {
+                continue;
+            }
+            if (trimmed.contains("owl:imports")) {
+                inImports = true;
+            }
+            if (inImports && line.contains(needle)) {
+                return true;
+            }
+            if (inImports && (trimmed.endsWith(";") || trimmed.endsWith("."))) {
+                inImports = false;
+            }
+        }
+        return false;
     }
 
     private static int domainClassCount(List<Path> files) {

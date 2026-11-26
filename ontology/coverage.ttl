@@ -5,5 +5,1516 @@
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 <https://hiltonroscoe.com/ns/gufo/xqsem#coverage> a owl:Ontology ;
-    dc:title "gUFO-XQuery Formal Semantics clause coverage"@en ;
-    rdfs:comment "One registry entry per manifest leaf. No entries yet. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+    dc:title "gUFO XQuery Formal Semantics coverage"@en ;
+    rdfs:comment "One registry row for each leaf. The spine does not import the coverage vocabulary."@en .
+
+xqsem:Coverage-w3c-recommendation-14-december-2010-revised-7-september-2015 a cov:ClauseCoverage ;
+    cov:clauseNumber "w3c-recommendation-14-december-2010-revised-7-september-2015" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:FormalSemanticsRecommendation .
+
+xqsem:Coverage-abstract a cov:ClauseCoverage ;
+    cov:clauseNumber "abstract" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:FormalSemanticsLanguage, xqsem:XPath20Language, xqsem:XQuery10Language, xqsem:CoreLanguage .
+
+xqsem:Coverage-status-of-this-document a cov:ClauseCoverage ;
+    cov:clauseNumber "status-of-this-document" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf status-of-this-document (Status of this Document). The status prose is publication metadata. The recommendation is xqsem:FormalSemanticsRecommendation. The status sentences are not a class axiom."@en .
+
+xqsem:Coverage-appendices a cov:ClauseCoverage ;
+    cov:clauseNumber "appendices" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf appendices (Appendices). The appendices list is a table of contents. A table of contents is not a class axiom."@en .
+
+xqsem:Coverage-1-1-normative-and-informative-sections a cov:ClauseCoverage ;
+    cov:clauseNumber "1-1-normative-and-informative-sections" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:ImplementationDefinedAspect, xqsem:ImplementationDependentAspect, xqsem:CompatibilityMode .
+
+xqsem:Coverage-for-flwor-expressions-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "for-flwor-expressions-1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf for-flwor-expressions ([For/FLWOR] Expressions). This occurrence is a notation sample, not the surface FLWOR class. OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-noid_d3e619_doc-xquery-FLWORExpr a cov:ClauseCoverage ;
+    cov:clauseNumber "noid_d3e619.doc-xquery-FLWORExpr" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf noid_d3e619.doc-xquery-FLWORExpr ([For/FLWOR] Expressions). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-noid_d3e631_doc-xpath-ForExpr a cov:ClauseCoverage ;
+    cov:clauseNumber "noid_d3e631.doc-xpath-ForExpr" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:CoreForExpression .
+
+xqsem:Coverage-noid_d3e647_doc-core-FLWORExpr a cov:ClauseCoverage ;
+    cov:clauseNumber "noid_d3e647.doc-core-FLWORExpr" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf noid_d3e647.doc-core-FLWORExpr (Type Definitions). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-noid_d3e668_doc-fs-Definition a cov:ClauseCoverage ;
+    cov:clauseNumber "noid_d3e668.doc-fs-Definition" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:Judgment .
+
+xqsem:Coverage-jd_isin a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_isin" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:StaticEnvironment .
+
+xqsem:Coverage-xq_environment a cov:ClauseCoverage ;
+    cov:clauseNumber "xq_environment" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf xq_environment (2.1.4 Notations for inference rules). The heading shows how judgments are written. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-2-1-5-putting-it-together a cov:ClauseCoverage ;
+    cov:clauseNumber "2-1-5-putting-it-together" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 2-1-5-putting-it-together (2.1.5 Putting it together). The heading shows how judgments are written. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-2-2-uris-namespaces-and-prefixes a cov:ClauseCoverage ;
+    cov:clauseNumber "2-2-uris-namespaces-and-prefixes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 2-2-uris-namespaces-and-prefixes (2.2 URIs, Namespaces, and Prefixes). Resolving a QName is an algorithm. OWL 2 DL has no algorithm constructor. xdm:FunctionItem rdfs:subClassOf xdm:Item, and xdm:Item rdfs:subClassOf the union of xdm:Node, xdm:FunctionItem, and xsddt:AtomicValue, with definition a node, a function item, or an atomic value. That is false of a 2010 formal value, so https://hiltonroscoe.com/ns/gufo/xdm# is not imported and no item, node, sequence, or atomic value is declared."@en .
+
+xqsem:Coverage-values a cov:ClauseCoverage ;
+    cov:clauseNumber "values" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf values (Values). A 2010 formal value is a node or an atomic value. xdm:FunctionItem rdfs:subClassOf xdm:Item, and xdm:Item rdfs:subClassOf the union of xdm:Node, xdm:FunctionItem, and xsddt:AtomicValue, with definition a node, a function item, or an atomic value. That is false of a 2010 formal value, so https://hiltonroscoe.com/ns/gufo/xdm# is not imported and no item, node, sequence, or atomic value is declared."@en .
+
+xqsem:Coverage-doc-fs-NamespaceBinding a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-fs-NamespaceBinding" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-fs-NamespaceBinding (2.3.2 Examples of values). A 2010 formal value is a node or an atomic value. xdm:FunctionItem rdfs:subClassOf xdm:Item, and xdm:Item rdfs:subClassOf the union of xdm:Node, xdm:FunctionItem, and xsddt:AtomicValue, with definition a node, a function item, or an atomic value. That is false of a 2010 formal value, so https://hiltonroscoe.com/ns/gufo/xdm# is not imported and no item, node, sequence, or atomic value is declared."@en .
+
+xqsem:Coverage-2-4-1-xml-schema-and-the-xpath-xquery-type-system a cov:ClauseCoverage ;
+    cov:clauseNumber "2-4-1-xml-schema-and-the-xpath-xquery-type-system" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:FormalSequenceType .
+
+xqsem:Coverage-item-types a cov:ClauseCoverage ;
+    cov:clauseNumber "item-types" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:FormalItemType .
+
+xqsem:Coverage-types a cov:ClauseCoverage ;
+    cov:clauseNumber "types" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf types (Types). The type grammar is a production. OWL 2 DL has no production operator, so the grammar box is not a class axiom. No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-doc-fs-Type a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-fs-Type" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-fs-Type (empty heading). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-type-definitions a cov:ClauseCoverage ;
+    cov:clauseNumber "type-definitions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf type-definitions (Type Definitions). The type grammar is a production. OWL 2 DL has no production operator, so the grammar box is not a class axiom. No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-doc-fs-Mixed a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-fs-Mixed" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-fs-Mixed (2.4.5 Example of a complete Schema). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-2-5-functions-and-operators a cov:ClauseCoverage ;
+    cov:clauseNumber "2-5-functions-and-operators" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:AuxiliaryFunction .
+
+xqsem:Coverage-section-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under 3-1-1-static-context. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-fs-TypeList a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-fs-TypeList" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-fs-TypeList (empty heading). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-fs_ns_from_items a cov:ClauseCoverage ;
+    cov:clauseNumber "fs_ns_from_items" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf fs_ns_from_items (3.1.1.1 Resolving QNames to Expanded QNames). Resolving a QName is an algorithm. OWL 2 DL has no algorithm constructor. xdm:FunctionItem rdfs:subClassOf xdm:Item, and xdm:Item rdfs:subClassOf the union of xdm:Node, xdm:FunctionItem, and xsddt:AtomicValue, with definition a node, a function item, or an atomic value. That is false of a 2010 formal value, so https://hiltonroscoe.com/ns/gufo/xdm# is not imported and no item, node, sequence, or atomic value is declared."@en .
+
+xqsem:Coverage-jd_func_qname_expands_to a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_func_qname_expands_to" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:DynamicEnvironment, xqsem:Focus .
+
+xqsem:Coverage-3-2-1-processing-model a cov:ClauseCoverage ;
+    cov:clauseNumber "3-2-1-processing-model" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:Normalization, xqsem:StaticAnalysis, xqsem:DynamicEvaluation, xqsem:FormalSemanticsProcessor .
+
+xqsem:Coverage-processing_dynamic a cov:ClauseCoverage ;
+    cov:clauseNumber "processing_dynamic" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:NormalizationJudgment .
+
+xqsem:Coverage-jd_map_expr a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_map_expr" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:StaticTypingJudgment, xqsem:SubtypingJudgment .
+
+xqsem:Coverage-jd_has_type a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_has_type" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:DynamicEvaluationJudgment .
+
+xqsem:Coverage-jd_yields a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_yields" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:StaticTypeError, xqsem:DynamicError .
+
+xqsem:Coverage-3-4-1-document-order a cov:ClauseCoverage ;
+    cov:clauseNumber "3-4-1-document-order" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 3-4-1-document-order (3.4.1 Document Order). Document order has no OWL sequence constructor. xdm:FunctionItem rdfs:subClassOf xdm:Item, and xdm:Item rdfs:subClassOf the union of xdm:Node, xdm:FunctionItem, and xsddt:AtomicValue, with definition a node, a function item, or an atomic value. That is false of a 2010 formal value, so https://hiltonroscoe.com/ns/gufo/xdm# is not imported and no item, node, sequence, or atomic value is declared."@en .
+
+xqsem:Coverage-3-4-2-atomization a cov:ClauseCoverage ;
+    cov:clauseNumber "3-4-2-atomization" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:Atomization .
+
+xqsem:Coverage-3-4-3-effective-boolean-value a cov:ClauseCoverage ;
+    cov:clauseNumber "3-4-3-effective-boolean-value" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 3-4-3-effective-boolean-value (3.4.3 Effective Boolean Value). The effective boolean value is a function table. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-3-4-4-input-sources a cov:ClauseCoverage ;
+    cov:clauseNumber "3-4-4-input-sources" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 3-4-4-input-sources (3.4.4 Input Sources). Resolving a URI or an input source is an algorithm. OWL 2 DL has no algorithm constructor."@en .
+
+xqsem:Coverage-3-4-5-uri-literals a cov:ClauseCoverage ;
+    cov:clauseNumber "3-4-5-uri-literals" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 3-4-5-uri-literals (3.4.5 URI Literals). Resolving a URI or an input source is an algorithm. OWL 2 DL has no algorithm constructor."@en .
+
+xqsem:Coverage-3-5-1-predefined-schema-types a cov:ClauseCoverage ;
+    cov:clauseNumber "3-5-1-predefined-schema-types" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 3-5-1-predefined-schema-types (3.5.1 Predefined Schema Types). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-dt-fs_numeric a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-fs_numeric" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf dt-fs_numeric (3.5.2 Typed Value and String Value). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-sequencetype a cov:ClauseCoverage ;
+    cov:clauseNumber "sequencetype" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:FormalSequenceType .
+
+xqsem:Coverage-doc-xquery-AnyKindTest a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-AnyKindTest" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-AnyKindTest (empty heading). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-doc-core-AnyKindTest a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-core-AnyKindTest" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-core-AnyKindTest (3.5.4 SequenceType Matching). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-section-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under jd_map_sequencetype. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-section-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under doc-xquery-CommentContents. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-section-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under prod-xquery-Char. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-xpath-XPath a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xpath-XPath" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xpath-XPath (empty heading). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-primary-expressions a cov:ClauseCoverage ;
+    cov:clauseNumber "primary-expressions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf primary-expressions (Primary Expressions). Normalization of this surface phrase is a rule. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-xquery-PrimaryExpr a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-PrimaryExpr" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-PrimaryExpr (Primary Expressions). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-literals a cov:ClauseCoverage ;
+    cov:clauseNumber "literals" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:CoreLiteral .
+
+xqsem:Coverage-doc-xquery-Digits a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-Digits" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:CoreLiteral .
+
+xqsem:Coverage-variable-references a cov:ClauseCoverage ;
+    cov:clauseNumber "variable-references" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:CoreVariableReference .
+
+xqsem:Coverage-doc-xquery-VarName a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-VarName" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-VarName (Primary Expressions). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-section-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under doc-core-VarName. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-xquery-ParenthesizedExpr a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-ParenthesizedExpr" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-ParenthesizedExpr (empty heading). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-section-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-6" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:CoreContextItem .
+
+xqsem:Coverage-function-calls a cov:ClauseCoverage ;
+    cov:clauseNumber "function-calls" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:CoreFunctionCall .
+
+xqsem:Coverage-doc-xquery-FunctionCall a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-FunctionCall" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:CoreFunctionCall .
+
+xqsem:Coverage-path-expressions a cov:ClauseCoverage ;
+    cov:clauseNumber "path-expressions" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:CorePathExpression .
+
+xqsem:Coverage-steps a cov:ClauseCoverage ;
+    cov:clauseNumber "steps" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:CoreStep .
+
+xqsem:Coverage-doc-xquery-PredicateList a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-PredicateList" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-PredicateList (Steps). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-doc-core-ReverseStep a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-core-ReverseStep" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-core-ReverseStep (4.2.1.1 Axes). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-axes a cov:ClauseCoverage ;
+    cov:clauseNumber "axes" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:Axis .
+
+xqsem:Coverage-doc-xquery-ReverseAxis a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-ReverseAxis" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:Axis .
+
+xqsem:Coverage-noid_d3e12619_doc-xpath-ForwardAxis a cov:ClauseCoverage ;
+    cov:clauseNumber "noid_d3e12619.doc-xpath-ForwardAxis" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf noid_d3e12619.doc-xpath-ForwardAxis (Axes). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-doc-core-ReverseAxis a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-core-ReverseAxis" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-core-ReverseAxis (empty heading). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-jd_map_axis a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_map_axis" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_map_axis (4.2.1.2 Node Tests). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-node-tests a cov:ClauseCoverage ;
+    cov:clauseNumber "node-tests" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf node-tests (Node Tests). A node test matches a node. xdm:FunctionItem rdfs:subClassOf xdm:Item, and xdm:Item rdfs:subClassOf the union of xdm:Node, xdm:FunctionItem, and xsddt:AtomicValue, with definition a node, a function item, or an atomic value. That is false of a 2010 formal value, so https://hiltonroscoe.com/ns/gufo/xdm# is not imported and no item, node, sequence, or atomic value is declared."@en .
+
+xqsem:Coverage-doc-xquery-Wildcard a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-Wildcard" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-Wildcard (Node Tests). A node test matches a node. xdm:FunctionItem rdfs:subClassOf xdm:Item, and xdm:Item rdfs:subClassOf the union of xdm:Node, xdm:FunctionItem, and xsddt:AtomicValue, with definition a node, a function item, or an atomic value. That is false of a 2010 formal value, so https://hiltonroscoe.com/ns/gufo/xdm# is not imported and no item, node, sequence, or atomic value is declared."@en .
+
+xqsem:Coverage-doc-core-Wildcard a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-core-Wildcard" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-core-Wildcard (Prefix and LocalPart). A node test matches a node. xdm:FunctionItem rdfs:subClassOf xdm:Item, and xdm:Item rdfs:subClassOf the union of xdm:Node, xdm:FunctionItem, and xsddt:AtomicValue, with definition a node, a function item, or an atomic value. That is false of a 2010 formal value, so https://hiltonroscoe.com/ns/gufo/xdm# is not imported and no item, node, sequence, or atomic value is declared."@en .
+
+xqsem:Coverage-section-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under doc-fs-LocalPart. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-jd_map_predicates a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_map_predicates" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_map_predicates (4.2.3 Unabbreviated Syntax). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-abbreviated-syntax a cov:ClauseCoverage ;
+    cov:clauseNumber "abbreviated-syntax" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf abbreviated-syntax (Abbreviated Syntax). Normalization of this surface phrase is a rule. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-constructing-sequences a cov:ClauseCoverage ;
+    cov:clauseNumber "constructing-sequences" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:CoreSequenceExpression .
+
+xqsem:Coverage-doc-xquery-RangeExpr a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-RangeExpr" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-RangeExpr (Core Sequence Expressions). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-filter-expression a cov:ClauseCoverage ;
+    cov:clauseNumber "filter-expression" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:CoreFilterExpression .
+
+xqsem:Coverage-combining-sequences a cov:ClauseCoverage ;
+    cov:clauseNumber "combining-sequences" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf combining-sequences (Combining Sequences). Normalization of this surface phrase is a rule. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-arithmetic-expressions a cov:ClauseCoverage ;
+    cov:clauseNumber "arithmetic-expressions" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:CoreArithmeticExpression .
+
+xqsem:Coverage-doc-xquery-ValueExpr a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-ValueExpr" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-ValueExpr (empty heading). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-comparison-expressions a cov:ClauseCoverage ;
+    cov:clauseNumber "comparison-expressions" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:CoreComparisonExpression .
+
+xqsem:Coverage-doc-xquery-NodeComp a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-NodeComp" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-NodeComp (4.5.1 Value Comparisons). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-jd_map_valuecomp a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_map_valuecomp" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_map_valuecomp (4.5.2 General Comparisons). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-jd_map_generalcomp a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_map_generalcomp" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_map_generalcomp (4.5.3 Node Comparisons). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-logical-expressions a cov:ClauseCoverage ;
+    cov:clauseNumber "logical-expressions" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:CoreLogicalExpression .
+
+xqsem:Coverage-doc-xquery-AndExpr a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-AndExpr" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-AndExpr (Core Logical Expressions). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-constructors a cov:ClauseCoverage ;
+    cov:clauseNumber "constructors" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:CoreConstructor .
+
+xqsem:Coverage-doc-xquery-EnclosedExpr a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-EnclosedExpr" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-EnclosedExpr (Constructors). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-jd_map_element_content a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_map_element_content" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_map_element_content (empty heading). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-fs-DirCharsUnit a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-fs-DirCharsUnit" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-fs-DirCharsUnit (4.7.1.1 Attributes). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-jd_map_attr_content a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_map_attr_content" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_map_attr_content (empty heading). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-jd_map_attribute_chars_unit a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_map_attribute_chars_unit" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_map_attribute_chars_unit (4.7.1.2 Namespace Declaration Attributes). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-jd_map_namespace_attr a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_map_namespace_attr" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_map_namespace_attr (4.7.1.3 Content). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-4-7-1-4-boundary-whitespace a cov:ClauseCoverage ;
+    cov:clauseNumber "4-7-1-4-boundary-whitespace" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:BoundarySpacePolicy .
+
+xqsem:Coverage-other-constructors a cov:ClauseCoverage ;
+    cov:clauseNumber "other-constructors" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf other-constructors (Other Constructors). Normalization of this surface phrase is a rule. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-computed-constructors a cov:ClauseCoverage ;
+    cov:clauseNumber "computed-constructors" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf computed-constructors (Computed Constructors). Normalization of this surface phrase is a rule. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-xquery-ComputedConstructor a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-ComputedConstructor" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-ComputedConstructor (4.7.3.1 Computed Element Constructors). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-section-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under jd_map_characters. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-xquery-ContentExpr a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-ContentExpr" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-ContentExpr (Computed Element Constructors). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-jd_with_text_nodes_processed_is a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_with_text_nodes_processed_is" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_with_text_nodes_processed_is (4.7.3.2 Computed Attribute Constructors). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-section-9 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under jd_map_characters. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-xquery-CompAttrConstructor a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-CompAttrConstructor" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-CompAttrConstructor (Computed Attribute Constructors). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-doc-core-CompAttrConstructor a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-core-CompAttrConstructor" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-core-CompAttrConstructor (4.7.3.3 Document Node Constructors). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-section-10 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-10" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under jd_map_characters. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-xquery-CompDocConstructor a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-CompDocConstructor" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-CompDocConstructor (Core computed document constructor). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-doc-core-CompDocConstructor a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-core-CompDocConstructor" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-core-CompDocConstructor (4.7.3.4 Text Node Constructors). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-section-11 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-11" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under jd_map_characters. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-xquery-CompTextConstructor a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-CompTextConstructor" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-CompTextConstructor (empty heading). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-doc-core-CompTextConstructor a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-core-CompTextConstructor" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-core-CompTextConstructor (4.7.3.5 Computed Processing Instruction Constructors). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-section-12 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-12" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under jd_map_characters. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-xquery-CompPIConstructor a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-CompPIConstructor" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-CompPIConstructor (empty heading). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-doc-core-CompPIConstructor a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-core-CompPIConstructor" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-core-CompPIConstructor (4.7.3.6 Computed Comment Constructors). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-section-13 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-13" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under jd_map_characters. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-xquery-CompCommentConstructor a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-CompCommentConstructor" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-CompCommentConstructor (empty heading). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-doc-core-CompCommentConstructor a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-core-CompCommentConstructor" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-core-CompCommentConstructor (4.7.4 In-scope Namespaces of a Constructed Element). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-for-flwor-expressions-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "for-flwor-expressions-2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:SurfaceFLWOR .
+
+xqsem:Coverage-doc-xpath-SimpleForClause a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xpath-SimpleForClause" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xpath-SimpleForClause (For Expressions). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-section-14 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-14" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under doc-core-OrderModifier. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-fs-OptPositionalVar a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-fs-OptPositionalVar" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-fs-OptPositionalVar (empty heading). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-doc-fs-FormalFLWORExpr a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-fs-FormalFLWORExpr" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-fs-FormalFLWORExpr (4.8.2 For expression). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-4-8-3-let-expression a cov:ClauseCoverage ;
+    cov:clauseNumber "4-8-3-let-expression" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:CoreLetExpression .
+
+xqsem:Coverage-4-8-4-order-by-and-return-clauses a cov:ClauseCoverage ;
+    cov:clauseNumber "4-8-4-order-by-and-return-clauses" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 4-8-4-order-by-and-return-clauses (4.8.4 Order By and Return Clauses). Normalization of this surface phrase is a rule. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-section-15 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-15" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under jd_map_orderspeclist. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-xquery-UnorderedExpr a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-UnorderedExpr" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-UnorderedExpr (empty heading). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-conditional-expression a cov:ClauseCoverage ;
+    cov:clauseNumber "conditional-expression" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:CoreIfExpression .
+
+xqsem:Coverage-doc-xquery-IfExpr a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-IfExpr" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-IfExpr (Core Conditional Expression). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-quantified-expression a cov:ClauseCoverage ;
+    cov:clauseNumber "quantified-expression" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:CoreQuantifiedExpression .
+
+xqsem:Coverage-noid_d3e24520_doc-xpath-QuantifiedExpr a cov:ClauseCoverage ;
+    cov:clauseNumber "noid_d3e24520.doc-xpath-QuantifiedExpr" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf noid_d3e24520.doc-xpath-QuantifiedExpr (empty heading). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-sequencetype-expressions-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "sequencetype-expressions-1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:CoreSequenceTypeExpression .
+
+xqsem:Coverage-sequencetype-expressions-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "sequencetype-expressions-2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf sequencetype-expressions (SequenceType expressions). This occurrence is the grammar box. The sequence-type expression class is the other occurrence. OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-doc-xquery-CaseClause a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-CaseClause" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-CaseClause (empty heading). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-doc-core-CaseClause a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-core-CaseClause" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-core-CaseClause (empty heading). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-jd_map_case a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_map_case" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_map_case (FormalCaseClauses). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-section-16 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-16" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under jd_against. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-xquery-SingleType a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-SingleType" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-SingleType (empty heading). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-section-17 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-17" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under jd_cast_value_to. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-xquery-CastableExpr a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-CastableExpr" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-CastableExpr (empty heading). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-jd_can_be_cast_to a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_can_be_cast_to" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_can_be_cast_to (4.12.5 Constructor Functions). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-section-18 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-18" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under jd_denotes_a_constructor_function. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-section-19 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-19" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under doc-xquery-TreatExpr. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-xquery-ValidationMode a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-ValidationMode" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-ValidationMode (empty heading). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-jd_vit a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_vit" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:CoreValidateExpression .
+
+xqsem:Coverage-4-13-2-validating-a-document-node a cov:ClauseCoverage ;
+    cov:clauseNumber "4-13-2-validating-a-document-node" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:CoreValidateExpression .
+
+xqsem:Coverage-section-20 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-20" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under 4-14-extension-expressions. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-xquery-PragmaContents a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-PragmaContents" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:CoreExtensionExpression .
+
+xqsem:Coverage-query-module a cov:ClauseCoverage ;
+    cov:clauseNumber "query-module" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:QueryModule, xqsem:ModuleEvaluation .
+
+xqsem:Coverage-jd_is_target_namespace_of_modules a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_is_target_namespace_of_modules" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:Prolog .
+
+xqsem:Coverage-section-21 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-21" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under jd_module_dynEnv. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-section-22 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-22" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under doc-xquery-VersionDecl. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-xquery-ModuleDecl a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-ModuleDecl" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:LibraryModule .
+
+xqsem:Coverage-section-23 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-23" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under doc-core-Separator. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-section-24 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-24" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under doc-xquery-BoundarySpaceDecl. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-xquery-DefaultCollationDecl a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-DefaultCollationDecl" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-DefaultCollationDecl (empty heading). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-section-25 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-25" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under doc-core-DefaultCollationDecl. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-xquery-BaseURIDecl a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-BaseURIDecl" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-BaseURIDecl (empty heading). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-section-26 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-26" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under doc-core-BaseURIDecl. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-xquery-ConstructionDecl a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-ConstructionDecl" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-ConstructionDecl (empty heading). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-doc-core-ConstructionDecl a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-core-ConstructionDecl" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:ConstructionMode .
+
+xqsem:Coverage-section-27 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-27" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under doc-fs-ConstructionMode. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-xquery-OrderingModeDecl a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-OrderingModeDecl" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:OrderingMode .
+
+xqsem:Coverage-section-28 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-28" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under doc-core-OrderingModeDecl. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-xquery-EmptyOrderDecl a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-EmptyOrderDecl" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:EmptyOrderMode .
+
+xqsem:Coverage-section-29 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-29" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:CopyNamespacesMode .
+
+xqsem:Coverage-doc-xquery-InheritMode a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-InheritMode" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:CopyNamespacesMode .
+
+xqsem:Coverage-schema-imports a cov:ClauseCoverage ;
+    cov:clauseNumber "schema-imports" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf schema-imports (Schema Imports). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-doc-xquery-SchemaPrefix a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-SchemaPrefix" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-SchemaPrefix (Schema Imports). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-doc-core-SchemaPrefix a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-core-SchemaPrefix" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-core-SchemaPrefix (Location Hints). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-section-30 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-30" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under jd_yields_type_context. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-xquery-ModuleImport a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-ModuleImport" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-ModuleImport (Module Import). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-section-31 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-31" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under jd_extended_with_dynamic_environment. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-xquery-NamespaceDecl a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-NamespaceDecl" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-NamespaceDecl (empty heading). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-section-32 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-32" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under doc-core-NamespaceDecl. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-xquery-DefaultNamespaceDecl a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-DefaultNamespaceDecl" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-DefaultNamespaceDecl (empty heading). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-section-33 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-33" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:VariableDeclaration .
+
+xqsem:Coverage-doc-xquery-VarDecl a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-VarDecl" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:VariableDeclaration .
+
+xqsem:Coverage-function-declarations a cov:ClauseCoverage ;
+    cov:clauseNumber "function-declarations" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:FunctionDeclaration .
+
+xqsem:Coverage-doc-xquery-Param a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-Param" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-Param (Function declarations). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-section-34 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-34" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf section (empty heading). The extractor heading is empty under jd_function_declaration. OWL 2 DL has no production operator, so the grammar box is not a class axiom. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-doc-xquery-OptionDecl a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-OptionDecl" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-xquery-OptionDecl (empty heading). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-6-1-1-static-typing-extensions a cov:ClauseCoverage ;
+    cov:clauseNumber "6-1-1-static-typing-extensions" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:StaticTypingFeature .
+
+xqsem:Coverage-7-1-1-the-fs-convert-operand-function a cov:ClauseCoverage ;
+    cov:clauseNumber "7-1-1-the-fs-convert-operand-function" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 7-1-1-the-fs-convert-operand-function (7.1.1  The   fs:  convert-operand   function). The body of an fs: function is a set of rules. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-jd_conv_op a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_conv_op" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_conv_op (7.1.2  The   fs:  convert-simple-operand   function). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-7-1-3-the-fs-distinct-doc-order-function a cov:ClauseCoverage ;
+    cov:clauseNumber "7-1-3-the-fs-distinct-doc-order-function" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 7-1-3-the-fs-distinct-doc-order-function (7.1.3  The   fs:  distinct-doc-order   function). The body of an fs: function is a set of rules. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-7-1-4-the-fs-distinct-doc-order-or-atomic-sequence-function a cov:ClauseCoverage ;
+    cov:clauseNumber "7-1-4-the-fs-distinct-doc-order-or-atomic-sequence-function" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 7-1-4-the-fs-distinct-doc-order-or-atomic-sequence-function (7.1.4  The   fs:  distinct-doc-order-or-atomic-sequence   function). The body of an fs: function is a set of rules. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-7-1-5-the-fs-item-sequence-to-node-sequence-function a cov:ClauseCoverage ;
+    cov:clauseNumber "7-1-5-the-fs-item-sequence-to-node-sequence-function" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 7-1-5-the-fs-item-sequence-to-node-sequence-function (7.1.5  The   fs:  item-sequence-to-node-sequence   function). The body of an fs: function is a set of rules. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-7-1-6-the-fs-item-sequence-to-string-function a cov:ClauseCoverage ;
+    cov:clauseNumber "7-1-6-the-fs-item-sequence-to-string-function" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 7-1-6-the-fs-item-sequence-to-string-function (7.1.6  The   fs:  item-sequence-to-string   function). The body of an fs: function is a set of rules. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-7-1-7-the-fs-item-sequence-to-untypedatomic-pi-function a cov:ClauseCoverage ;
+    cov:clauseNumber "7-1-7-the-fs-item-sequence-to-untypedatomic-pi-function" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 7-1-7-the-fs-item-sequence-to-untypedatomic-pi-function (7.1.7  The   fs:  item-sequence-to-untypedAtomic-PI   function). The body of an fs: function is a set of rules. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-7-1-8-the-fs-item-sequence-to-untypedatomic-text-function a cov:ClauseCoverage ;
+    cov:clauseNumber "7-1-8-the-fs-item-sequence-to-untypedatomic-text-function" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 7-1-8-the-fs-item-sequence-to-untypedatomic-text-function (7.1.8  The   fs:  item-sequence-to-untypedAtomic-text   function). The body of an fs: function is a set of rules. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-7-1-9-the-fs-item-sequence-to-untypedatomic-comment-function a cov:ClauseCoverage ;
+    cov:clauseNumber "7-1-9-the-fs-item-sequence-to-untypedatomic-comment-function" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 7-1-9-the-fs-item-sequence-to-untypedatomic-comment-function (7.1.9  The   fs:  item-sequence-to-untypedAtomic-comment   function). The body of an fs: function is a set of rules. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-7-1-10-the-fs-apply-ordering-mode-function a cov:ClauseCoverage ;
+    cov:clauseNumber "7-1-10-the-fs-apply-ordering-mode-function" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 7-1-10-the-fs-apply-ordering-mode-function (7.1.10  The   fs:  apply-ordering-mode   function). The body of an fs: function is a set of rules. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-7-1-11-the-fs-to-function a cov:ClauseCoverage ;
+    cov:clauseNumber "7-1-11-the-fs-to-function" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 7-1-11-the-fs-to-function (7.1.11 The  fs:  to  function). The body of an fs: function is a set of rules. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-7-1-12-the-fs-node-sequence-function a cov:ClauseCoverage ;
+    cov:clauseNumber "7-1-12-the-fs-node-sequence-function" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 7-1-12-the-fs-node-sequence-function (7.1.12  The   fs:  node-sequence   function). The body of an fs: function is a set of rules. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-7-1-13-the-fs-item-at-function a cov:ClauseCoverage ;
+    cov:clauseNumber "7-1-13-the-fs-item-at-function" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 7-1-13-the-fs-item-at-function (7.1.13  The   fs:  item-at   function). The body of an fs: function is a set of rules. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-7-2-1-the-fn-last-context-function a cov:ClauseCoverage ;
+    cov:clauseNumber "7-2-1-the-fn-last-context-function" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 7-2-1-the-fn-last-context-function (7.2.1 The  fn:last  context function). The static rule for a built-in function or operator is not a class axiom. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-7-2-2-the-fn-position-context-function a cov:ClauseCoverage ;
+    cov:clauseNumber "7-2-2-the-fn-position-context-function" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 7-2-2-the-fn-position-context-function (7.2.2 The  fn:position  context function). The static rule for a built-in function or operator is not a class axiom. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-7-2-3-the-fn-abs-fn-ceiling-fn-floor-fn-round-and-fn-round-half-to-even-functions a cov:ClauseCoverage ;
+    cov:clauseNumber "7-2-3-the-fn-abs-fn-ceiling-fn-floor-fn-round-and-fn-round-half-to-even-functions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 7-2-3-the-fn-abs-fn-ceiling-fn-floor-fn-round-and-fn-round-half-to-even-functions (7.2.3  The  fn:abs ,  fn:ceiling ,  fn:floor ,  fn:round , and  fn:round-half-to-even  functions). The static rule for a built-in function or operator is not a class axiom. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-jd_has_base_atomic_type a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_has_base_atomic_type" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_has_base_atomic_type (7.2.4  The  fn:boolean  and  fn:not  functions). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-7-2-5-the-fn-collection-and-fn-doc-functions a cov:ClauseCoverage ;
+    cov:clauseNumber "7-2-5-the-fn-collection-and-fn-doc-functions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 7-2-5-the-fn-collection-and-fn-doc-functions (7.2.5  The  fn:collection  and  fn:doc  functions). The static rule for a built-in function or operator is not a class axiom. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-7-2-6-the-fn-data-function a cov:ClauseCoverage ;
+    cov:clauseNumber "7-2-6-the-fn-data-function" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 7-2-6-the-fn-data-function (7.2.6 The  fn:data  function). The static rule for a built-in function or operator is not a class axiom. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-jd_data a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_data" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_data (7.2.7  The  fn:distinct-values  function). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-7-2-8-the-fn-unordered-function a cov:ClauseCoverage ;
+    cov:clauseNumber "7-2-8-the-fn-unordered-function" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 7-2-8-the-fn-unordered-function (7.2.8  The  fn:unordered  function). The static rule for a built-in function or operator is not a class axiom. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-7-2-9-the-fn-error-function a cov:ClauseCoverage ;
+    cov:clauseNumber "7-2-9-the-fn-error-function" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 7-2-9-the-fn-error-function (7.2.9  The  fn:error  function). The static rule for a built-in function or operator is not a class axiom. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-7-2-10-the-fn-min-fn-max-fn-avg-and-fn-sum-functions a cov:ClauseCoverage ;
+    cov:clauseNumber "7-2-10-the-fn-min-fn-max-fn-avg-and-fn-sum-functions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 7-2-10-the-fn-min-fn-max-fn-avg-and-fn-sum-functions (7.2.10  The  fn:min ,  fn:max ,  fn:avg , and  fn:sum  functions). The static rule for a built-in function or operator is not a class axiom. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-jd_sacfsw a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_sacfsw" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_sacfsw (7.2.11  The  fn:remove  function). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-7-2-12-the-fn-reverse-function a cov:ClauseCoverage ;
+    cov:clauseNumber "7-2-12-the-fn-reverse-function" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 7-2-12-the-fn-reverse-function (7.2.12  The  fn:reverse  function). The static rule for a built-in function or operator is not a class axiom. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-7-2-13-the-fn-subsequence-function a cov:ClauseCoverage ;
+    cov:clauseNumber "7-2-13-the-fn-subsequence-function" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 7-2-13-the-fn-subsequence-function (7.2.13  The  fn:subsequence  function). The static rule for a built-in function or operator is not a class axiom. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-7-2-14-the-op-union-op-intersect-and-op-except-operators a cov:ClauseCoverage ;
+    cov:clauseNumber "7-2-14-the-op-union-op-intersect-and-op-except-operators" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 7-2-14-the-op-union-op-intersect-and-op-except-operators (7.2.14  The  op:union ,  op:intersect , and  op:except  operators). The static rule for a built-in function or operator is not a class axiom. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-7-2-15-the-fn-insert-before-function a cov:ClauseCoverage ;
+    cov:clauseNumber "7-2-15-the-fn-insert-before-function" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 7-2-15-the-fn-insert-before-function (7.2.15  The  fn:insert-before  function). The static rule for a built-in function or operator is not a class axiom. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-7-2-16-the-fn-zero-or-one-fn-one-or-more-and-fn-exactly-one-functions a cov:ClauseCoverage ;
+    cov:clauseNumber "7-2-16-the-fn-zero-or-one-fn-one-or-more-and-fn-exactly-one-functions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 7-2-16-the-fn-zero-or-one-fn-one-or-more-and-fn-exactly-one-functions (7.2.16  The  fn:zero-or-one ,  fn:one-or-more , and  fn:exactly-one  functions). The static rule for a built-in function or operator is not a class axiom. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-8-1-1-derives-from a cov:ClauseCoverage ;
+    cov:clauseNumber "8-1-1-derives-from" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 8-1-1-derives-from (8.1.1 Derives from). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-jd_derives_from a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_derives_from" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_derives_from (8.1.2 Substitutes for). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-jd_substitutes_for a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_substitutes_for" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_substitutes_for (8.1.3 Element and attribute name lookup (Dynamic)). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-jd_attribute_lookup a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_attribute_lookup" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_attribute_lookup (8.1.4 Element and attribute type lookup (Static)). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-jd_attribute_static_lookup a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_attribute_static_lookup" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_attribute_static_lookup (8.1.5 Extension). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-jd_extended_by a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_extended_by" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_extended_by (8.1.6 Mixed content). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-jd_mixes_to a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_mixes_to" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_mixes_to (8.1.7 Type adjustment). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-jd_adjusts_to a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_adjusts_to" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_adjusts_to (8.1.8 Builtin attributes). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-8-1-9-type-expansion a cov:ClauseCoverage ;
+    cov:clauseNumber "8-1-9-type-expansion" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 8-1-9-type-expansion (8.1.9 Type expansion). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-jd_expands_to a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_expands_to" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_expands_to (8.1.10 Union interpretation of derived types). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-principalnodekind a cov:ClauseCoverage ;
+    cov:clauseNumber "principalnodekind" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf principalnodekind (PrincipalNodeKind). The auxiliary judgment is a rule about node kinds or prime types. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-jd_has_attribute_content a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_has_attribute_content" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_has_attribute_content (8.2.2.1.1 Inference rules for all axes). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-8-2-2-1-2-inference-rules-for-the-self-axis a cov:ClauseCoverage ;
+    cov:clauseNumber "8-2-2-1-2-inference-rules-for-the-self-axis" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 8-2-2-1-2-inference-rules-for-the-self-axis (8.2.2.1.2 Inference rules for the  self  axis). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-8-2-2-1-3-inference-rules-for-the-child-axis a cov:ClauseCoverage ;
+    cov:clauseNumber "8-2-2-1-3-inference-rules-for-the-child-axis" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 8-2-2-1-3-inference-rules-for-the-child-axis (8.2.2.1.3 Inference rules for the  child  axis). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-8-2-2-1-4-inference-rules-for-the-attribute-axis a cov:ClauseCoverage ;
+    cov:clauseNumber "8-2-2-1-4-inference-rules-for-the-attribute-axis" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 8-2-2-1-4-inference-rules-for-the-attribute-axis (8.2.2.1.4 Inference rules for the  attribute  axis). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-8-2-2-1-5-inference-rules-for-the-parent-axis a cov:ClauseCoverage ;
+    cov:clauseNumber "8-2-2-1-5-inference-rules-for-the-parent-axis" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 8-2-2-1-5-inference-rules-for-the-parent-axis (8.2.2.1.5 Inference rules for the  parent  axis). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-8-2-2-1-6-inference-rules-for-the-namespace-axis a cov:ClauseCoverage ;
+    cov:clauseNumber "8-2-2-1-6-inference-rules-for-the-namespace-axis" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 8-2-2-1-6-inference-rules-for-the-namespace-axis (8.2.2.1.6 Inference rules for the  namespace  axis). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-8-2-2-1-7-inference-rules-for-the-descendant-axis a cov:ClauseCoverage ;
+    cov:clauseNumber "8-2-2-1-7-inference-rules-for-the-descendant-axis" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 8-2-2-1-7-inference-rules-for-the-descendant-axis (8.2.2.1.7 Inference rules for the  descendant  axis). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-8-2-2-1-8-inference-rules-for-the-descendant-or-self-axis a cov:ClauseCoverage ;
+    cov:clauseNumber "8-2-2-1-8-inference-rules-for-the-descendant-or-self-axis" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 8-2-2-1-8-inference-rules-for-the-descendant-or-self-axis (8.2.2.1.8 Inference rules for the  descendant-or-self  axis). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-8-2-2-1-9-inference-rules-for-the-ancestor-axis a cov:ClauseCoverage ;
+    cov:clauseNumber "8-2-2-1-9-inference-rules-for-the-ancestor-axis" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 8-2-2-1-9-inference-rules-for-the-ancestor-axis (8.2.2.1.9 Inference rules for the  ancestor  axis). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-8-2-2-1-10-inference-rules-for-the-ancestor-or-self-axis a cov:ClauseCoverage ;
+    cov:clauseNumber "8-2-2-1-10-inference-rules-for-the-ancestor-or-self-axis" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 8-2-2-1-10-inference-rules-for-the-ancestor-or-self-axis (8.2.2.1.10 Inference rules for the  ancestor-or-self  axis). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-8-2-2-2-dynamic-semantics-of-axes a cov:ClauseCoverage ;
+    cov:clauseNumber "8-2-2-2-dynamic-semantics-of-axes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 8-2-2-2-dynamic-semantics-of-axes (8.2.2.2 Dynamic semantics of axes). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-jd_test_type a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_test_type" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_test_type (8.2.3.1.1 Name Tests). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-8-2-3-1-2-kind-tests a cov:ClauseCoverage ;
+    cov:clauseNumber "8-2-3-1-2-kind-tests" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 8-2-3-1-2-kind-tests (8.2.3.1.2 Kind Tests). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-jd_test a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_test" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_test (8.2.3.2.1 Name Tests). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-8-2-3-2-2-kind-tests a cov:ClauseCoverage ;
+    cov:clauseNumber "8-2-3-2-2-kind-tests" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 8-2-3-2-2-kind-tests (8.2.3.2.2 Kind Tests). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-8-3-1-matches a cov:ClauseCoverage ;
+    cov:clauseNumber "8-3-1-matches" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 8-3-1-matches (8.3.1 Matches). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-jd_matches a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_matches" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_matches (8.3.2 Subtyping (<:)). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-term-prime-type a cov:ClauseCoverage ;
+    cov:clauseNumber "term-prime-type" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf term-prime-type (Prime Types). The auxiliary judgment is a rule about node kinds or prime types. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-8-5-1-type-promotion a cov:ClauseCoverage ;
+    cov:clauseNumber "8-5-1-type-promotion" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 8-5-1-type-promotion (8.5.1 Type promotion). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-8-6-1-elements-in-validation-mode a cov:ClauseCoverage ;
+    cov:clauseNumber "8-6-1-elements-in-validation-mode" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf 8-6-1-elements-in-validation-mode (8.6.1 Elements in validation mode). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-named-terminals-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "named-terminals-1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf named-terminals (Named Terminals). Named terminals are a grammar inventory. OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-prod-core-Char a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-core-Char" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqsem:CoreExpression, xqsem:CoreExpressionForm .
+
+xqsem:Coverage-prod-core-LocalNamespaceDecls a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-core-LocalNamespaceDecls" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf prod-core-LocalNamespaceDecls (empty heading). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-named-terminals-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "named-terminals-2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf named-terminals (Named Terminals). Named terminals are a grammar inventory. OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-prod-fs-Char a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-fs-Char" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf prod-fs-Char (Non-Terminals). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-prod-fs-OptDerivation a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-fs-OptDerivation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf prod-fs-OptDerivation (B Index of judgments). OWL 2 DL has no production operator, so the grammar box is not a class axiom."@en .
+
+xqsem:Coverage-c-1-functions-and-operators-used-in-the-formal-semantics a cov:ClauseCoverage ;
+    cov:clauseNumber "c-1-functions-and-operators-used-in-the-formal-semantics" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf c-1-functions-and-operators-used-in-the-formal-semantics (C.1 Functions and Operators used in the Formal Semantics). The static rule for a built-in function or operator is not a class axiom. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-optatomictype a cov:ClauseCoverage ;
+    cov:clauseNumber "optatomictype" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf optatomictype (OptAtomicType). The static rule for a built-in function or operator is not a class axiom. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, with definition a signature that implementations make available as a function item. A 2010 function is not a function item, so https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en .
+
+xqsem:Coverage-d-1-1-features a cov:ClauseCoverage ;
+    cov:clauseNumber "d-1-1-features" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf d-1-1-features (D.1.1 Features). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-complex-type-content-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "complex-type-content-1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf complex-type-content (Complex type content). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-noid_d3e72033_doc-fs-ChildrenContent a cov:ClauseCoverage ;
+    cov:clauseNumber "noid_d3e72033.doc-fs-ChildrenContent" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf noid_d3e72033.doc-fs-ChildrenContent (D.1.3 Main mapping rules). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-d-1-4-1-use-default-and-fixed a cov:ClauseCoverage ;
+    cov:clauseNumber "d-1-4-1-use-default-and-fixed" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf d-1-4-1-use-default-and-fixed (D.1.4.1 use, default, and fixed). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-use-default-and-fixed-attributes a cov:ClauseCoverage ;
+    cov:clauseNumber "use-default-and-fixed-attributes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf use-default-and-fixed-attributes (Use, default, and fixed attributes). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-jd_map_use a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_map_use" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_map_use (D.1.4.2 minOccurs, maxOccurs, minLength, maxLength, and length). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-occurrence-attributes a cov:ClauseCoverage ;
+    cov:clauseNumber "occurrence-attributes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf occurrence-attributes (Occurrence attributes). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-jd_map_occurs a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_map_occurs" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_map_occurs (D.1.4.3 mixed). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-mixed-attribute a cov:ClauseCoverage ;
+    cov:clauseNumber "mixed-attribute" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf mixed-attribute (Mixed attribute). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-jd_map_mixed a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_map_mixed" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_map_mixed (D.1.4.4 nillable). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-nillable-attribute a cov:ClauseCoverage ;
+    cov:clauseNumber "nillable-attribute" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf nillable-attribute (Nillable attribute). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-jd_map_nillable a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_map_nillable" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_map_nillable (D.1.4.5 substitutionGroup). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-substitutiongroup-attribute a cov:ClauseCoverage ;
+    cov:clauseNumber "substitutiongroup-attribute" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf substitutiongroup-attribute (substitutionGroup attribute). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-jd_map_substitution a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_map_substitution" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_map_substitution (D.1.5 Anonymous type names). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-xml-schema-pragma-and-content a cov:ClauseCoverage ;
+    cov:clauseNumber "xml-schema-pragma-and-content" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf xml-schema-pragma-and-content (XML Schema Pragma and Content). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-jd_map_pragma a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_map_pragma" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_map_pragma (D.2.2 Include). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-d-2-3-redefine a cov:ClauseCoverage ;
+    cov:clauseNumber "d-2-3-redefine" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf d-2-3-redefine (D.2.3 Redefine). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-d-2-4-import a cov:ClauseCoverage ;
+    cov:clauseNumber "d-2-4-import" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf d-2-4-import (D.2.4 Import). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-d-3-1-global-attributes-declarations a cov:ClauseCoverage ;
+    cov:clauseNumber "d-3-1-global-attributes-declarations" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf d-3-1-global-attributes-declarations (D.3.1 Global attributes declarations). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-d-3-2-local-attribute-declarations a cov:ClauseCoverage ;
+    cov:clauseNumber "d-3-2-local-attribute-declarations" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf d-3-2-local-attribute-declarations (D.3.2 Local attribute declarations). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-d-4-1-global-element-declarations a cov:ClauseCoverage ;
+    cov:clauseNumber "d-4-1-global-element-declarations" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf d-4-1-global-element-declarations (D.4.1 Global element declarations). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-d-4-2-local-element-declarations a cov:ClauseCoverage ;
+    cov:clauseNumber "d-4-2-local-element-declarations" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf d-4-2-local-element-declarations (D.4.2 Local element declarations). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-complex-type-content-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "complex-type-content-2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf complex-type-content (Complex type content). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-doc-fs-ChildrenContent a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-fs-ChildrenContent" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-fs-ChildrenContent (D.5.1 Global complex type). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-d-5-2-local-complex-type a cov:ClauseCoverage ;
+    cov:clauseNumber "d-5-2-local-complex-type" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf d-5-2-local-complex-type (D.5.2 Local complex type). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-d-5-3-complex-type-with-simple-content a cov:ClauseCoverage ;
+    cov:clauseNumber "d-5-3-complex-type-with-simple-content" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf d-5-3-complex-type-with-simple-content (D.5.3 Complex type with simple content). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-jd_map_mixed_content a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_map_mixed_content" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_map_mixed_content (D.5.4 Complex type with complex content). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-d-6-attribute-uses a cov:ClauseCoverage ;
+    cov:clauseNumber "d-6-attribute-uses" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf d-6-attribute-uses (D.6 Attribute Uses). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-d-7-1-attribute-group-definitions a cov:ClauseCoverage ;
+    cov:clauseNumber "d-7-1-attribute-group-definitions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf d-7-1-attribute-group-definitions (D.7.1 Attribute group definitions). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-d-7-2-attribute-group-reference a cov:ClauseCoverage ;
+    cov:clauseNumber "d-7-2-attribute-group-reference" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf d-7-2-attribute-group-reference (D.7.2 Attribute group reference). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-d-8-model-group-definitions a cov:ClauseCoverage ;
+    cov:clauseNumber "d-8-model-group-definitions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf d-8-model-group-definitions (D.8 Model Group Definitions). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-d-9-1-all-groups a cov:ClauseCoverage ;
+    cov:clauseNumber "d-9-1-all-groups" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf d-9-1-all-groups (D.9.1 All groups). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-group-component a cov:ClauseCoverage ;
+    cov:clauseNumber "group-component" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf group-component (Group Component). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-doc-fs-GroupComponent a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-fs-GroupComponent" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf doc-fs-GroupComponent (D.9.3 Sequence groups). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-d-10-1-element-reference a cov:ClauseCoverage ;
+    cov:clauseNumber "d-10-1-element-reference" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf d-10-1-element-reference (D.10.1 Element reference). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-d-10-2-group-reference a cov:ClauseCoverage ;
+    cov:clauseNumber "d-10-2-group-reference" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf d-10-2-group-reference (D.10.2 Group reference). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-d-11-1-attribute-wildcards a cov:ClauseCoverage ;
+    cov:clauseNumber "d-11-1-attribute-wildcards" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf d-11-1-attribute-wildcards (D.11.1 Attribute wildcards). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-d-11-2-element-wildcards a cov:ClauseCoverage ;
+    cov:clauseNumber "d-11-2-element-wildcards" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf d-11-2-element-wildcards (D.11.2 Element wildcards). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-d-12-identity-constraint-definitions a cov:ClauseCoverage ;
+    cov:clauseNumber "d-12-identity-constraint-definitions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf d-12-identity-constraint-definitions (D.12 Identity-constraint Definitions). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-d-13-notation-declarations a cov:ClauseCoverage ;
+    cov:clauseNumber "d-13-notation-declarations" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf d-13-notation-declarations (D.13 Notation Declarations). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-d-14-annotation a cov:ClauseCoverage ;
+    cov:clauseNumber "d-14-annotation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf d-14-annotation (D.14 Annotation). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-d-15-1-global-simple-type-definition a cov:ClauseCoverage ;
+    cov:clauseNumber "d-15-1-global-simple-type-definition" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf d-15-1-global-simple-type-definition (D.15.1 Global simple type definition). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-d-15-2-local-simple-type-definition a cov:ClauseCoverage ;
+    cov:clauseNumber "d-15-2-local-simple-type-definition" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf d-15-2-local-simple-type-definition (D.15.2 Local simple type definition). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-d-15-3-simple-type-content a cov:ClauseCoverage ;
+    cov:clauseNumber "d-15-3-simple-type-content" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf d-15-3-simple-type-content (D.15.3 Simple type content). No ontology models XML Schema structures or datatypes of 28 October 2004. https://hiltonroscoe.com/ns/gufo/xsdstr# and https://hiltonroscoe.com/ns/gufo/xsddt# model the 5 April 2012 editions. The inductive component mapping is not an OWL subclass axiom."@en .
+
+xqsem:Coverage-e-1-normative-references a cov:ClauseCoverage ;
+    cov:clauseNumber "e-1-normative-references" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf e-1-normative-references (E.1 Normative References). A bibliographic entry is not an OWL import. The edition test for this entry is the citation record in ontology/references.ttl."@en .
+
+xqsem:Coverage-xpath-functions a cov:ClauseCoverage ;
+    cov:clauseNumber "xpath-functions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf xpath-functions (E.2 Non-normative References). A bibliographic entry is not an OWL import. The edition test for this entry is the citation record in ontology/references.ttl."@en .
+
+xqsem:Coverage-xquery-requirements a cov:ClauseCoverage ;
+    cov:clauseNumber "xquery-requirements" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf xquery-requirements (E.3 Background References). A bibliographic entry is not an OWL import. The edition test for this entry is the citation record in ontology/references.ttl."@en .
+
+xqsem:Coverage-f-1-1-type-resolution a cov:ClauseCoverage ;
+    cov:clauseNumber "f-1-1-type-resolution" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf f-1-1-type-resolution (F.1.1 Type resolution). Appendix F is a non-normative validation judgment. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-jd_resolves_to a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_resolves_to" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_resolves_to (F.1.2 Interleaving). Appendix F is a non-normative validation judgment. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-jd_interleave a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_interleave" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_interleave (F.1.3 Attribute filtering). Appendix F is a non-normative validation judgment. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-f-1-4-1-simply-erases a cov:ClauseCoverage ;
+    cov:clauseNumber "f-1-4-1-simply-erases" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf f-1-4-1-simply-erases (F.1.4.1 Simply erases). Appendix F is a non-normative validation judgment. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-jd_simply_erases_to a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_simply_erases_to" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_simply_erases_to (F.1.4.2 Erases). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-f-1-5-1-simply-annotate a cov:ClauseCoverage ;
+    cov:clauseNumber "f-1-5-1-simply-annotate" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf f-1-5-1-simply-annotate (F.1.5.1 Simply annotate). Appendix F is a non-normative validation judgment. OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-jd_cast_as a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_cast_as" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_cast_as (F.1.5.2 Nil-annotate). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-jd_nil_annotate_as a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_nil_annotate_as" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_nil_annotate_as (F.1.5.3 Annotate). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+
+xqsem:Coverage-jd_annotate_as a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_annotate_as" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Leaf jd_annotate_as (G Changes since the First Edition (Non-Normative)). OWL 2 DL has no hypothetical judgment, so the inference rule is not a subclass axiom."@en .
+

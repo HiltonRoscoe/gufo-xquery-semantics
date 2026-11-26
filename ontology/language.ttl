@@ -1,0 +1,812 @@
+@prefix xqsem: <https://hiltonroscoe.com/ns/gufo/xqsem#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom. Same decisions as the spine comment.
+# XDM 14 December 2010 is not imported. xdm:FunctionItem rdfs:subClassOf xdm:Item,
+# and xdm:Item rdfs:subClassOf the union of xdm:Node, xdm:FunctionItem, and
+# xsddt:AtomicValue, with definition "A node, a function item, or an atomic value."
+# Those axioms are false of a 2010 formal value.
+# No item, node, sequence, or atomic value is declared.
+# Functions and Operators 14 December 2010 is not imported.
+# fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem is false of a 2010 function.
+# Serialization 14 December 2010 is not imported.
+# ser31:JsonOutputMethod rdfs:subClassOf ser31:OutputMethod is false of that family.
+# XML 1.0 Fifth Edition, 26 November 2008, matches https://hiltonroscoe.com/ns/gufo/xml#.
+# No construct here is an element. Not imported.
+# Namespaces in XML 1.1 is cited undated. The ontology models 16 August 2006. Not imported.
+# Schema structures and datatypes are cited as 28 October 2004.
+# The ontologies model 5 April 2012. Not imported. No schema type is declared.
+# XQuery 1.0 and XPath 2.0, both 14 December 2010, are not the 21 March 2017 ontologies.
+# Those ontologies are not imported and no class here subclasses one of their classes.
+# markup:alignsWith is stated only in ontology/alignment.ttl and names each false axiom.
+# xpath31:Axis owl:equivalentClass of the thirteen axes, including the namespace axis,
+# is not false of the 2010 axis set. The class is still new because the modeled
+# language is XPath 3.1, 21 March 2017. That is T2, not a false-axiom stop.
+
+<https://hiltonroscoe.com/ns/gufo/xqsem#language> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO XQuery Formal Semantics language"@en ;
+    rdfs:comment """
+        Languages, judgments, environments, core forms, errors, and events
+        of the formal semantics of XQuery 1.0 and XPath 2.0, Second Edition,
+        14 December 2010. This module does not import the spine, the citation
+        vocabulary, or the coverage vocabulary. It does not import the 21 March 2017
+        XPath, XQuery, data-model, functions, or serialization ontologies.
+        A judgment is a situation. A rule is not an axiom.
+        Do not paste specification text.
+    """@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+# --- the recommendation and the languages it defines ---
+
+xqsem:FormalSemanticsRecommendation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:Recommendation ;
+    rdfs:label "formal semantics recommendation"@en ;
+    skos:definition "The W3C Recommendation that defines the formal semantics of XQuery 1.0 and XPath 2.0."@en ;
+    cov:clauseNumber "w3c-recommendation-14-december-2010-revised-7-september-2015" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind of markup:Recommendation. The document is not the language."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:FormalSemanticsLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "formal semantics language"@en ;
+    skos:definition "The formal language defined by this recommendation. It is the semantics of XQuery 1.0 and of XPath 2.0 when compatibility rules are not in effect."@en ;
+    cov:clauseNumber "abstract" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A different edition is a different language."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:XPath20Language a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    owl:disjointWith xqsem:FormalSemanticsLanguage , xqsem:XQuery10Language , xqsem:CoreLanguage ;
+    rdfs:label "XPath 2.0 language"@en ;
+    skos:definition "The surface language whose expressions this recommendation gives a meaning, when compatibility rules are not in effect."@en ;
+    cov:clauseNumber "abstract" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Not the 21 March 2017 language."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:XQuery10Language a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    owl:disjointWith xqsem:FormalSemanticsLanguage , xqsem:CoreLanguage ;
+    rdfs:label "XQuery 1.0 language"@en ;
+    skos:definition "The query language whose modules this recommendation gives a meaning. It embeds the XPath 2.0 language."@en ;
+    cov:clauseNumber "abstract" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. It does not embed XPath 3.1."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:CoreLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    owl:disjointWith xqsem:FormalSemanticsLanguage ;
+    rdfs:label "core language"@en ;
+    skos:definition "The small language to which surface phrases are normalized before static typing and evaluation."@en ;
+    cov:clauseNumber "abstract" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The core is not the surface language."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+# --- surface phrases that are not core phrases ---
+
+xqsem:SurfaceExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith xqsem:CoreExpression , xqsem:Judgment , xqsem:QueryModule ;
+    rdfs:label "surface expression"@en ;
+    skos:definition "A phrase of the surface grammar that normalization rewrites before the core judgments apply."@en ;
+    cov:clauseNumber "3-2-1-processing-model" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The surface phrase is not the core phrase."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:SurfaceFLWOR a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xqsem:SurfaceExpression ;
+    owl:disjointWith xqsem:CoreForExpression , xqsem:CoreLetExpression ;
+    rdfs:label "surface FLWOR"@en ;
+    skos:definition "A surface for or let expression. Normalization yields nested core for and let expressions. It has no window, count, or group clause."@en ;
+    cov:clauseNumber "for-flwor-expressions" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The surface phrase is not a core for and not a core let."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:QueryModule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith xqsem:CoreExpression , xqsem:LibraryModule , xqsem:Prolog ;
+    rdfs:label "query module"@en ;
+    skos:definition "A main module: a prolog together with one query body."@en ;
+    cov:clauseNumber "query-module" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The module text is not a run and not one expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:LibraryModule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith xqsem:CoreExpression , xqsem:Prolog ;
+    rdfs:label "library module"@en ;
+    skos:definition "A module that has a prolog and no query body."@en ;
+    cov:clauseNumber "doc-xquery-ModuleDecl" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:Prolog a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith xqsem:CoreExpression ;
+    rdfs:label "prolog"@en ;
+    skos:definition "The preamble of a module. It sets environment components and declares functions and variables."@en ;
+    cov:clauseNumber "jd_is_target_namespace_of_modules" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The prolog is not an expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:FunctionDeclaration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith xqsem:CoreExpression , xqsem:AuxiliaryFunction , xqsem:VariableDeclaration ;
+    rdfs:label "function declaration"@en ;
+    skos:definition "A prolog declaration of a user function, with a signature and a body expression."@en ;
+    cov:clauseNumber "function-declarations" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The declaration is not a function item and not an fs: auxiliary function."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:VariableDeclaration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith xqsem:CoreExpression , xqsem:CoreVariableReference ;
+    rdfs:label "variable declaration"@en ;
+    skos:definition "A prolog declaration that binds a variable name in the static environment."@en ;
+    cov:clauseNumber "doc-xquery-VarDecl" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The declaration is not a variable reference."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+# --- core expressions and the classifying form ---
+
+xqsem:CoreExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith xqsem:Judgment , xqsem:StaticEnvironment , xqsem:DynamicEnvironment ;
+    rdfs:label "core expression"@en ;
+    skos:definition "A phrase of the core language. Its denotation is a value of the 14 December 2010 data model: nodes and atomic values, with no function item, map, or array."@en ;
+    cov:clauseNumber "prod-core-Char" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Not a subclass of an XPath 3.1 expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:CoreExpressionForm a owl:Class , gufo:Type ;
+    gufo:categorizes xqsem:CoreExpression ;
+    rdfs:label "core expression form"@en ;
+    skos:definition "A kind of core expression. Each form classifies core expressions of that kind."@en ;
+    cov:clauseNumber "prod-core-Char" ;
+    rdfs:comment "Stereotype: gufo:Type. A classifying class. Instances subclass the categorized core expression. No local classifies property."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:CoreForExpression a owl:Class , gufo:AbstractIndividualType , xqsem:CoreExpressionForm ;
+    rdfs:subClassOf xqsem:CoreExpression ;
+    rdfs:label "core for expression"@en ;
+    skos:definition "A core expression that binds a variable to each item of a sequence and evaluates a return expression."@en ;
+    cov:clauseNumber "noid_d3e631.doc-xpath-ForExpr" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also a core expression form."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:CoreLetExpression a owl:Class , gufo:AbstractIndividualType , xqsem:CoreExpressionForm ;
+    rdfs:subClassOf xqsem:CoreExpression ;
+    owl:disjointWith xqsem:CoreForExpression ;
+    rdfs:label "core let expression"@en ;
+    skos:definition "A core expression that binds one variable and evaluates a return expression."@en ;
+    cov:clauseNumber "4-8-3-let-expression" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also a core expression form."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:CoreIfExpression a owl:Class , gufo:AbstractIndividualType , xqsem:CoreExpressionForm ;
+    rdfs:subClassOf xqsem:CoreExpression ;
+    rdfs:label "core conditional"@en ;
+    skos:definition "A core expression that chooses one branch from the effective boolean value of a test."@en ;
+    cov:clauseNumber "conditional-expression" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also a core expression form."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:CoreQuantifiedExpression a owl:Class , gufo:AbstractIndividualType , xqsem:CoreExpressionForm ;
+    rdfs:subClassOf xqsem:CoreExpression ;
+    rdfs:label "core quantified expression"@en ;
+    skos:definition "A core expression that tests a predicate for some or every item of a sequence."@en ;
+    cov:clauseNumber "quantified-expression" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also a core expression form."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:CorePathExpression a owl:Class , gufo:AbstractIndividualType , xqsem:CoreExpressionForm ;
+    rdfs:subClassOf xqsem:CoreExpression ;
+    rdfs:label "core path"@en ;
+    skos:definition "A core expression that walks from a context item along a step."@en ;
+    cov:clauseNumber "path-expressions" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also a core expression form."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:CoreStep a owl:Class , gufo:AbstractIndividualType , xqsem:CoreExpressionForm ;
+    rdfs:subClassOf xqsem:CoreExpression ;
+    rdfs:label "core step"@en ;
+    skos:definition "A core expression that selects nodes along one axis and applies a node test."@en ;
+    cov:clauseNumber "steps" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also a core expression form. The step is not the axis."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:CoreFunctionCall a owl:Class , gufo:AbstractIndividualType , xqsem:CoreExpressionForm ;
+    rdfs:subClassOf xqsem:CoreExpression ;
+    rdfs:label "core function call"@en ;
+    skos:definition "A core expression that applies a named function to argument expressions. The function is not a function item."@en ;
+    cov:clauseNumber "function-calls" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also a core expression form."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:CoreConstructor a owl:Class , gufo:AbstractIndividualType , xqsem:CoreExpressionForm ;
+    rdfs:subClassOf xqsem:CoreExpression ;
+    rdfs:label "core constructor"@en ;
+    skos:definition "A core expression that builds a node. The constructor is the expression, not the node."@en ;
+    cov:clauseNumber "constructors" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also a core expression form."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:CoreLiteral a owl:Class , gufo:AbstractIndividualType , xqsem:CoreExpressionForm ;
+    rdfs:subClassOf xqsem:CoreExpression ;
+    rdfs:label "core literal"@en ;
+    skos:definition "A core expression whose denotation is one atomic value written in the phrase."@en ;
+    cov:clauseNumber "literals" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also a core expression form. The literal is not the value."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:CoreVariableReference a owl:Class , gufo:AbstractIndividualType , xqsem:CoreExpressionForm ;
+    rdfs:subClassOf xqsem:CoreExpression ;
+    rdfs:label "core variable reference"@en ;
+    skos:definition "A core expression that reads the value bound to a variable in the dynamic environment."@en ;
+    cov:clauseNumber "variable-references" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also a core expression form."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:CoreContextItem a owl:Class , gufo:AbstractIndividualType , xqsem:CoreExpressionForm ;
+    rdfs:subClassOf xqsem:CoreExpression ;
+    rdfs:label "core context item"@en ;
+    skos:definition "A core expression that reads the context item of the focus."@en ;
+    cov:clauseNumber "doc-core-ParenthesizedExpr" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also a core expression form."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:CoreSequenceExpression a owl:Class , gufo:AbstractIndividualType , xqsem:CoreExpressionForm ;
+    rdfs:subClassOf xqsem:CoreExpression ;
+    rdfs:label "core sequence expression"@en ;
+    skos:definition "A core expression that concatenates the values of its operand expressions."@en ;
+    cov:clauseNumber "constructing-sequences" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also a core expression form."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:CoreArithmeticExpression a owl:Class , gufo:AbstractIndividualType , xqsem:CoreExpressionForm ;
+    rdfs:subClassOf xqsem:CoreExpression ;
+    rdfs:label "core arithmetic expression"@en ;
+    skos:definition "A core expression that applies an arithmetic operator after atomization."@en ;
+    cov:clauseNumber "arithmetic-expressions" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also a core expression form."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:CoreComparisonExpression a owl:Class , gufo:AbstractIndividualType , xqsem:CoreExpressionForm ;
+    rdfs:subClassOf xqsem:CoreExpression ;
+    rdfs:label "core comparison"@en ;
+    skos:definition "A core expression that compares values or nodes and denotes a boolean."@en ;
+    cov:clauseNumber "comparison-expressions" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also a core expression form."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:CoreLogicalExpression a owl:Class , gufo:AbstractIndividualType , xqsem:CoreExpressionForm ;
+    rdfs:subClassOf xqsem:CoreExpression ;
+    rdfs:label "core logical expression"@en ;
+    skos:definition "A core expression that combines effective boolean values with and or or."@en ;
+    cov:clauseNumber "logical-expressions" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also a core expression form."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:CoreFilterExpression a owl:Class , gufo:AbstractIndividualType , xqsem:CoreExpressionForm ;
+    rdfs:subClassOf xqsem:CoreExpression ;
+    rdfs:label "core filter"@en ;
+    skos:definition "A core expression that keeps the items of a sequence for which a predicate holds."@en ;
+    cov:clauseNumber "filter-expression" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also a core expression form."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:CoreSequenceTypeExpression a owl:Class , gufo:AbstractIndividualType , xqsem:CoreExpressionForm ;
+    rdfs:subClassOf xqsem:CoreExpression ;
+    owl:disjointWith xqsem:FormalSequenceType ;
+    rdfs:label "core sequence-type expression"@en ;
+    skos:definition "A core expression that tests whether a value matches a formal sequence type. The expression is not the type."@en ;
+    cov:clauseNumber "sequencetype-expressions" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also a core expression form."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:CoreValidateExpression a owl:Class , gufo:AbstractIndividualType , xqsem:CoreExpressionForm ;
+    rdfs:subClassOf xqsem:CoreExpression ;
+    rdfs:label "core validate expression"@en ;
+    skos:definition "A core expression that validates a constructed element against a schema type named in the static environment."@en ;
+    cov:clauseNumber "4-13-2-validating-a-document-node" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also a core expression form. The schema type is not declared here."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:CoreExtensionExpression a owl:Class , gufo:AbstractIndividualType , xqsem:CoreExpressionForm ;
+    rdfs:subClassOf xqsem:CoreExpression ;
+    rdfs:label "core extension expression"@en ;
+    skos:definition "A core expression that carries an implementation extension and a fallback expression."@en ;
+    cov:clauseNumber "doc-xquery-PragmaContents" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also a core expression form."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+[] a owl:AllDisjointClasses ;
+    owl:members (
+        xqsem:CoreForExpression
+        xqsem:CoreLetExpression
+        xqsem:CoreIfExpression
+        xqsem:CoreQuantifiedExpression
+        xqsem:CorePathExpression
+        xqsem:CoreStep
+        xqsem:CoreFunctionCall
+        xqsem:CoreConstructor
+        xqsem:CoreLiteral
+        xqsem:CoreVariableReference
+        xqsem:CoreContextItem
+        xqsem:CoreSequenceExpression
+        xqsem:CoreArithmeticExpression
+        xqsem:CoreComparisonExpression
+        xqsem:CoreLogicalExpression
+        xqsem:CoreFilterExpression
+        xqsem:CoreSequenceTypeExpression
+        xqsem:CoreValidateExpression
+        xqsem:CoreExtensionExpression
+    ) .
+
+# --- axes. The 3.1 oneOf is not false. T2 still forbids import and subclass. ---
+
+xqsem:Axis a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith xqsem:CoreStep , xqsem:CoreExpression ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            xqsem:childAxis xqsem:descendantAxis xqsem:parentAxis xqsem:ancestorAxis
+            xqsem:followingSiblingAxis xqsem:precedingSiblingAxis
+            xqsem:followingAxis xqsem:precedingAxis
+            xqsem:attributeAxis xqsem:selfAxis
+            xqsem:descendantOrSelfAxis xqsem:ancestorOrSelfAxis
+            xqsem:namespaceAxis
+        )
+    ] ;
+    rdfs:label "axis"@en ;
+    skos:definition "One of the thirteen axes of the 14 December 2010 formal semantics, including the namespace axis."@en ;
+    cov:clauseNumber "axes" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom of the 21 March 2017 axis class is false of this set. The class is not a subclass and the ontology is not imported, because that ontology models a different edition."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:childAxis a xqsem:Axis ; rdfs:label "child"@en .
+xqsem:descendantAxis a xqsem:Axis ; rdfs:label "descendant"@en .
+xqsem:parentAxis a xqsem:Axis ; rdfs:label "parent"@en .
+xqsem:ancestorAxis a xqsem:Axis ; rdfs:label "ancestor"@en .
+xqsem:followingSiblingAxis a xqsem:Axis ; rdfs:label "following-sibling"@en .
+xqsem:precedingSiblingAxis a xqsem:Axis ; rdfs:label "preceding-sibling"@en .
+xqsem:followingAxis a xqsem:Axis ; rdfs:label "following"@en .
+xqsem:precedingAxis a xqsem:Axis ; rdfs:label "preceding"@en .
+xqsem:attributeAxis a xqsem:Axis ; rdfs:label "attribute"@en .
+xqsem:selfAxis a xqsem:Axis ; rdfs:label "self"@en .
+xqsem:descendantOrSelfAxis a xqsem:Axis ; rdfs:label "descendant-or-self"@en .
+xqsem:ancestorOrSelfAxis a xqsem:Axis ; rdfs:label "ancestor-or-self"@en .
+xqsem:namespaceAxis a xqsem:Axis ; rdfs:label "namespace"@en .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        xqsem:childAxis xqsem:descendantAxis xqsem:parentAxis xqsem:ancestorAxis
+        xqsem:followingSiblingAxis xqsem:precedingSiblingAxis
+        xqsem:followingAxis xqsem:precedingAxis
+        xqsem:attributeAxis xqsem:selfAxis
+        xqsem:descendantOrSelfAxis xqsem:ancestorOrSelfAxis
+        xqsem:namespaceAxis
+    ) .
+
+# --- formal types. Not schema types and not sequence types of function items. ---
+
+xqsem:FormalSequenceType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith xqsem:CoreExpression , xqsem:FormalItemType ;
+    rdfs:label "formal sequence type"@en ;
+    skos:definition "A type expression of the formal notation over item types and occurrence indicators. It is not a schema datatype and it is not a function test, a map test, or an array test."@en ;
+    cov:clauseNumber "sequencetype" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Facets and identity constraints are outside this notation. The 28 October 2004 schema ontology is missing from the import, and the 5 April 2012 datatype ontology is a different edition."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:FormalItemType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith xqsem:CoreExpression ;
+    rdfs:label "formal item type"@en ;
+    skos:definition "A type expression that matches one item, which in this edition is a node or an atomic value."@en ;
+    cov:clauseNumber "item-types" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Not a function item."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:AuxiliaryFunction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith xqsem:CoreFunctionCall , xqsem:CoreExpression ;
+    rdfs:label "auxiliary function"@en ;
+    skos:definition "A function introduced by the formal semantics, in the fs namespace, to state the meaning of surface constructs. It is not a function item."@en ;
+    cov:clauseNumber "2-5-functions-and-operators" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The function bodies stay recorded. The owner signature is a function item, which is false here."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+# --- judgments are situations. Events are the processing runs. ---
+
+xqsem:Judgment a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    owl:disjointWith xqsem:Normalization , xqsem:StaticAnalysis , xqsem:DynamicEvaluation , xqsem:ModuleEvaluation , xqsem:Atomization ;
+    rdfs:label "judgment"@en ;
+    skos:definition "A situation in which a phrase stands in a formal relation to an environment and a conclusion."@en ;
+    cov:clauseNumber "noid_d3e668.doc-fs-Definition" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType. The judgment is not the event that derives it and not the phrase."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:NormalizationJudgment a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf xqsem:Judgment ;
+    owl:disjointWith xqsem:Normalization ;
+    rdfs:label "normalization judgment"@en ;
+    skos:definition "A situation in which a surface phrase normalizes to a core phrase."@en ;
+    cov:clauseNumber "processing_dynamic" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:StaticTypingJudgment a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf xqsem:Judgment ;
+    owl:disjointWith xqsem:StaticAnalysis ;
+    rdfs:label "static typing judgment"@en ;
+    skos:definition "A situation in which a core phrase has a formal type in a static environment."@en ;
+    cov:clauseNumber "jd_map_expr" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:DynamicEvaluationJudgment a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf xqsem:Judgment ;
+    owl:disjointWith xqsem:DynamicEvaluation ;
+    rdfs:label "dynamic evaluation judgment"@en ;
+    skos:definition "A situation in which a core phrase yields a value in a dynamic environment."@en ;
+    cov:clauseNumber "jd_has_type" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType. The yielded value is not declared here."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:SubtypingJudgment a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf xqsem:Judgment ;
+    owl:disjointWith xqsem:StaticTypingJudgment , xqsem:DynamicEvaluationJudgment , xqsem:NormalizationJudgment ;
+    rdfs:label "subtyping judgment"@en ;
+    skos:definition "A situation in which one formal sequence type is a subtype of another."@en ;
+    cov:clauseNumber "jd_map_expr" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType. The inductive derivation is not an OWL subclass axiom."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+[] a owl:AllDisjointClasses ;
+    owl:members (
+        xqsem:NormalizationJudgment
+        xqsem:StaticTypingJudgment
+        xqsem:DynamicEvaluationJudgment
+        xqsem:SubtypingJudgment
+    ) .
+
+xqsem:StaticEnvironment a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith xqsem:DynamicEnvironment , xqsem:Focus ;
+    rdfs:label "static environment"@en ;
+    skos:definition "The component record used by static judgments: namespaces, types, functions, variables, and the processing policies of a 2010 module."@en ;
+    cov:clauseNumber "jd_isin" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. It does not carry every component of a 21 March 2017 static context."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:DynamicEnvironment a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith xqsem:Focus ;
+    rdfs:label "dynamic environment"@en ;
+    skos:definition "The component record used by dynamic judgments: the focus, variable values, and the date and time components of a 2010 evaluation."@en ;
+    cov:clauseNumber "jd_func_qname_expands_to" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Its static components are the 2010 components."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:Focus a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith xqsem:CoreContextItem ;
+    rdfs:label "focus"@en ;
+    skos:definition "The context item, context position, and context size of a dynamic environment."@en ;
+    cov:clauseNumber "jd_func_qname_expands_to" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The context item is not ranged to a 2017 item class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+# Policies are closed enumerations of abstract individuals.
+
+xqsem:BoundarySpacePolicy a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( xqsem:preserveBoundary xqsem:stripBoundary ) ] ;
+    rdfs:label "boundary-space policy"@en ;
+    skos:definition "The policy that says whether boundary whitespace in a constructor is preserved or stripped."@en ;
+    cov:clauseNumber "4-7-1-4-boundary-whitespace" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:preserveBoundary a xqsem:BoundarySpacePolicy ; rdfs:label "preserve"@en .
+xqsem:stripBoundary a xqsem:BoundarySpacePolicy ; rdfs:label "strip"@en .
+[] a owl:AllDifferent ; owl:distinctMembers ( xqsem:preserveBoundary xqsem:stripBoundary ) .
+
+xqsem:ConstructionMode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( xqsem:preserveConstruction xqsem:stripConstruction ) ] ;
+    rdfs:label "construction mode"@en ;
+    skos:definition "The policy that says whether a constructed element keeps the type annotations of its content."@en ;
+    cov:clauseNumber "doc-core-ConstructionDecl" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:preserveConstruction a xqsem:ConstructionMode ; rdfs:label "preserve"@en .
+xqsem:stripConstruction a xqsem:ConstructionMode ; rdfs:label "strip"@en .
+[] a owl:AllDifferent ; owl:distinctMembers ( xqsem:preserveConstruction xqsem:stripConstruction ) .
+
+xqsem:OrderingMode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( xqsem:orderedMode xqsem:unorderedMode ) ] ;
+    rdfs:label "ordering mode"@en ;
+    skos:definition "The policy that says whether path results keep document order."@en ;
+    cov:clauseNumber "doc-xquery-OrderingModeDecl" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Document order itself has no OWL sequence constructor and stays recorded."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:orderedMode a xqsem:OrderingMode ; rdfs:label "ordered"@en .
+xqsem:unorderedMode a xqsem:OrderingMode ; rdfs:label "unordered"@en .
+[] a owl:AllDifferent ; owl:distinctMembers ( xqsem:orderedMode xqsem:unorderedMode ) .
+
+xqsem:EmptyOrderMode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( xqsem:emptyGreatest xqsem:emptyLeast ) ] ;
+    rdfs:label "empty-order mode"@en ;
+    skos:definition "The policy that places the empty sequence greatest or least in an order by comparison."@en ;
+    cov:clauseNumber "doc-xquery-EmptyOrderDecl" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:emptyGreatest a xqsem:EmptyOrderMode ; rdfs:label "empty greatest"@en .
+xqsem:emptyLeast a xqsem:EmptyOrderMode ; rdfs:label "empty least"@en .
+[] a owl:AllDifferent ; owl:distinctMembers ( xqsem:emptyGreatest xqsem:emptyLeast ) .
+
+xqsem:CopyNamespacesMode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            xqsem:preserveInherit xqsem:preserveNoInherit
+            xqsem:noPreserveInherit xqsem:noPreserveNoInherit
+        )
+    ] ;
+    rdfs:label "copy-namespaces mode"@en ;
+    skos:definition "The four-way policy for preserving and inheriting namespace bindings on a copied element."@en ;
+    cov:clauseNumber "doc-xquery-InheritMode" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The four pairs are the 2010 set."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:preserveInherit a xqsem:CopyNamespacesMode ; rdfs:label "preserve, inherit"@en .
+xqsem:preserveNoInherit a xqsem:CopyNamespacesMode ; rdfs:label "preserve, no-inherit"@en .
+xqsem:noPreserveInherit a xqsem:CopyNamespacesMode ; rdfs:label "no-preserve, inherit"@en .
+xqsem:noPreserveNoInherit a xqsem:CopyNamespacesMode ; rdfs:label "no-preserve, no-inherit"@en .
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        xqsem:preserveInherit xqsem:preserveNoInherit
+        xqsem:noPreserveInherit xqsem:noPreserveNoInherit
+    ) .
+
+# --- errors ---
+
+xqsem:StaticTypeError a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    owl:disjointWith xqsem:DynamicError , xqsem:Judgment , xqsem:CoreExpression ;
+    rdfs:label "static type error"@en ;
+    skos:definition "A situation in which the static typing judgment fails. It is not a dynamic error."@en ;
+    cov:clauseNumber "jd_yields" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType. Subclass of markup:Violation."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:DynamicError a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    owl:disjointWith xqsem:Judgment , xqsem:CoreExpression ;
+    rdfs:label "dynamic error"@en ;
+    skos:definition "A situation in which dynamic evaluation fails."@en ;
+    cov:clauseNumber "jd_yields" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType. Subclass of markup:Violation."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+# --- processor, modes, and events ---
+
+xqsem:FormalSemanticsProcessor a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith xqsem:ModuleEvaluation , xqsem:DynamicEvaluation , xqsem:StaticAnalysis , xqsem:Normalization , xqsem:Atomization , xqsem:Judgment , xqsem:CoreExpression ;
+    rdfs:label "formal semantics processor"@en ;
+    skos:definition "A processor that normalizes, statically types, and evaluates phrases of the 14 December 2010 formal semantics."@en ;
+    cov:clauseNumber "3-2-1-processing-model" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. No finer gUFO class. It does not evaluate XPath 3.1 expressions."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:CompatibilityMode a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty gufo:inheresIn ;
+        owl:qualifiedCardinality "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> ;
+        owl:onClass xqsem:FormalSemanticsProcessor
+    ] ;
+    rdfs:label "compatibility mode"@en ;
+    skos:definition "A mode of a formal semantics processor that records whether XPath 1.0 compatibility rules are in effect. The judgments of this recommendation apply when they are not."@en ;
+    cov:clauseNumber "1-1-normative-and-informative-sections" ;
+    rdfs:comment "Particular: mode. Stereotype: gufo:Kind. Subclass of gufo:IntrinsicMode, so it inheres in exactly one bearer, and that bearer is a formal semantics processor."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:StaticTypingFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty gufo:inheresIn ;
+        owl:qualifiedCardinality "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> ;
+        owl:onClass xqsem:FormalSemanticsProcessor
+    ] ;
+    owl:disjointWith xqsem:CompatibilityMode ;
+    rdfs:label "static typing feature"@en ;
+    skos:definition "A feature of a formal semantics processor that records whether static type errors are raised."@en ;
+    cov:clauseNumber "6-1-1-static-typing-extensions" ;
+    rdfs:comment "Particular: mode. Stereotype: gufo:Kind. Subclass of gufo:IntrinsicMode, so it inheres in exactly one bearer, and that bearer is a formal semantics processor."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:Normalization a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith xqsem:StaticAnalysis , xqsem:DynamicEvaluation , xqsem:ModuleEvaluation , xqsem:Atomization ;
+    rdfs:label "normalization"@en ;
+    skos:definition "An event in which a processor rewrites one surface phrase to one core phrase."@en ;
+    cov:clauseNumber "3-2-1-processing-model" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The event is not the normalization judgment."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:StaticAnalysis a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith xqsem:DynamicEvaluation , xqsem:ModuleEvaluation , xqsem:Atomization ;
+    rdfs:label "static analysis"@en ;
+    skos:definition "An event in which a processor derives the static type of a phrase, or of a module together with its prolog."@en ;
+    cov:clauseNumber "3-2-1-processing-model" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The event is not the static typing judgment."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:DynamicEvaluation a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith xqsem:ModuleEvaluation , xqsem:Atomization ;
+    rdfs:label "dynamic evaluation"@en ;
+    skos:definition "An event in which a processor evaluates one core expression in one dynamic environment."@en ;
+    cov:clauseNumber "3-2-1-processing-model" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The event is not the dynamic evaluation judgment. The result is not a function item."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:ModuleEvaluation a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith xqsem:Atomization ;
+    rdfs:label "module evaluation"@en ;
+    skos:definition "An event in which a processor evaluates one query module, applying its prolog, and obtains a value that is not a function item."@en ;
+    cov:clauseNumber "query-module" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. A module evaluation is not the evaluation of one expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:Atomization a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "atomization"@en ;
+    skos:definition "An event in which a processor replaces each node in a value by its typed value. There is no function-item case."@en ;
+    cov:clauseNumber "3-4-2-atomization" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:ImplementationDefinedAspect a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith xqsem:ImplementationDependentAspect , xqsem:CoreExpression ;
+    rdfs:label "implementation-defined aspect"@en ;
+    skos:definition "A latitude left to each implementation, which documents the choice it makes."@en ;
+    cov:clauseNumber "1-1-normative-and-informative-sections" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+xqsem:ImplementationDependentAspect a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith xqsem:CoreExpression ;
+    rdfs:label "implementation-dependent aspect"@en ;
+    skos:definition "A latitude on which implementations may differ and need not document a single choice."@en ;
+    cov:clauseNumber "1-1-normative-and-informative-sections" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqsem#language> .
+
+# --- properties. No local classifies property. No data-model range. ---
+
+xqsem:hasStaticEnvironment a owl:ObjectProperty ;
+    rdfs:domain xqsem:Judgment ;
+    rdfs:range xqsem:StaticEnvironment ;
+    rdfs:label "has static environment"@en ;
+    skos:definition "Relates a judgment to the static environment it uses."@en ;
+    cov:clauseNumber "jd_isin" .
+
+xqsem:hasDynamicEnvironment a owl:ObjectProperty ;
+    rdfs:domain xqsem:DynamicEvaluationJudgment ;
+    rdfs:range xqsem:DynamicEnvironment ;
+    rdfs:label "has dynamic environment"@en ;
+    skos:definition "Relates a dynamic evaluation judgment to the dynamic environment it uses."@en ;
+    cov:clauseNumber "jd_has_type" .
+
+xqsem:hasSubjectPhrase a owl:ObjectProperty ;
+    rdfs:domain xqsem:Judgment ;
+    rdfs:range xqsem:CoreExpression ;
+    rdfs:label "has subject phrase"@en ;
+    skos:definition "Relates a judgment to the core phrase it is about."@en ;
+    cov:clauseNumber "noid_d3e668.doc-fs-Definition" .
+
+xqsem:hasFocus a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xqsem:DynamicEnvironment ;
+    rdfs:range xqsem:Focus ;
+    rdfs:label "has focus"@en ;
+    skos:definition "Relates a dynamic environment to its focus."@en ;
+    cov:clauseNumber "jd_func_qname_expands_to" .
+
+xqsem:hasBoundarySpace a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xqsem:StaticEnvironment ;
+    rdfs:range xqsem:BoundarySpacePolicy ;
+    rdfs:label "has boundary-space policy"@en ;
+    skos:definition "Relates a static environment to its boundary-space policy."@en ;
+    cov:clauseNumber "4-7-1-4-boundary-whitespace" .
+
+xqsem:hasConstructionMode a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xqsem:StaticEnvironment ;
+    rdfs:range xqsem:ConstructionMode ;
+    rdfs:label "has construction mode"@en ;
+    skos:definition "Relates a static environment to its construction mode."@en ;
+    cov:clauseNumber "doc-core-ConstructionDecl" .
+
+xqsem:hasOrderingMode a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xqsem:StaticEnvironment ;
+    rdfs:range xqsem:OrderingMode ;
+    rdfs:label "has ordering mode"@en ;
+    skos:definition "Relates a static environment to its ordering mode."@en ;
+    cov:clauseNumber "doc-xquery-OrderingModeDecl" .
+
+xqsem:hasEmptyOrder a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xqsem:StaticEnvironment ;
+    rdfs:range xqsem:EmptyOrderMode ;
+    rdfs:label "has empty order"@en ;
+    skos:definition "Relates a static environment to its empty-order mode."@en ;
+    cov:clauseNumber "doc-xquery-EmptyOrderDecl" .
+
+xqsem:hasCopyNamespaces a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xqsem:StaticEnvironment ;
+    rdfs:range xqsem:CopyNamespacesMode ;
+    rdfs:label "has copy-namespaces mode"@en ;
+    skos:definition "Relates a static environment to its copy-namespaces mode."@en ;
+    cov:clauseNumber "doc-xquery-InheritMode" .
+
+xqsem:normalizesTo a owl:ObjectProperty ;
+    rdfs:domain xqsem:NormalizationJudgment ;
+    rdfs:range xqsem:CoreExpression ;
+    rdfs:label "normalizes to"@en ;
+    skos:definition "Relates a normalization judgment to the core phrase it concludes."@en ;
+    cov:clauseNumber "processing_dynamic" .
+
+xqsem:hasProlog a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xqsem:QueryModule ;
+    rdfs:range xqsem:Prolog ;
+    rdfs:label "has prolog"@en ;
+    skos:definition "Relates a query module to its prolog."@en ;
+    cov:clauseNumber "jd_is_target_namespace_of_modules" .
+
+xqsem:hasQueryBody a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xqsem:QueryModule ;
+    rdfs:range xqsem:CoreExpression ;
+    rdfs:label "has query body"@en ;
+    skos:definition "Relates a query module to the core expression that is its body after normalization."@en ;
+    cov:clauseNumber "query-module" .
+
+xqsem:declaresFunction a owl:ObjectProperty ;
+    rdfs:domain xqsem:Prolog ;
+    rdfs:range xqsem:FunctionDeclaration ;
+    rdfs:label "declares function"@en ;
+    skos:definition "Relates a prolog to a function declaration it contains."@en ;
+    cov:clauseNumber "function-declarations" .
+
+# Example links live in this module so the properties stay object properties.
+xqsem:exampleEnvironment xqsem:hasBoundarySpace xqsem:preserveBoundary ;
+    xqsem:hasConstructionMode xqsem:stripConstruction ;
+    xqsem:hasOrderingMode xqsem:orderedMode ;
+    xqsem:hasEmptyOrder xqsem:emptyLeast ;
+    xqsem:hasCopyNamespaces xqsem:preserveInherit .
+xqsem:exampleJudgment xqsem:hasStaticEnvironment xqsem:exampleEnvironment ;
+    xqsem:hasSubjectPhrase xqsem:exampleFor .

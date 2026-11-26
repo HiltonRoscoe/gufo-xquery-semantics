@@ -1,0 +1,105 @@
+@prefix xqsem: <https://hiltonroscoe.com/ns/gufo/xqsem#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#> .
+@prefix fo31: <https://hiltonroscoe.com/ns/gufo/xpath-functions#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Alignment only. This module does not import the 21 March 2017 ontologies
+# and does not redeclare markup:alignsWith. Each comment names the owner axiom
+# that is false of the 14 December 2010 object. A class with no false owner
+# axiom is not listed. xpath31:Axis owl:equivalentClass of the thirteen axes,
+# including the namespace axis, is not false, so xqsem:Axis is not aligned.
+# xpath31:Focus has no owner axiom that is false of a 2010 focus, so it is
+# not aligned. The class is still not a subclass, because the modeled
+# language is XPath 3.1, 21 March 2017.
+
+<https://hiltonroscoe.com/ns/gufo/xqsem#alignment> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO XQuery Formal Semantics alignment"@en ;
+    rdfs:comment "Same-idea links to the 21 March 2017 XPath, XQuery, and function ontologies. Not subclasses. Not imports."@en .
+
+# xpath31:XPath31Language skos:definition "The formal language defined by the XPath 3.1 recommendation of 21 March 2017."
+# rdfs:comment "A different edition is a different language."
+xqsem:XPath20Language markup:alignsWith xpath31:XPath31Language .
+
+# xquery31:XQuery31Language skos:definition "The formal language defined by the XQuery 3.1 recommendation. It embeds XPath 3.1 and supplies the static context and the dynamic context."
+xqsem:XQuery10Language markup:alignsWith xquery31:XQuery31Language .
+
+# xpath31:Expression skos:definition "An XPath 3.1 expression. Its value is one sequence."
+# rdfs:comment "The value is an XDM sequence, which may contain nodes, atomic values, function items, maps, and arrays."
+# That value space is false of a 2010 core expression. Each core form would inherit it, so each form is aligned to the 3.1 class and is not a subclass.
+xqsem:CoreExpression markup:alignsWith xpath31:Expression .
+xqsem:CoreForExpression markup:alignsWith xpath31:ForExpression .
+xqsem:CoreLetExpression markup:alignsWith xpath31:LetExpression .
+xqsem:CoreIfExpression markup:alignsWith xpath31:ConditionalExpression .
+xqsem:CoreQuantifiedExpression markup:alignsWith xpath31:QuantifiedExpression .
+xqsem:CorePathExpression markup:alignsWith xpath31:PathExpression .
+xqsem:CoreStep markup:alignsWith xpath31:Step .
+xqsem:CoreLiteral markup:alignsWith xpath31:Literal .
+xqsem:CoreVariableReference markup:alignsWith xpath31:VariableReference .
+xqsem:CoreContextItem markup:alignsWith xpath31:ContextItemExpression .
+xqsem:CoreSequenceExpression markup:alignsWith xpath31:SequenceExpression .
+xqsem:CoreArithmeticExpression markup:alignsWith xpath31:ArithmeticExpression .
+xqsem:CoreComparisonExpression markup:alignsWith xpath31:ComparisonExpression .
+xqsem:CoreLogicalExpression markup:alignsWith xpath31:LogicalExpression .
+xqsem:CoreFilterExpression markup:alignsWith xpath31:FilterExpression .
+xqsem:CoreSequenceTypeExpression markup:alignsWith xpath31:SequenceTypeExpression .
+xqsem:CoreConstructor markup:alignsWith xquery31:NodeConstructor .
+
+# xpath31:hasFunction rdfs:range xdm:FunctionItem, and the domain includes xpath31:FunctionCall.
+# A 2010 call does not denote a function item.
+xqsem:CoreFunctionCall markup:alignsWith xpath31:FunctionCall .
+
+# xquery31:FlworExpression skos:definition "An expression that builds a stream of tuples from for, let, and window clauses, then filters, counts, groups, and orders that stream, and returns one sequence."
+# A 2010 FLWOR has no window, count, or group clause.
+xqsem:SurfaceFLWOR markup:alignsWith xquery31:FlworExpression .
+
+# xquery31:XQueryStaticContext skos:definition "The static context of an XQuery module. It has every component of an XPath 3.1 static context, and it also carries boundary space, construction, ordering, empty order, and copy-namespaces."
+xqsem:StaticEnvironment markup:alignsWith xquery31:XQueryStaticContext .
+
+# xpath31:DynamicContext skos:definition "The information available while an expression is evaluated, including every static-context component and the focus."
+# Those static-context components are the 21 March 2017 components.
+xqsem:DynamicEnvironment markup:alignsWith xpath31:DynamicContext .
+
+# xpath31:TypeError rdfs:subClassOf xpath31:DynamicError.
+# skos:definition "A dynamic error raised when the type of a value is not the type the expression requires."
+# rdfs:comment "The error situation is still a dynamic error."
+# Failure of the 2010 static typing judgment is not a dynamic error.
+xqsem:StaticTypeError markup:alignsWith xpath31:TypeError .
+
+# xpath31:SequenceType rdfs:comment "item tests, function tests, map tests, and array tests are sequence types and are not schema datatypes."
+xqsem:FormalSequenceType markup:alignsWith xpath31:SequenceType .
+
+# fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem.
+# skos:definition "A signature that implementations make available as a function item."
+xqsem:AuxiliaryFunction markup:alignsWith fo31:FunctionSignature .
+
+# xquery31:XQueryProcessor skos:definition "A processor that analyzes a query and runs it. It also analyzes and evaluates the XPath 3.1 expressions the query embeds."
+# xpath31:XPathProcessor skos:definition "A processor that analyzes and evaluates XPath 3.1 expressions for a host language."
+xqsem:FormalSemanticsProcessor markup:alignsWith xquery31:XQueryProcessor .
+xqsem:FormalSemanticsProcessor markup:alignsWith xpath31:XPathProcessor .
+
+# owl:qualifiedCardinality 1 on gufo:inheresIn, owl:onClass xpath31:XPathProcessor.
+# That bearer is a processor of XPath 3.1. A 2010 mode inheres in a formal semantics processor.
+xqsem:CompatibilityMode markup:alignsWith xpath31:CompatibilityMode .
+xqsem:StaticTypingFeature markup:alignsWith xpath31:StaticTypingFeature .
+
+# xpath31:StaticAnalysis skos:definition "An event in which a processor analyzes one expression against one static context."
+# Analysis of a 2010 module applies a prolog as well as one expression.
+xqsem:StaticAnalysis markup:alignsWith xpath31:StaticAnalysis .
+
+# xpath31:Evaluation rdfs:comment "The result is an XDM sequence."
+# xdm:FunctionItem rdfs:subClassOf xdm:Item, and xdm:Item rdfs:subClassOf xdm:Sequence,
+# with definition "A node, a function item, or an atomic value."
+# A 2010 evaluation result is not a function item.
+xqsem:DynamicEvaluation markup:alignsWith xpath31:Evaluation .
+
+# xpath31:Atomization rdfs:comment "A function item has no typed value, and atomizing one raises a type error."
+# A 2010 atomization has no function-item case.
+xqsem:Atomization markup:alignsWith xpath31:Atomization .
+
+# xquery31:hasQueryResult rdfs:range xdm:Sequence, and the same function-item axiom makes that sequence able to contain a function item.
+xqsem:ModuleEvaluation markup:alignsWith xquery31:QueryRun .

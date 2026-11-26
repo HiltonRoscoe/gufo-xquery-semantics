@@ -1,0 +1,53 @@
+@prefix xqsem: <https://hiltonroscoe.com/ns/gufo/xqsem#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xqsem#language-abox> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO XQuery Formal Semantics examples"@en ;
+    rdfs:comment "Example individuals for the 14 December 2010 formal semantics. The core for individual is not an instance of the classifying form."@en .
+
+xqsem:exampleRecommendation a xqsem:FormalSemanticsRecommendation ;
+    rdfs:label "example formal semantics recommendation"@en ;
+    markup:defines xqsem:exampleSemanticsLanguage , xqsem:exampleXPath , xqsem:exampleXQuery , xqsem:exampleCore .
+
+xqsem:exampleSemanticsLanguage a xqsem:FormalSemanticsLanguage ;
+    rdfs:label "example formal semantics language"@en .
+
+xqsem:exampleXPath a xqsem:XPath20Language ;
+    rdfs:label "example XPath 2.0 language"@en .
+
+xqsem:exampleXQuery a xqsem:XQuery10Language ;
+    rdfs:label "example XQuery 1.0 language"@en .
+
+xqsem:exampleCore a xqsem:CoreLanguage ;
+    rdfs:label "example core language"@en .
+
+xqsem:exampleFor a xqsem:CoreForExpression ;
+    rdfs:label "example core for"@en .
+
+xqsem:exampleEnvironment a xqsem:StaticEnvironment ;
+    rdfs:label "example static environment"@en .
+
+xqsem:exampleJudgment a xqsem:StaticTypingJudgment ;
+    rdfs:label "example static typing judgment"@en .
+
+xqsem:exampleStaticTypeError a xqsem:StaticTypeError ;
+    rdfs:label "example static type error"@en .
+
+xqsem:exampleDynamicError a xqsem:DynamicError ;
+    rdfs:label "example dynamic error"@en .
+
+xqsem:exampleProcessor a xqsem:FormalSemanticsProcessor ;
+    rdfs:label "example formal semantics processor"@en .
+
+xqsem:exampleCompatibility a xqsem:CompatibilityMode ;
+    rdfs:label "example compatibility mode"@en ;
+    gufo:inheresIn xqsem:exampleProcessor .
+
+xqsem:exampleTyping a xqsem:StaticTypingFeature ;
+    rdfs:label "example static typing feature"@en ;
+    gufo:inheresIn xqsem:exampleProcessor .

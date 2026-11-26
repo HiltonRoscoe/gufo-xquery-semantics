@@ -1,34 +1,61 @@
-# Clause-to-phase map
+# XQuery 1.0 and XPath 2.0 Formal Semantics clause map
 
-XQuery Formal Semantics. Replace this heading with the edition, and name every corrigendum, erratum, and recommendation that is in force.
+Pin: XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), W3C Recommendation 14 December 2010, revised 7 September 2015. The file is `references/REC-xquery-semantics-20101214.html`. Namespace `https://hiltonroscoe.com/ns/gufo/xqsem#`. Prefix `xqsem`.
 
-Pinned copies belong in `references/`. Write the clause map before adding a class. Generation declares no domain class.
+This recommendation is the denotational semantics of XQuery 1.0 and XPath 2.0. It is the alignment target for later XPath and XQuery ontologies. It is not those languages. A judgment is a situation. An inference rule is not an OWL axiom. OWL 2 DL has no hypothetical judgment, so a rule leaf is `recorded` and the rationale names that limit. No specification sentence is copied.
 
+The spine imports gUFO and markup only. No domain class is declared on the spine. Domain classes are in `ontology/language.ttl`. Alignment is `ontology/alignment.ttl`. Citation records are `ontology/references.ttl`, which imports `https://hiltonroscoe.com/ns/gufo/citation#`. The reasoned modules do not.
 
-Decide one row of the reference table for each construct before the first axiom of that construct. Write the choice in the module comment.
+## Incorporated documents
 
-| Construct | Relation | Where it is written |
+These rows are the reference decisions. They are copied into the language-module comment before any axiom.
+
+| Document | Cited edition | Ontology and modeled edition | Test and row |
+|---|---|---|---|
+| XDM | XQuery 1.0 and XPath 2.0 Data Model (XDM) (Second Edition), 14 December 2010 | `https://hiltonroscoe.com/ns/gufo/xdm#` models XQuery and XPath Data Model 3.1, 21 March 2017 | T1, then a false owner axiom. Do not import. Do not subclass. Do not declare item, node, sequence, or atomic value. The axioms are `xdm:FunctionItem rdfs:subClassOf xdm:Item`, `xdm:Item rdfs:subClassOf` the union of `xdm:Node`, `xdm:FunctionItem`, and `xsddt:AtomicValue`, and the definition "A node, a function item, or an atomic value." A 2010 formal value is a node or an atomic value. A function item is not one. |
+| Functions and operators | XQuery 1.0 and XPath 2.0 Functions and Operators (Second Edition), 14 December 2010 | `https://hiltonroscoe.com/ns/gufo/xpath-functions#` models XPath and XQuery Functions and Operators 3.1, 21 March 2017 | T1, then a false owner axiom. Do not import. The axiom is `fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem`, definition "A signature that implementations make available as a function item." A 2010 function is not a function item. `xqsem:AuxiliaryFunction` aligns with that signature and names the axiom. |
+| Serialization | XSLT 2.0 and XQuery 1.0 Serialization (Second Edition), 14 December 2010 | `https://hiltonroscoe.com/ns/gufo/serialization#` models XSLT and XQuery Serialization 3.1, 21 March 2017 | T1, then a false owner axiom. Do not import. Do not declare an output method. The axiom is `ser31:JsonOutputMethod rdfs:subClassOf ser31:OutputMethod`, definition "The named method for writing one XDM sequence as JSON text." The 2010 serialization recommendation has no JSON method. |
+| XML 1.0 | XML 1.0 (Fifth Edition), 26 November 2008 | `https://hiltonroscoe.com/ns/gufo/xml#` models that same document, edition, and date | Editions match. T4. The recommendation names XML and has no construct that is an element or a document. Formal values are data-model values, not markup constituents. Citation. Not an import. Not a subclass. |
+| Namespaces in XML 1.1 | Namespaces in XML 1.1, undated, latest-version link `http://www.w3.org/TR/xml-names11/` | `https://hiltonroscoe.com/ns/gufo/xmlns11#` models Namespaces in XML 1.1 (Second Edition), 16 August 2006 | T2. The entry is not that dated edition. Not an import. Not a subclass. |
+| XML Schema structures | XML Schema Part 1: Structures Second Edition, 28 October 2004 | `https://hiltonroscoe.com/ns/gufo/xsdstr#` models W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, 5 April 2012 | T2. Not an import. No schema component is declared here. Appendix D is an inductive mapping and is `recorded`. |
+| XML Schema datatypes | XML Schema Part 2: Datatypes Second Edition, 28 October 2004 | `https://hiltonroscoe.com/ns/gufo/xsddt#` models W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, 5 April 2012 | T2. Not an import. No datatype class is declared here. A formal type expression is not a schema datatype. |
+| XQuery 1.0 | XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010 | `https://hiltonroscoe.com/ns/gufo/xquery#` at `c99fe3e18f7c6c388a0f9e24cd2f240938327009` models XQuery 3.1, 21 March 2017 | T2. Not the edition this recommendation judges. Not an import. Not a subclass. Where an owner axiom is false, `markup:alignsWith` names it. |
+| XPath 2.0 | XML Path Language (XPath) 2.0 (Second Edition), 14 December 2010 | `https://hiltonroscoe.com/ns/gufo/xpath31#` at `79d121dc5f70b133af6bcdb95d25af9c63d07fcf` models XPath 3.1, 21 March 2017 | T2. Not the edition this recommendation judges. Not an import. Not a subclass. Expression classes stay here. The procedure does not say to use the 3.1 IRI. |
+| XPath 1.0 | Mentioned only so that backward-compatibility rules are out of scope. 16 November 1999 | `https://hiltonroscoe.com/ns/gufo/xpath10#` models XPath 1.0, 16 November 1999 | The semantics in this recommendation are for the case in which those rules are not in effect. Not an import. `xqsem:CompatibilityMode` is not a subclass of the 1999 language. |
+
+`gufo-xpath31` and `gufo-xquery31` fail the edition test against this recommendation. Their tests do not match an import.
+
+## False axioms named by the alignment
+
+| 2010 object | Owner axiom that is false of it |
+|---|---|
+| `xqsem:XPath20Language` | `xpath31:XPath31Language` definition "The formal language defined by the XPath 3.1 recommendation of 21 March 2017." The comment says a different edition is a different language. |
+| `xqsem:XQuery10Language` | `xquery31:XQuery31Language` definition "The formal language defined by the XQuery 3.1 recommendation. It embeds XPath 3.1 and supplies the static context and the dynamic context." This language embeds XPath 2.0. |
+| `xqsem:CoreExpression` and each core form | `xpath31:Expression` definition "An XPath 3.1 expression. Its value is one sequence." The comment says that sequence may contain function items, maps, and arrays. A 2010 denotation does not. |
+| `xqsem:SurfaceFLWOR` | `xquery31:FlworExpression` definition "An expression that builds a stream of tuples from for, let, and window clauses, then filters, counts, groups, and orders that stream." A 2010 FLWOR has no window, count, or group clause. Normalization yields nested core `for` and `let`. |
+| `xqsem:CoreFunctionCall` | `xpath31:hasFunction rdfs:range xdm:FunctionItem`. A 2010 call does not denote a function item. |
+| `xqsem:StaticEnvironment` | `xquery31:XQueryStaticContext` definition "It has every component of an XPath 3.1 static context." A 2010 static environment does not. |
+| `xqsem:DynamicEnvironment` | `xpath31:DynamicContext` definition "including every static-context component." Those components are the 3.1 components. |
+| `xqsem:StaticTypeError` | `xpath31:TypeError rdfs:subClassOf xpath31:DynamicError`, and the comment "The error situation is still a dynamic error." Failure of the static typing judgment is not a dynamic error. |
+| `xqsem:FormalSequenceType` | `xpath31:SequenceType` comment "item tests, function tests, map tests, and array tests are sequence types." A 2010 formal sequence type has no function test, map test, or array test. |
+| `xqsem:AuxiliaryFunction` | `fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem`. |
+| `xqsem:FormalSemanticsProcessor` | `xquery31:XQueryProcessor` definition "It also analyzes and evaluates the XPath 3.1 expressions the query embeds." |
+| `xqsem:CompatibilityMode` and `xqsem:StaticTypingFeature` | `owl:qualifiedCardinality 1` on `gufo:inheresIn` restricted to `xpath31:XPathProcessor`, whose definition is a processor of XPath 3.1. |
+| `xqsem:StaticAnalysis` | `xpath31:StaticAnalysis` definition "An event in which a processor analyzes one expression." Analysis of a module applies a prolog. |
+| `xqsem:ModuleEvaluation` | `xquery31:hasQueryResult rdfs:range xdm:Sequence`, together with the item union that includes `xdm:FunctionItem`. A 2010 result is not a function item. |
+| `xqsem:Atomization` | `xpath31:Atomization` comment "A function item has no typed value, and atomizing one raises a type error." A 2010 atomization has no function-item case. |
+
+No clause was left without a row. Where no owner axiom is false, the class is still not imported and not a subclass, because T2 already matched on the edition. `xqsem:Axis` is that case: the thirteen axes, including the namespace axis, are the 2010 set, and `xpath31:Axis owl:equivalentClass` of those thirteen is not false. The class is still new because the modeled language is XPath 3.1, 21 March 2017.
+
+## Phases
+
+| Phase | Module | What it holds |
 |---|---|---|
-| gUFO | Import | Every core module |
-| markup | Import | The spine. Publication, formal language, constraint, violation, amends, and alignsWith |
+| P1 | `ontology/foundational.ttl` | Spine. No domain class. |
+| P2 | `ontology/language.ttl` | Languages, judgments, environments, core forms, errors, events. |
+| P2 | `ontology/alignment.ttl` | `markup:alignsWith` only. |
+| P2 | `ontology/references.ttl` | Citation records. Not reasoned. |
 
-How a class uses gUFO is recorded in `gufo-harness/docs/gufo-use-rules.md`. Do not add a `gufo:Kind` of `gufo:Object` so the spine has a class.
+## Leaf rules applied
 
-
-| Phase | Module | Leaves |
-|---|---|---|
-| P1 | `ontology/foundational.ttl` | None yet. Add a row per leaf before its class. |
-
-The leaf enumeration is `ontology/clauses.ttl`. Coverage is `ontology/coverage.ttl`. One entry per leaf. Predicates are the `cov` vocabulary at `https://hiltonroscoe.com/ns/gufo/coverage#`. Individuals stay in this namespace, and coverage local names use `Coverage-`.
-
-
-- A numbered section with no child section is a leaf.
-- The opening of a section that has children is its own leaf when that opening states a normative definition.
-- Status is `encoded`, `shacl-encoded`, `term-encoded`, `regex-encoded`, `recorded`, or `not-applicable`.
-- `recorded` needs `nonAxiomatizationRationale`. A normative production is not closed by a boilerplate rationale.
-- `not-applicable` is only a numeric limit, and the manifest leaf sets `numericLimit true`.
-- Pin the edition in `references/` before adding a leaf. The gate re-extracts each HTML, XHTML, XML, and text file there. `ontology/extracted-manifest.txt` is that extraction, including section ids and production ids. `ontology/provisions.tsv` is the requirement rows. A `MUST`, `MUST NOT`, `REQUIRED`, `SHALL`, or `SHALL NOT` sentence cannot be closed by "not an axiomatizable concept", "not axiomatized as an ontology element", "motivational/informative", or "recorded elsewhere".
-- Competency questions live in `cq/foundational-cq.ttl` and use `https://hiltonroscoe.com/ns/gufo/cq#`. A negative is `cq:form` `inconsistency` or `disjoint`. An expected count of 0 does not pass.
-
-
-Settle type and token before axioms. Use a powertype where a schema declares types and instances hold tokens. Closed keyword sets are enumerations.
+A heading with no child heading is a leaf. The extractor's section id is the clause number when that id occurs once. A repeated slug, including the empty heading slug `section`, gains `-1`, `-2`, and so on, in document order. Grammar boxes and inference-rule headings are leaves. A grammar box is `recorded`: OWL 2 DL has no production operator. An inference rule is `recorded`: OWL 2 DL has no hypothetical judgment. Value, schema, and function-body leaves name the missing or rejected owner. Encoded leaves name a class in this namespace.
