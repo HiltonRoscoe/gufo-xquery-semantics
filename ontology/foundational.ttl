@@ -8,13 +8,31 @@
     owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
     dc:title "gUFO-XQuery Formal Semantics spine"@en ;
     rdfs:comment """
-        Phase 1 spine. gUFO and markup are imported. No other ontology is imported.
-        No domain class is declared. Before the first axiom of a construct,
-        write the reference decision in this comment. Add classes from
-        docs/clause-map.md. Do not add a gufo:Kind of gufo:Object to give
-        the spine a class. Follow gufo-harness/docs/gufo-use-rules.md for
-        the gUFO stereotype of each class. Do not paste specification text.
-        Publication, formal language, constraint, violation, amends, and alignsWith
+        Phase 1 spine of XQuery 1.0 and XPath 2.0 Formal Semantics
+        (Second Edition), 14 December 2010. gUFO and markup are imported.
+        No other ontology is imported. No domain class is declared.
+        Domain classes are in ontology/language.ttl.
+        Reference rows, written before any domain axiom:
+        XDM Second Edition, 14 December 2010, is modeled by the 21 March 2017
+        data model. xdm:FunctionItem is a subclass of xdm:Item, and xdm:Item is a
+        subclass of the union of node, function item, and atomic value.
+        That is false of a 2010 formal value.
+        Functions and Operators Second Edition, 14 December 2010, is modeled
+        by the 21 March 2017 library. fo31:FunctionSignature is a function item.
+        That axiom is false of a 2010 function.
+        Serialization Second Edition, 14 December 2010, is modeled by the
+        21 March 2017 serialization ontology. ser31:JsonOutputMethod is an
+        output method. That axiom is false of the 2010 method family.
+        XML 1.0 Fifth Edition, 26 November 2008, is the same edition as
+        https://hiltonroscoe.com/ns/gufo/xml#. No construct here is an element.
+        Namespaces in XML 1.1 is cited without a date. The ontology models
+        the Second Edition of 16 August 2006.
+        XML Schema structures and datatypes are cited as the Second Edition
+        of 28 October 2004. The ontologies model the 5 April 2012 editions.
+        XQuery 1.0 and XPath 2.0, both Second Edition, 14 December 2010,
+        are not the 21 March 2017 ontologies. Those ontologies are not imported.
+        Follow gufo-harness/docs/gufo-use-rules.md. Do not paste specification text.
+        Publication, formal language, constraint, violation, and alignsWith
         stay in https://hiltonroscoe.com/ns/gufo/markup#.
         xqsem:specQuote is declared for local fidelity checks and must stay unused.
         Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.

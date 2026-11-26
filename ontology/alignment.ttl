@@ -1,0 +1,354 @@
+@prefix xqsem: <https://hiltonroscoe.com/ns/gufo/xqsem#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#> .
+@prefix fo31: <https://hiltonroscoe.com/ns/gufo/xpath-functions#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Alignment only. This module does not import the 21 March 2017 ontologies
+# and does not redeclare markup:alignsWith. Each false owner axiom is an
+# rdfs:comment on the alignment triple. A same-idea class whose owner axiom
+# is not false is still aligned, and is still not a subclass, because the
+# modeled edition is 21 March 2017.
+
+<https://hiltonroscoe.com/ns/gufo/xqsem#alignment> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO XQuery Formal Semantics alignment"@en ;
+    rdfs:comment "Same-idea links to the 21 March 2017 XPath, XQuery, and function ontologies. Not subclasses. Not imports. Each false owner axiom is an rdfs:comment on the alignment triple."@en .
+
+xqsem:XPath20Language markup:alignsWith xpath31:XPath31Language .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:XPath20Language ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:XPath31Language ;
+    rdfs:comment "This owner axiom is false: xpath31:XPath31Language is the formal language defined by the XPath 3.1 recommendation of 21 March 2017, and a different edition is a different language. Not a subclass. Not an import." .
+
+xqsem:XQuery10Language markup:alignsWith xquery31:XQuery31Language .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:XQuery10Language ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:XQuery31Language ;
+    rdfs:comment "This owner axiom is false: xquery31:XQuery31Language is the formal language defined by the XQuery 3.1 recommendation. It embeds XPath 3.1. This language embeds XPath 2.0. Not a subclass. Not an import." .
+
+xqsem:CoreExpression markup:alignsWith xpath31:Expression .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:CoreExpression ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:Expression ;
+    rdfs:comment "This owner axiom is false: xpath31:Expression is an XPath 3.1 expression whose value is one sequence, and that sequence may contain nodes, atomic values, function items, maps, and arrays. A 2010 core expression does not. Not a subclass. Not an import." .
+
+xqsem:CoreForExpression markup:alignsWith xpath31:ForExpression .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:CoreForExpression ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:ForExpression ;
+    rdfs:comment "This owner axiom is false of the expression this form inherits: an XPath 3.1 expression value may contain a function item, a map, or an array. A 2010 core for expression does not. Not a subclass. Not an import." .
+
+xqsem:CoreLetExpression markup:alignsWith xpath31:LetExpression .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:CoreLetExpression ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:LetExpression ;
+    rdfs:comment "This owner axiom is false of the expression this form inherits: an XPath 3.1 expression value may contain a function item, a map, or an array. A 2010 core let expression does not. Not a subclass. Not an import." .
+
+xqsem:CoreIfExpression markup:alignsWith xpath31:ConditionalExpression .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:CoreIfExpression ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:ConditionalExpression ;
+    rdfs:comment "This owner axiom is false of the expression this form inherits: an XPath 3.1 expression value may contain a function item, a map, or an array. A 2010 core conditional expression does not. Not a subclass. Not an import." .
+
+xqsem:CoreQuantifiedExpression markup:alignsWith xpath31:QuantifiedExpression .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:CoreQuantifiedExpression ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:QuantifiedExpression ;
+    rdfs:comment "This owner axiom is false of the expression this form inherits: an XPath 3.1 expression value may contain a function item, a map, or an array. A 2010 core quantified expression does not. Not a subclass. Not an import." .
+
+xqsem:CorePathExpression markup:alignsWith xpath31:PathExpression .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:CorePathExpression ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:PathExpression ;
+    rdfs:comment "This owner axiom is false of the expression this form inherits: an XPath 3.1 expression value may contain a function item, a map, or an array. A 2010 core path expression does not. Not a subclass. Not an import." .
+
+xqsem:CoreStep markup:alignsWith xpath31:Step .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:CoreStep ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:Step ;
+    rdfs:comment "This owner axiom is false of the expression this form inherits: an XPath 3.1 expression value may contain a function item, a map, or an array. A 2010 core step does not. Not a subclass. Not an import." .
+
+xqsem:CoreLiteral markup:alignsWith xpath31:Literal .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:CoreLiteral ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:Literal ;
+    rdfs:comment "This owner axiom is false of the expression this form inherits: an XPath 3.1 expression value may contain a function item, a map, or an array. A 2010 core literal does not. Not a subclass. Not an import." .
+
+xqsem:CoreVariableReference markup:alignsWith xpath31:VariableReference .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:CoreVariableReference ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:VariableReference ;
+    rdfs:comment "This owner axiom is false of the expression this form inherits: an XPath 3.1 expression value may contain a function item, a map, or an array. A 2010 core variable reference does not. Not a subclass. Not an import." .
+
+xqsem:CoreContextItem markup:alignsWith xpath31:ContextItemExpression .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:CoreContextItem ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:ContextItemExpression ;
+    rdfs:comment "This owner axiom is false of the expression this form inherits: an XPath 3.1 expression value may contain a function item, a map, or an array. A 2010 core context-item expression does not. Not a subclass. Not an import." .
+
+xqsem:CoreSequenceExpression markup:alignsWith xpath31:SequenceExpression .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:CoreSequenceExpression ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:SequenceExpression ;
+    rdfs:comment "This owner axiom is false of the expression this form inherits: an XPath 3.1 expression value may contain a function item, a map, or an array. A 2010 core sequence expression does not. Not a subclass. Not an import." .
+
+xqsem:CoreArithmeticExpression markup:alignsWith xpath31:ArithmeticExpression .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:CoreArithmeticExpression ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:ArithmeticExpression ;
+    rdfs:comment "This owner axiom is false of the expression this form inherits: an XPath 3.1 expression value may contain a function item, a map, or an array. A 2010 core arithmetic expression does not. Not a subclass. Not an import." .
+
+xqsem:CoreComparisonExpression markup:alignsWith xpath31:ComparisonExpression .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:CoreComparisonExpression ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:ComparisonExpression ;
+    rdfs:comment "This owner axiom is false of the expression this form inherits: an XPath 3.1 expression value may contain a function item, a map, or an array. A 2010 core comparison expression does not. Not a subclass. Not an import." .
+
+xqsem:CoreLogicalExpression markup:alignsWith xpath31:LogicalExpression .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:CoreLogicalExpression ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:LogicalExpression ;
+    rdfs:comment "This owner axiom is false of the expression this form inherits: an XPath 3.1 expression value may contain a function item, a map, or an array. A 2010 core logical expression does not. Not a subclass. Not an import." .
+
+xqsem:CoreFilterExpression markup:alignsWith xpath31:FilterExpression .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:CoreFilterExpression ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:FilterExpression ;
+    rdfs:comment "This owner axiom is false of the expression this form inherits: an XPath 3.1 expression value may contain a function item, a map, or an array. A 2010 core filter expression does not. Not a subclass. Not an import." .
+
+xqsem:CoreSequenceTypeExpression markup:alignsWith xpath31:SequenceTypeExpression .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:CoreSequenceTypeExpression ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:SequenceTypeExpression ;
+    rdfs:comment "This owner axiom is false of the expression this form inherits: an XPath 3.1 expression value may contain a function item, a map, or an array. A 2010 core sequence-type expression does not. Not a subclass. Not an import." .
+
+xqsem:CoreConstructor markup:alignsWith xquery31:NodeConstructor .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:CoreConstructor ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:NodeConstructor ;
+    rdfs:comment "This owner axiom is false of the expression this form inherits: an XPath 3.1 expression value may contain a function item, a map, or an array. A 2010 core constructor does not. Not a subclass. Not an import." .
+
+xqsem:CoreValidateExpression markup:alignsWith xquery31:ValidateExpression .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:CoreValidateExpression ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:ValidateExpression ;
+    rdfs:comment "This owner axiom is false: xquery31:ValidateExpression is an XPath 3.1 expression whose value is one sequence that may contain a function item, a map, or an array. A 2010 core validate expression does not. Not a subclass. Not an import." .
+
+xqsem:CoreExtensionExpression markup:alignsWith xquery31:ExtensionExpression .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:CoreExtensionExpression ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:ExtensionExpression ;
+    rdfs:comment "This owner axiom is false: xquery31:ExtensionExpression is an XPath 3.1 expression whose value is one sequence that may contain a function item, a map, or an array. A 2010 core extension expression does not. Not a subclass. Not an import." .
+
+xqsem:CoreFunctionCall markup:alignsWith xpath31:FunctionCall .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:CoreFunctionCall ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:FunctionCall ;
+    rdfs:comment "This owner axiom is false: xpath31:hasFunction ranges over a function item, and the domain includes a function call. A 2010 call does not denote a function item. Not a subclass. Not an import." .
+
+xqsem:SurfaceFLWOR markup:alignsWith xquery31:FlworExpression .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:SurfaceFLWOR ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:FlworExpression ;
+    rdfs:comment "This owner axiom is false: xquery31:FlworExpression builds a stream of tuples from for, let, and window clauses, then filters, counts, groups, and orders that stream. A 2010 FLWOR has no window, count, or group clause. Not a subclass. Not an import." .
+
+xqsem:StaticEnvironment markup:alignsWith xquery31:XQueryStaticContext .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:StaticEnvironment ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:XQueryStaticContext ;
+    rdfs:comment "This owner axiom is false: xquery31:XQueryStaticContext has every component of an XPath 3.1 static context. A 2010 static environment does not. Not a subclass. Not an import." .
+
+xqsem:DynamicEnvironment markup:alignsWith xpath31:DynamicContext .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:DynamicEnvironment ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:DynamicContext ;
+    rdfs:comment "This owner axiom is false: xpath31:DynamicContext includes every static-context component, and those components are the 21 March 2017 components. Not a subclass. Not an import." .
+
+xqsem:Focus markup:alignsWith xpath31:Focus .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:Focus ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:Focus ;
+    rdfs:comment "This owner axiom is false: xpath31:contextItem rdfs:range xdm:Item, and xdm:Item includes a function item. A 2010 context item is not a function item. Not a subclass. Not an import." .
+
+xqsem:QueryModule markup:alignsWith xquery31:Query .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:QueryModule ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:Query ;
+    rdfs:comment "xquery31:Query is a main module: a prolog together with one query body. That is the 2010 query module. The modeled edition is XQuery 3.1, 21 March 2017. Not a subclass. Not an import." .
+
+xqsem:LibraryModule markup:alignsWith xquery31:LibraryModule .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:LibraryModule ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:LibraryModule ;
+    rdfs:comment "xquery31:LibraryModule is a module with a target namespace and a prolog and with no query body. That is the 2010 library module. The modeled edition is XQuery 3.1, 21 March 2017. Not a subclass. Not an import." .
+
+xqsem:Prolog markup:alignsWith xquery31:Prolog .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:Prolog ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:Prolog ;
+    rdfs:comment "xquery31:Prolog is the sequence of declarations that precedes a query body or follows a module declaration. That is the 2010 prolog. The modeled edition is XQuery 3.1, 21 March 2017. Not a subclass. Not an import." .
+
+xqsem:FunctionDeclaration markup:alignsWith xquery31:FunctionDeclaration .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:FunctionDeclaration ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:FunctionDeclaration ;
+    rdfs:comment "This owner axiom is false: xquery31:FunctionDeclaration says the function item is the XDM class. A 2010 function declaration does not denote a function item. Not a subclass. Not an import." .
+
+xqsem:VariableDeclaration markup:alignsWith xquery31:VariableDeclaration .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:VariableDeclaration ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:VariableDeclaration ;
+    rdfs:comment "xquery31:VariableDeclaration binds a variable whose value is one sequence. That is the 2010 variable declaration. The modeled edition is XQuery 3.1, 21 March 2017, so the class is not a subclass and the ontology is not imported." .
+
+xqsem:BoundarySpacePolicy markup:alignsWith xquery31:BoundarySpacePolicy .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:BoundarySpacePolicy ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:BoundarySpacePolicy ;
+    rdfs:comment "xquery31:BoundarySpacePolicy is the choice to preserve or strip boundary whitespace. That is the 2010 policy. The modeled edition is XQuery 3.1, 21 March 2017. Not a subclass. Not an import." .
+
+xqsem:ConstructionMode markup:alignsWith xquery31:ConstructionMode .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:ConstructionMode ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:ConstructionMode ;
+    rdfs:comment "xquery31:ConstructionMode is the choice to preserve or strip type annotations on constructed nodes. That is the 2010 policy. The modeled edition is XQuery 3.1, 21 March 2017. Not a subclass. Not an import." .
+
+xqsem:OrderingMode markup:alignsWith xquery31:OrderingMode .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:OrderingMode ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:OrderingMode ;
+    rdfs:comment "xquery31:OrderingMode is the choice that a path or sequence expression is ordered or unordered. That is the 2010 policy. The modeled edition is XQuery 3.1, 21 March 2017. Not a subclass. Not an import." .
+
+xqsem:EmptyOrderMode markup:alignsWith xquery31:EmptyOrderMode .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:EmptyOrderMode ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:EmptyOrderMode ;
+    rdfs:comment "xquery31:EmptyOrderMode is the choice that an empty sequence sorts as greatest or least. That is the 2010 policy. The modeled edition is XQuery 3.1, 21 March 2017. Not a subclass. Not an import." .
+
+xqsem:CopyNamespacesMode markup:alignsWith xquery31:CopyNamespacesMode .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:CopyNamespacesMode ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:CopyNamespacesMode ;
+    rdfs:comment "xquery31:CopyNamespacesMode is the pair of choices for preserving and inheriting namespace nodes on a copy. That is the 2010 policy. The modeled edition is XQuery 3.1, 21 March 2017. Not a subclass. Not an import." .
+
+xqsem:Axis markup:alignsWith xpath31:Axis .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:Axis ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:Axis ;
+    rdfs:comment "xpath31:Axis is equivalent to the thirteen axes, and the namespace axis is still included. That axiom is not false of the 2010 axis. The modeled language is XPath 3.1, 21 March 2017, so this is not a subclass and the ontology is not imported." .
+
+xqsem:StaticTypeError markup:alignsWith xpath31:TypeError .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:StaticTypeError ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:TypeError ;
+    rdfs:comment "This owner axiom is false: xpath31:TypeError is a subclass of xpath31:DynamicError, and the error situation is still a dynamic error. Failure of the 2010 static typing judgment is not a dynamic error. Not a subclass. Not an import." .
+
+xqsem:FormalSequenceType markup:alignsWith xpath31:SequenceType .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:FormalSequenceType ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:SequenceType ;
+    rdfs:comment "This owner axiom is false: xpath31:SequenceType says item tests, function tests, map tests, and array tests are sequence types. A 2010 formal sequence type has no function test, map test, or array test. Not a subclass. Not an import." .
+
+xqsem:AuxiliaryFunction markup:alignsWith fo31:FunctionSignature .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:AuxiliaryFunction ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget fo31:FunctionSignature ;
+    rdfs:comment "This owner axiom is false: fo31:FunctionSignature is a subclass of a function item, and its definition is a signature that implementations make available as a function item. A 2010 function is not a function item. Not a subclass. Not an import." .
+
+xqsem:FormalSemanticsProcessor markup:alignsWith xquery31:XQueryProcessor .
+xqsem:FormalSemanticsProcessor markup:alignsWith xpath31:XPathProcessor .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:FormalSemanticsProcessor ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:XQueryProcessor ;
+    rdfs:comment "This owner axiom is false: xquery31:XQueryProcessor also analyzes and evaluates the XPath 3.1 expressions the query embeds. Not a subclass. Not an import." .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:FormalSemanticsProcessor ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:XPathProcessor ;
+    rdfs:comment "This owner axiom is false: xpath31:XPathProcessor analyzes and evaluates XPath 3.1 expressions. A 2010 processor does not. Not a subclass. Not an import." .
+
+xqsem:CompatibilityMode markup:alignsWith xpath31:CompatibilityMode .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:CompatibilityMode ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:CompatibilityMode ;
+    rdfs:comment "This owner axiom is false: the mode has qualified cardinality 1 on gufo:inheresIn restricted to xpath31:XPathProcessor, and that bearer is a processor of XPath 3.1. Not a subclass. Not an import." .
+
+xqsem:StaticTypingFeature markup:alignsWith xpath31:StaticTypingFeature .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:StaticTypingFeature ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:StaticTypingFeature ;
+    rdfs:comment "This owner axiom is false: the feature has qualified cardinality 1 on gufo:inheresIn restricted to xpath31:XPathProcessor, and that bearer is a processor of XPath 3.1. Not a subclass. Not an import." .
+
+xqsem:StaticAnalysis markup:alignsWith xpath31:StaticAnalysis .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:StaticAnalysis ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:StaticAnalysis ;
+    rdfs:comment "This owner axiom is false: xpath31:StaticAnalysis is an event in which a processor analyzes one expression against one static context. Analysis of a 2010 module applies a prolog as well as one expression. Not a subclass. Not an import." .
+
+xqsem:DynamicEvaluation markup:alignsWith xpath31:Evaluation .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:DynamicEvaluation ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:Evaluation ;
+    rdfs:comment "This owner axiom is false: xpath31:Evaluation says the result is an XDM sequence, and that sequence may contain a function item. A 2010 evaluation result is not a function item. Not a subclass. Not an import." .
+
+xqsem:Atomization markup:alignsWith xpath31:Atomization .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:Atomization ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:Atomization ;
+    rdfs:comment "This owner axiom is false: xpath31:Atomization says a function item has no typed value, and atomizing one raises a type error. A 2010 atomization has no function-item case. Not a subclass. Not an import." .
+
+xqsem:ModuleEvaluation markup:alignsWith xquery31:QueryRun .
+[] a owl:Axiom ;
+    owl:annotatedSource xqsem:ModuleEvaluation ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:QueryRun ;
+    rdfs:comment "This owner axiom is false: xquery31:hasQueryResult ranges over a sequence, and that sequence may contain a function item. A 2010 result is not a function item. Not a subclass. Not an import." .

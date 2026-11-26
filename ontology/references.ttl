@@ -1,0 +1,101 @@
+@prefix xqsem: <https://hiltonroscoe.com/ns/gufo/xqsem#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation records. This module imports the citation vocabulary.
+# The spine does not. A cited edition that differs from the modeled edition
+# is not an owl:imports of that ontology. No file in the reasoned gate imports
+# any ontology named here.
+
+<https://hiltonroscoe.com/ns/gufo/xqsem#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO XQuery Formal Semantics citation records"@en ;
+    rdfs:comment "Bibliographic entries of the formal semantics recommendation of 14 December 2010. Not reasoned."@en .
+
+xqsem:pinnedRecommendation a markup:Recommendation ;
+    rdfs:label "XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), 14 December 2010"@en ;
+    rdfs:comment "The pinned recommendation, revised 7 September 2015. This ontology models that edition."@en .
+
+xqsem:xdm a markup:ReferencedPublication ;
+    rdfs:label "XQuery 1.0 and XPath 2.0 Data Model (Second Edition), 14 December 2010"@en ;
+    cit:citedEdition "XQuery 1.0 and XPath 2.0 Data Model (XDM) (Second Edition), 14 December 2010" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xdm#> ;
+    rdfs:comment "The modeled ontology is XQuery and XPath Data Model 3.1, 21 March 2017. Not imported. xdm:FunctionItem rdfs:subClassOf xdm:Item, and xdm:Item rdfs:subClassOf the union of xdm:Node, xdm:FunctionItem, and xsddt:AtomicValue. The definition is a node, a function item, or an atomic value. A 2010 formal value is a node or an atomic value. No item, node, sequence, or atomic value is declared here."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#> cit:modeledEdition "XQuery and XPath Data Model 3.1, 21 March 2017" .
+
+xqsem:functions a markup:ReferencedPublication ;
+    rdfs:label "XQuery 1.0 and XPath 2.0 Functions and Operators (Second Edition), 14 December 2010"@en ;
+    cit:citedEdition "XQuery 1.0 and XPath 2.0 Functions and Operators (Second Edition), 14 December 2010" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#> ;
+    rdfs:comment "The modeled ontology is XPath and XQuery Functions and Operators 3.1, 21 March 2017. Not imported. fo31:FunctionSignature rdfs:subClassOf xdm:FunctionItem, definition a signature that implementations make available as a function item. A 2010 function is not a function item. xqsem:AuxiliaryFunction aligns with that signature and names the axiom."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xpath-functions#> cit:modeledEdition "XPath and XQuery Functions and Operators 3.1, 21 March 2017" .
+
+xqsem:serialization a markup:ReferencedPublication ;
+    rdfs:label "XSLT 2.0 and XQuery 1.0 Serialization (Second Edition), 14 December 2010"@en ;
+    cit:citedEdition "XSLT 2.0 and XQuery 1.0 Serialization (Second Edition), 14 December 2010" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/serialization#> ;
+    rdfs:comment "The modeled ontology is XSLT and XQuery Serialization 3.1, 21 March 2017. Not imported. ser31:JsonOutputMethod rdfs:subClassOf ser31:OutputMethod, definition the named method for writing one XDM sequence as JSON text. The 2010 serialization recommendation has no JSON method. No output-method class is declared here, so there is no alignsWith subject."@en .
+
+<https://hiltonroscoe.com/ns/gufo/serialization#> cit:modeledEdition "XSLT and XQuery Serialization 3.1, 21 March 2017" .
+
+xqsem:xml a markup:ReferencedPublication ;
+    rdfs:label "XML 1.0 (Fifth Edition), 26 November 2008"@en ;
+    cit:citedEdition "XML 1.0 Fifth Edition, 26 November 2008" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "The bibliographic title is Extensible Markup Language (XML) 1.0 (Fifth Edition), 26 November 2008. That is the same document, edition, and date as the modeled edition. No construct in this recommendation is an element or a document. Formal values are data-model values. Not imported. Not a subclass."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" .
+
+xqsem:namespaces a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML 1.1, undated latest-version link"@en ;
+    cit:citedEdition "Namespaces in XML 1.1, undated, latest-version link http://www.w3.org/TR/xml-names11/" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns11#> ;
+    rdfs:comment "The bibliographic entry gives no date. The ontology models Namespaces in XML 1.1 (Second Edition), 16 August 2006. The cited edition is not that dated edition. Not imported. Not a subclass."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns11#> cit:modeledEdition "Namespaces in XML 1.1 (Second Edition), 16 August 2006" .
+
+xqsem:schemaStructures a markup:ReferencedPublication ;
+    rdfs:label "XML Schema Part 1: Structures Second Edition, 28 October 2004"@en ;
+    cit:citedEdition "XML Schema Part 1: Structures Second Edition, 28 October 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsdstr#> ;
+    rdfs:comment "The modeled ontology is W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, 5 April 2012. That is a different edition. Not imported. No schema component is declared. Appendix D stays recorded because the 28 October 2004 ontology is missing."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#> cit:modeledEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, 5 April 2012" .
+
+xqsem:schemaDatatypes a markup:ReferencedPublication ;
+    rdfs:label "XML Schema Part 2: Datatypes Second Edition, 28 October 2004"@en ;
+    cit:citedEdition "XML Schema Part 2: Datatypes Second Edition, 28 October 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsddt#> ;
+    rdfs:comment "The modeled ontology is W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, 5 April 2012. That is a different edition. Not imported. A formal sequence type is not a schema datatype."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#> cit:modeledEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, 5 April 2012" .
+
+xqsem:xquery10 a markup:ReferencedPublication ;
+    rdfs:label "XQuery 1.0 (Second Edition), 14 December 2010"@en ;
+    cit:citedEdition "XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xquery#> ;
+    rdfs:comment "The modeled ontology, at c99fe3e18f7c6c388a0f9e24cd2f240938327009, is XQuery 3.1, 21 March 2017. Not the edition this recommendation judges. Not imported. Not a subclass. xquery31:XQuery31Language embeds XPath 3.1. xquery31:FlworExpression includes window, count, and group clauses. xquery31:XQueryStaticContext has every component of an XPath 3.1 static context. Those axioms are named on markup:alignsWith."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xquery#> cit:modeledEdition "XQuery 3.1, 21 March 2017" .
+
+xqsem:xpath20 a markup:ReferencedPublication ;
+    rdfs:label "XPath 2.0 (Second Edition), 14 December 2010"@en ;
+    cit:citedEdition "XML Path Language (XPath) 2.0 (Second Edition), 14 December 2010" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xpath31#> ;
+    rdfs:comment "The modeled ontology, at 79d121dc5f70b133af6bcdb95d25af9c63d07fcf, is XPath 3.1, 21 March 2017. Not the edition this recommendation judges. Not imported. Not a subclass. xpath31:Expression says its value may contain function items, maps, and arrays. xpath31:TypeError is a subclass of xpath31:DynamicError. Expression classes stay in this namespace. The alignment names those axioms."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#> cit:modeledEdition "XPath 3.1, 21 March 2017" .
+
+xqsem:xpath10 a markup:ReferencedPublication ;
+    rdfs:label "XPath 1.0, 16 November 1999"@en ;
+    cit:citedEdition "XML Path Language (XPath) 1.0, 16 November 1999" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xpath10#> ;
+    rdfs:comment "The recommendation states the semantics for the case in which XPath 1.0 compatibility rules are not in effect. The 1999 language is not a construct of those judgments. No owner axiom of that ontology is claimed false here, and no class is aligned to it. Not imported. xqsem:CompatibilityMode is not a subclass of the 1999 language."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xpath10#> cit:modeledEdition "XPath 1.0, 16 November 1999" .

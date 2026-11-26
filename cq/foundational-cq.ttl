@@ -1,4 +1,6 @@
 @prefix xqsem: <https://hiltonroscoe.com/ns/gufo/xqsem#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
 @prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -7,8 +9,8 @@
 # The gate executes this file. A negative is cq:form inconsistency or disjoint.
 # A negative entailment, including an expected count of 0, fails the gate.
 <https://hiltonroscoe.com/ns/gufo/xqsem#foundational-cq> a owl:Ontology ;
-    dc:title "gUFO-XQuery Formal Semantics Phase 1 competency questions"@en ;
-    rdfs:comment "Phase 1 asks only that the spine imports gUFO and markup. The absence of a domain class is a check of this module, not an open-world question. A later negative is an inconsistency probe or an asserted owl:disjointWith."@en .
+    dc:title "gUFO XQuery Formal Semantics competency questions"@en ;
+    rdfs:comment "Positive checks are entailments. Negatives are disjoint pairs or one inconsistency probe."@en .
 
 <https://hiltonroscoe.com/ns/gufo/xqsem#cq-imports-gufo> a cq:Question ;
     cq:id "imports-gufo" ;
@@ -28,4 +30,106 @@
     cq:sparql """
         PREFIX owl: <http://www.w3.org/2002/07/owl#>
         ASK { <https://hiltonroscoe.com/ns/gufo/xqsem#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqsem#cq-defines> a cq:Question ;
+    cq:id "recommendation-defines-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xqsem: <https://hiltonroscoe.com/ns/gufo/xqsem#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xqsem:exampleRecommendation markup:defines xqsem:exampleSemanticsLanguage }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqsem#cq-for-is-expression> a cq:Question ;
+    cq:id "core-for-is-core-expression" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xqsem: <https://hiltonroscoe.com/ns/gufo/xqsem#>
+        ASK { xqsem:exampleFor a xqsem:CoreExpression }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqsem#cq-form-pun> a cq:Question ;
+    cq:id "core-for-is-a-form" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xqsem: <https://hiltonroscoe.com/ns/gufo/xqsem#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK { xqsem:CoreForExpression a xqsem:CoreExpressionForm ;
+                rdfs:subClassOf xqsem:CoreExpression }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqsem#cq-error-violation> a cq:Question ;
+    cq:id "static-type-error-is-violation" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xqsem: <https://hiltonroscoe.com/ns/gufo/xqsem#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xqsem:exampleStaticTypeError a markup:Violation }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqsem#cq-align> a cq:Question ;
+    cq:id "core-expression-aligns" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xqsem: <https://hiltonroscoe.com/ns/gufo/xqsem#>
+        PREFIX xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xqsem:CoreExpression markup:alignsWith xpath31:Expression }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqsem#cq-error-disjoint> a cq:Question ;
+    cq:id "static-type-error-not-dynamic" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xqsem:StaticTypeError ;
+    cq:right xqsem:DynamicError .
+
+<https://hiltonroscoe.com/ns/gufo/xqsem#cq-flwor-disjoint> a cq:Question ;
+    cq:id "surface-flwor-not-core-for" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xqsem:SurfaceFLWOR ;
+    cq:right xqsem:CoreForExpression .
+
+<https://hiltonroscoe.com/ns/gufo/xqsem#cq-expr-disjoint> a cq:Question ;
+    cq:id "expression-not-judgment" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xqsem:CoreExpression ;
+    cq:right xqsem:Judgment .
+
+<https://hiltonroscoe.com/ns/gufo/xqsem#cq-norm-disjoint> a cq:Question ;
+    cq:id "normalization-not-its-judgment" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xqsem:Normalization ;
+    cq:right xqsem:NormalizationJudgment .
+
+<https://hiltonroscoe.com/ns/gufo/xqsem#cq-processor-disjoint> a cq:Question ;
+    cq:id "processor-not-module-evaluation" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xqsem:FormalSemanticsProcessor ;
+    cq:right xqsem:ModuleEvaluation .
+
+<https://hiltonroscoe.com/ns/gufo/xqsem#cq-error-probe> a cq:Question ;
+    cq:id "static-type-error-cannot-be-dynamic" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xqsem: <https://hiltonroscoe.com/ns/gufo/xqsem#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xqsem#probe-error> a owl:Ontology .
+        xqsem:exampleStaticTypeError a xqsem:DynamicError .
         """ .

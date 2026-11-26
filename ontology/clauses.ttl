@@ -5,5 +5,2422 @@
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 <https://hiltonroscoe.com/ns/gufo/xqsem#clauses> a owl:Ontology ;
-    dc:title "gUFO-XQuery Formal Semantics clause manifest"@en ;
-    rdfs:comment "Leaf-clause enumeration. Numbers and headings only. No leaves yet. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+    dc:title "gUFO XQuery Formal Semantics clause manifest"@en ;
+    rdfs:comment "Leaf headings of the formal semantics recommendation of 14 December 2010. Not part of the reasoned ontology."@en .
+
+xqsem:Clause-w3c-recommendation-14-december-2010-revised-7-september-2015 a cov:Clause ;
+    cov:clauseNumber "w3c-recommendation-14-december-2010-revised-7-september-2015" ;
+    cov:clauseTitle "W3C Recommendation 14 December 2010 (revised 7 September 2015)"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "W3C Recommendation 14 December 2010 (revised 7 September 2015)"@en .
+
+xqsem:Clause-abstract a cov:Clause ;
+    cov:clauseNumber "abstract" ;
+    cov:clauseTitle "Abstract"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Abstract"@en .
+
+xqsem:Clause-status-of-this-document a cov:Clause ;
+    cov:clauseNumber "status-of-this-document" ;
+    cov:clauseTitle "Status of this Document"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Status of this Document"@en .
+
+xqsem:Clause-appendices a cov:Clause ;
+    cov:clauseNumber "appendices" ;
+    cov:clauseTitle "Appendices"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Appendices"@en .
+
+xqsem:Clause-1-1-normative-and-informative-sections a cov:Clause ;
+    cov:clauseNumber "1-1-normative-and-informative-sections" ;
+    cov:clauseTitle "1.1 Normative and Informative Sections"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1.1 Normative and Informative Sections"@en .
+
+xqsem:Clause-for-flwor-expressions-1 a cov:Clause ;
+    cov:clauseNumber "for-flwor-expressions-1" ;
+    cov:clauseTitle "[For/FLWOR] Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "[For/FLWOR] Expressions"@en .
+
+xqsem:Clause-noid_d3e619_doc-xquery-FLWORExpr a cov:Clause ;
+    cov:clauseNumber "noid_d3e619.doc-xquery-FLWORExpr" ;
+    cov:clauseTitle "[For/FLWOR] Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "[For/FLWOR] Expressions"@en .
+
+xqsem:Clause-noid_d3e631_doc-xpath-ForExpr a cov:Clause ;
+    cov:clauseNumber "noid_d3e631.doc-xpath-ForExpr" ;
+    cov:clauseTitle "Core FLWOR Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Core FLWOR Expressions"@en .
+
+xqsem:Clause-noid_d3e647_doc-core-FLWORExpr a cov:Clause ;
+    cov:clauseNumber "noid_d3e647.doc-core-FLWORExpr" ;
+    cov:clauseTitle "Type Definitions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Type Definitions"@en .
+
+xqsem:Clause-noid_d3e668_doc-fs-Definition a cov:Clause ;
+    cov:clauseNumber "noid_d3e668.doc-fs-Definition" ;
+    cov:clauseTitle "2.1.2 Notations for judgments"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.1.2 Notations for judgments"@en .
+
+xqsem:Clause-jd_isin a cov:Clause ;
+    cov:clauseNumber "jd_isin" ;
+    cov:clauseTitle "2.1.3 Notations for environments"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.1.3 Notations for environments"@en .
+
+xqsem:Clause-xq_environment a cov:Clause ;
+    cov:clauseNumber "xq_environment" ;
+    cov:clauseTitle "2.1.4 Notations for inference rules"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.1.4 Notations for inference rules"@en .
+
+xqsem:Clause-2-1-5-putting-it-together a cov:Clause ;
+    cov:clauseNumber "2-1-5-putting-it-together" ;
+    cov:clauseTitle "2.1.5 Putting it together"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.1.5 Putting it together"@en .
+
+xqsem:Clause-2-2-uris-namespaces-and-prefixes a cov:Clause ;
+    cov:clauseNumber "2-2-uris-namespaces-and-prefixes" ;
+    cov:clauseTitle "2.2 URIs, Namespaces, and Prefixes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.2 URIs, Namespaces, and Prefixes"@en .
+
+xqsem:Clause-values a cov:Clause ;
+    cov:clauseNumber "values" ;
+    cov:clauseTitle "Values"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Values"@en .
+
+xqsem:Clause-doc-fs-NamespaceBinding a cov:Clause ;
+    cov:clauseNumber "doc-fs-NamespaceBinding" ;
+    cov:clauseTitle "2.3.2 Examples of values"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.3.2 Examples of values"@en .
+
+xqsem:Clause-2-4-1-xml-schema-and-the-xpath-xquery-type-system a cov:Clause ;
+    cov:clauseNumber "2-4-1-xml-schema-and-the-xpath-xquery-type-system" ;
+    cov:clauseTitle "2.4.1 XML Schema and the [XPath/XQuery] Type System"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.4.1 XML Schema and the [XPath/XQuery] Type System"@en .
+
+xqsem:Clause-item-types a cov:Clause ;
+    cov:clauseNumber "item-types" ;
+    cov:clauseTitle "Item Types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Item Types"@en .
+
+xqsem:Clause-types a cov:Clause ;
+    cov:clauseNumber "types" ;
+    cov:clauseTitle "Types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Types"@en .
+
+xqsem:Clause-doc-fs-Type a cov:Clause ;
+    cov:clauseNumber "doc-fs-Type" ;
+    cov:clauseTitle "doc-fs-Type"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-fs-Type"@en .
+
+xqsem:Clause-type-definitions a cov:Clause ;
+    cov:clauseNumber "type-definitions" ;
+    cov:clauseTitle "Type Definitions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Type Definitions"@en .
+
+xqsem:Clause-doc-fs-Mixed a cov:Clause ;
+    cov:clauseNumber "doc-fs-Mixed" ;
+    cov:clauseTitle "2.4.5 Example of a complete Schema"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.4.5 Example of a complete Schema"@en .
+
+xqsem:Clause-2-5-functions-and-operators a cov:Clause ;
+    cov:clauseNumber "2-5-functions-and-operators" ;
+    cov:clauseTitle "2.5 Functions and operators"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.5 Functions and operators"@en .
+
+xqsem:Clause-section-1 a cov:Clause ;
+    cov:clauseNumber "section-1" ;
+    cov:clauseTitle "section-1"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-1"@en .
+
+xqsem:Clause-doc-fs-TypeList a cov:Clause ;
+    cov:clauseNumber "doc-fs-TypeList" ;
+    cov:clauseTitle "doc-fs-TypeList"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-fs-TypeList"@en .
+
+xqsem:Clause-fs_ns_from_items a cov:Clause ;
+    cov:clauseNumber "fs_ns_from_items" ;
+    cov:clauseTitle "3.1.1.1 Resolving QNames to Expanded QNames"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1.1.1 Resolving QNames to Expanded QNames"@en .
+
+xqsem:Clause-jd_func_qname_expands_to a cov:Clause ;
+    cov:clauseNumber "jd_func_qname_expands_to" ;
+    cov:clauseTitle "3.1.2 Dynamic Context"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1.2 Dynamic Context"@en .
+
+xqsem:Clause-3-2-1-processing-model a cov:Clause ;
+    cov:clauseNumber "3-2-1-processing-model" ;
+    cov:clauseTitle "3.2.1 Processing model"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.1 Processing model"@en .
+
+xqsem:Clause-processing_dynamic a cov:Clause ;
+    cov:clauseNumber "processing_dynamic" ;
+    cov:clauseTitle "3.2.2 Normalization mapping rules"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.2 Normalization mapping rules"@en .
+
+xqsem:Clause-jd_map_expr a cov:Clause ;
+    cov:clauseNumber "jd_map_expr" ;
+    cov:clauseTitle "3.2.3 Static typing judgment"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.3 Static typing judgment"@en .
+
+xqsem:Clause-jd_has_type a cov:Clause ;
+    cov:clauseNumber "jd_has_type" ;
+    cov:clauseTitle "3.2.4 Dynamic evaluation judgment"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.4 Dynamic evaluation judgment"@en .
+
+xqsem:Clause-jd_yields a cov:Clause ;
+    cov:clauseNumber "jd_yields" ;
+    cov:clauseTitle "3.3 Error Handling"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.3 Error Handling"@en .
+
+xqsem:Clause-3-4-1-document-order a cov:Clause ;
+    cov:clauseNumber "3-4-1-document-order" ;
+    cov:clauseTitle "3.4.1 Document Order"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.4.1 Document Order"@en .
+
+xqsem:Clause-3-4-2-atomization a cov:Clause ;
+    cov:clauseNumber "3-4-2-atomization" ;
+    cov:clauseTitle "3.4.2 Atomization"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.4.2 Atomization"@en .
+
+xqsem:Clause-3-4-3-effective-boolean-value a cov:Clause ;
+    cov:clauseNumber "3-4-3-effective-boolean-value" ;
+    cov:clauseTitle "3.4.3 Effective Boolean Value"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.4.3 Effective Boolean Value"@en .
+
+xqsem:Clause-3-4-4-input-sources a cov:Clause ;
+    cov:clauseNumber "3-4-4-input-sources" ;
+    cov:clauseTitle "3.4.4 Input Sources"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.4.4 Input Sources"@en .
+
+xqsem:Clause-3-4-5-uri-literals a cov:Clause ;
+    cov:clauseNumber "3-4-5-uri-literals" ;
+    cov:clauseTitle "3.4.5 URI Literals"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.4.5 URI Literals"@en .
+
+xqsem:Clause-3-5-1-predefined-schema-types a cov:Clause ;
+    cov:clauseNumber "3-5-1-predefined-schema-types" ;
+    cov:clauseTitle "3.5.1 Predefined Schema Types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.5.1 Predefined Schema Types"@en .
+
+xqsem:Clause-dt-fs_numeric a cov:Clause ;
+    cov:clauseNumber "dt-fs_numeric" ;
+    cov:clauseTitle "3.5.2 Typed Value and String Value"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.5.2 Typed Value and String Value"@en .
+
+xqsem:Clause-sequencetype a cov:Clause ;
+    cov:clauseNumber "sequencetype" ;
+    cov:clauseTitle "SequenceType"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "SequenceType"@en .
+
+xqsem:Clause-doc-xquery-AnyKindTest a cov:Clause ;
+    cov:clauseNumber "doc-xquery-AnyKindTest" ;
+    cov:clauseTitle "doc-xquery-AnyKindTest"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-xquery-AnyKindTest"@en .
+
+xqsem:Clause-doc-core-AnyKindTest a cov:Clause ;
+    cov:clauseNumber "doc-core-AnyKindTest" ;
+    cov:clauseTitle "3.5.4 SequenceType Matching"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.5.4 SequenceType Matching"@en .
+
+xqsem:Clause-section-2 a cov:Clause ;
+    cov:clauseNumber "section-2" ;
+    cov:clauseTitle "section-2"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-2"@en .
+
+xqsem:Clause-section-3 a cov:Clause ;
+    cov:clauseNumber "section-3" ;
+    cov:clauseTitle "section-3"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-3"@en .
+
+xqsem:Clause-section-4 a cov:Clause ;
+    cov:clauseNumber "section-4" ;
+    cov:clauseTitle "section-4"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-4"@en .
+
+xqsem:Clause-doc-xpath-XPath a cov:Clause ;
+    cov:clauseNumber "doc-xpath-XPath" ;
+    cov:clauseTitle "doc-xpath-XPath"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-xpath-XPath"@en .
+
+xqsem:Clause-primary-expressions a cov:Clause ;
+    cov:clauseNumber "primary-expressions" ;
+    cov:clauseTitle "Primary Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Primary Expressions"@en .
+
+xqsem:Clause-doc-xquery-PrimaryExpr a cov:Clause ;
+    cov:clauseNumber "doc-xquery-PrimaryExpr" ;
+    cov:clauseTitle "Primary Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Primary Expressions"@en .
+
+xqsem:Clause-literals a cov:Clause ;
+    cov:clauseNumber "literals" ;
+    cov:clauseTitle "Literals"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Literals"@en .
+
+xqsem:Clause-doc-xquery-Digits a cov:Clause ;
+    cov:clauseNumber "doc-xquery-Digits" ;
+    cov:clauseTitle "Literals"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Literals"@en .
+
+xqsem:Clause-variable-references a cov:Clause ;
+    cov:clauseNumber "variable-references" ;
+    cov:clauseTitle "Variable References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Variable References"@en .
+
+xqsem:Clause-doc-xquery-VarName a cov:Clause ;
+    cov:clauseNumber "doc-xquery-VarName" ;
+    cov:clauseTitle "Primary Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Primary Expressions"@en .
+
+xqsem:Clause-section-5 a cov:Clause ;
+    cov:clauseNumber "section-5" ;
+    cov:clauseTitle "section-5"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-5"@en .
+
+xqsem:Clause-doc-xquery-ParenthesizedExpr a cov:Clause ;
+    cov:clauseNumber "doc-xquery-ParenthesizedExpr" ;
+    cov:clauseTitle "doc-xquery-ParenthesizedExpr"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-xquery-ParenthesizedExpr"@en .
+
+xqsem:Clause-section-6 a cov:Clause ;
+    cov:clauseNumber "section-6" ;
+    cov:clauseTitle "section-6"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-6"@en .
+
+xqsem:Clause-function-calls a cov:Clause ;
+    cov:clauseNumber "function-calls" ;
+    cov:clauseTitle "Function Calls"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Function Calls"@en .
+
+xqsem:Clause-doc-xquery-FunctionCall a cov:Clause ;
+    cov:clauseNumber "doc-xquery-FunctionCall" ;
+    cov:clauseTitle "Function Calls"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Function Calls"@en .
+
+xqsem:Clause-path-expressions a cov:Clause ;
+    cov:clauseNumber "path-expressions" ;
+    cov:clauseTitle "Path Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Path Expressions"@en .
+
+xqsem:Clause-steps a cov:Clause ;
+    cov:clauseNumber "steps" ;
+    cov:clauseTitle "Steps"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Steps"@en .
+
+xqsem:Clause-doc-xquery-PredicateList a cov:Clause ;
+    cov:clauseNumber "doc-xquery-PredicateList" ;
+    cov:clauseTitle "Steps"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Steps"@en .
+
+xqsem:Clause-doc-core-ReverseStep a cov:Clause ;
+    cov:clauseNumber "doc-core-ReverseStep" ;
+    cov:clauseTitle "4.2.1.1 Axes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.1.1 Axes"@en .
+
+xqsem:Clause-axes a cov:Clause ;
+    cov:clauseNumber "axes" ;
+    cov:clauseTitle "Axes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Axes"@en .
+
+xqsem:Clause-doc-xquery-ReverseAxis a cov:Clause ;
+    cov:clauseNumber "doc-xquery-ReverseAxis" ;
+    cov:clauseTitle "Axes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Axes"@en .
+
+xqsem:Clause-noid_d3e12619_doc-xpath-ForwardAxis a cov:Clause ;
+    cov:clauseNumber "noid_d3e12619.doc-xpath-ForwardAxis" ;
+    cov:clauseTitle "Axes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Axes"@en .
+
+xqsem:Clause-doc-core-ReverseAxis a cov:Clause ;
+    cov:clauseNumber "doc-core-ReverseAxis" ;
+    cov:clauseTitle "doc-core-ReverseAxis"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-core-ReverseAxis"@en .
+
+xqsem:Clause-jd_map_axis a cov:Clause ;
+    cov:clauseNumber "jd_map_axis" ;
+    cov:clauseTitle "4.2.1.2 Node Tests"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.1.2 Node Tests"@en .
+
+xqsem:Clause-node-tests a cov:Clause ;
+    cov:clauseNumber "node-tests" ;
+    cov:clauseTitle "Node Tests"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Node Tests"@en .
+
+xqsem:Clause-doc-xquery-Wildcard a cov:Clause ;
+    cov:clauseNumber "doc-xquery-Wildcard" ;
+    cov:clauseTitle "Node Tests"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Node Tests"@en .
+
+xqsem:Clause-doc-core-Wildcard a cov:Clause ;
+    cov:clauseNumber "doc-core-Wildcard" ;
+    cov:clauseTitle "Prefix and LocalPart"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Prefix and LocalPart"@en .
+
+xqsem:Clause-section-7 a cov:Clause ;
+    cov:clauseNumber "section-7" ;
+    cov:clauseTitle "section-7"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-7"@en .
+
+xqsem:Clause-jd_map_predicates a cov:Clause ;
+    cov:clauseNumber "jd_map_predicates" ;
+    cov:clauseTitle "4.2.3 Unabbreviated Syntax"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.3 Unabbreviated Syntax"@en .
+
+xqsem:Clause-abbreviated-syntax a cov:Clause ;
+    cov:clauseNumber "abbreviated-syntax" ;
+    cov:clauseTitle "Abbreviated Syntax"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Abbreviated Syntax"@en .
+
+xqsem:Clause-constructing-sequences a cov:Clause ;
+    cov:clauseNumber "constructing-sequences" ;
+    cov:clauseTitle "Constructing Sequences"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Constructing Sequences"@en .
+
+xqsem:Clause-doc-xquery-RangeExpr a cov:Clause ;
+    cov:clauseNumber "doc-xquery-RangeExpr" ;
+    cov:clauseTitle "Core Sequence Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Core Sequence Expressions"@en .
+
+xqsem:Clause-filter-expression a cov:Clause ;
+    cov:clauseNumber "filter-expression" ;
+    cov:clauseTitle "Filter Expression"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Filter Expression"@en .
+
+xqsem:Clause-combining-sequences a cov:Clause ;
+    cov:clauseNumber "combining-sequences" ;
+    cov:clauseTitle "Combining Sequences"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Combining Sequences"@en .
+
+xqsem:Clause-arithmetic-expressions a cov:Clause ;
+    cov:clauseNumber "arithmetic-expressions" ;
+    cov:clauseTitle "Arithmetic Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Arithmetic Expressions"@en .
+
+xqsem:Clause-doc-xquery-ValueExpr a cov:Clause ;
+    cov:clauseNumber "doc-xquery-ValueExpr" ;
+    cov:clauseTitle "doc-xquery-ValueExpr"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-xquery-ValueExpr"@en .
+
+xqsem:Clause-comparison-expressions a cov:Clause ;
+    cov:clauseNumber "comparison-expressions" ;
+    cov:clauseTitle "Comparison Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Comparison Expressions"@en .
+
+xqsem:Clause-doc-xquery-NodeComp a cov:Clause ;
+    cov:clauseNumber "doc-xquery-NodeComp" ;
+    cov:clauseTitle "4.5.1 Value Comparisons"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.1 Value Comparisons"@en .
+
+xqsem:Clause-jd_map_valuecomp a cov:Clause ;
+    cov:clauseNumber "jd_map_valuecomp" ;
+    cov:clauseTitle "4.5.2 General Comparisons"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.2 General Comparisons"@en .
+
+xqsem:Clause-jd_map_generalcomp a cov:Clause ;
+    cov:clauseNumber "jd_map_generalcomp" ;
+    cov:clauseTitle "4.5.3 Node Comparisons"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.3 Node Comparisons"@en .
+
+xqsem:Clause-logical-expressions a cov:Clause ;
+    cov:clauseNumber "logical-expressions" ;
+    cov:clauseTitle "Logical Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Logical Expressions"@en .
+
+xqsem:Clause-doc-xquery-AndExpr a cov:Clause ;
+    cov:clauseNumber "doc-xquery-AndExpr" ;
+    cov:clauseTitle "Core Logical Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Core Logical Expressions"@en .
+
+xqsem:Clause-constructors a cov:Clause ;
+    cov:clauseNumber "constructors" ;
+    cov:clauseTitle "Constructors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Constructors"@en .
+
+xqsem:Clause-doc-xquery-EnclosedExpr a cov:Clause ;
+    cov:clauseNumber "doc-xquery-EnclosedExpr" ;
+    cov:clauseTitle "Constructors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Constructors"@en .
+
+xqsem:Clause-jd_map_element_content a cov:Clause ;
+    cov:clauseNumber "jd_map_element_content" ;
+    cov:clauseTitle "jd_map_element_content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "jd_map_element_content"@en .
+
+xqsem:Clause-doc-fs-DirCharsUnit a cov:Clause ;
+    cov:clauseNumber "doc-fs-DirCharsUnit" ;
+    cov:clauseTitle "4.7.1.1 Attributes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.1.1 Attributes"@en .
+
+xqsem:Clause-jd_map_attr_content a cov:Clause ;
+    cov:clauseNumber "jd_map_attr_content" ;
+    cov:clauseTitle "jd_map_attr_content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "jd_map_attr_content"@en .
+
+xqsem:Clause-jd_map_attribute_chars_unit a cov:Clause ;
+    cov:clauseNumber "jd_map_attribute_chars_unit" ;
+    cov:clauseTitle "4.7.1.2 Namespace Declaration Attributes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.1.2 Namespace Declaration Attributes"@en .
+
+xqsem:Clause-jd_map_namespace_attr a cov:Clause ;
+    cov:clauseNumber "jd_map_namespace_attr" ;
+    cov:clauseTitle "4.7.1.3 Content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.1.3 Content"@en .
+
+xqsem:Clause-4-7-1-4-boundary-whitespace a cov:Clause ;
+    cov:clauseNumber "4-7-1-4-boundary-whitespace" ;
+    cov:clauseTitle "4.7.1.4 Boundary Whitespace"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.1.4 Boundary Whitespace"@en .
+
+xqsem:Clause-other-constructors a cov:Clause ;
+    cov:clauseNumber "other-constructors" ;
+    cov:clauseTitle "Other Constructors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Other Constructors"@en .
+
+xqsem:Clause-computed-constructors a cov:Clause ;
+    cov:clauseNumber "computed-constructors" ;
+    cov:clauseTitle "Computed Constructors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Computed Constructors"@en .
+
+xqsem:Clause-doc-xquery-ComputedConstructor a cov:Clause ;
+    cov:clauseNumber "doc-xquery-ComputedConstructor" ;
+    cov:clauseTitle "4.7.3.1 Computed Element Constructors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.3.1 Computed Element Constructors"@en .
+
+xqsem:Clause-section-8 a cov:Clause ;
+    cov:clauseNumber "section-8" ;
+    cov:clauseTitle "section-8"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-8"@en .
+
+xqsem:Clause-doc-xquery-ContentExpr a cov:Clause ;
+    cov:clauseNumber "doc-xquery-ContentExpr" ;
+    cov:clauseTitle "Computed Element Constructors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Computed Element Constructors"@en .
+
+xqsem:Clause-jd_with_text_nodes_processed_is a cov:Clause ;
+    cov:clauseNumber "jd_with_text_nodes_processed_is" ;
+    cov:clauseTitle "4.7.3.2 Computed Attribute Constructors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.3.2 Computed Attribute Constructors"@en .
+
+xqsem:Clause-section-9 a cov:Clause ;
+    cov:clauseNumber "section-9" ;
+    cov:clauseTitle "section-9"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-9"@en .
+
+xqsem:Clause-doc-xquery-CompAttrConstructor a cov:Clause ;
+    cov:clauseNumber "doc-xquery-CompAttrConstructor" ;
+    cov:clauseTitle "Computed Attribute Constructors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Computed Attribute Constructors"@en .
+
+xqsem:Clause-doc-core-CompAttrConstructor a cov:Clause ;
+    cov:clauseNumber "doc-core-CompAttrConstructor" ;
+    cov:clauseTitle "4.7.3.3 Document Node Constructors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.3.3 Document Node Constructors"@en .
+
+xqsem:Clause-section-10 a cov:Clause ;
+    cov:clauseNumber "section-10" ;
+    cov:clauseTitle "section-10"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-10"@en .
+
+xqsem:Clause-doc-xquery-CompDocConstructor a cov:Clause ;
+    cov:clauseNumber "doc-xquery-CompDocConstructor" ;
+    cov:clauseTitle "Core computed document constructor"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Core computed document constructor"@en .
+
+xqsem:Clause-doc-core-CompDocConstructor a cov:Clause ;
+    cov:clauseNumber "doc-core-CompDocConstructor" ;
+    cov:clauseTitle "4.7.3.4 Text Node Constructors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.3.4 Text Node Constructors"@en .
+
+xqsem:Clause-section-11 a cov:Clause ;
+    cov:clauseNumber "section-11" ;
+    cov:clauseTitle "section-11"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-11"@en .
+
+xqsem:Clause-doc-xquery-CompTextConstructor a cov:Clause ;
+    cov:clauseNumber "doc-xquery-CompTextConstructor" ;
+    cov:clauseTitle "doc-xquery-CompTextConstructor"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-xquery-CompTextConstructor"@en .
+
+xqsem:Clause-doc-core-CompTextConstructor a cov:Clause ;
+    cov:clauseNumber "doc-core-CompTextConstructor" ;
+    cov:clauseTitle "4.7.3.5 Computed Processing Instruction Constructors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.3.5 Computed Processing Instruction Constructors"@en .
+
+xqsem:Clause-section-12 a cov:Clause ;
+    cov:clauseNumber "section-12" ;
+    cov:clauseTitle "section-12"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-12"@en .
+
+xqsem:Clause-doc-xquery-CompPIConstructor a cov:Clause ;
+    cov:clauseNumber "doc-xquery-CompPIConstructor" ;
+    cov:clauseTitle "doc-xquery-CompPIConstructor"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-xquery-CompPIConstructor"@en .
+
+xqsem:Clause-doc-core-CompPIConstructor a cov:Clause ;
+    cov:clauseNumber "doc-core-CompPIConstructor" ;
+    cov:clauseTitle "4.7.3.6 Computed Comment Constructors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.3.6 Computed Comment Constructors"@en .
+
+xqsem:Clause-section-13 a cov:Clause ;
+    cov:clauseNumber "section-13" ;
+    cov:clauseTitle "section-13"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-13"@en .
+
+xqsem:Clause-doc-xquery-CompCommentConstructor a cov:Clause ;
+    cov:clauseNumber "doc-xquery-CompCommentConstructor" ;
+    cov:clauseTitle "doc-xquery-CompCommentConstructor"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-xquery-CompCommentConstructor"@en .
+
+xqsem:Clause-doc-core-CompCommentConstructor a cov:Clause ;
+    cov:clauseNumber "doc-core-CompCommentConstructor" ;
+    cov:clauseTitle "4.7.4 In-scope Namespaces of a Constructed Element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.4 In-scope Namespaces of a Constructed Element"@en .
+
+xqsem:Clause-for-flwor-expressions-2 a cov:Clause ;
+    cov:clauseNumber "for-flwor-expressions-2" ;
+    cov:clauseTitle "[For/FLWOR] Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "[For/FLWOR] Expressions"@en .
+
+xqsem:Clause-doc-xpath-SimpleForClause a cov:Clause ;
+    cov:clauseNumber "doc-xpath-SimpleForClause" ;
+    cov:clauseTitle "For Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "For Expressions"@en .
+
+xqsem:Clause-section-14 a cov:Clause ;
+    cov:clauseNumber "section-14" ;
+    cov:clauseTitle "section-14"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-14"@en .
+
+xqsem:Clause-doc-fs-OptPositionalVar a cov:Clause ;
+    cov:clauseNumber "doc-fs-OptPositionalVar" ;
+    cov:clauseTitle "doc-fs-OptPositionalVar"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-fs-OptPositionalVar"@en .
+
+xqsem:Clause-doc-fs-FormalFLWORExpr a cov:Clause ;
+    cov:clauseNumber "doc-fs-FormalFLWORExpr" ;
+    cov:clauseTitle "4.8.2 For expression"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.2 For expression"@en .
+
+xqsem:Clause-4-8-3-let-expression a cov:Clause ;
+    cov:clauseNumber "4-8-3-let-expression" ;
+    cov:clauseTitle "4.8.3 Let Expression"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.3 Let Expression"@en .
+
+xqsem:Clause-4-8-4-order-by-and-return-clauses a cov:Clause ;
+    cov:clauseNumber "4-8-4-order-by-and-return-clauses" ;
+    cov:clauseTitle "4.8.4 Order By and Return Clauses"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.4 Order By and Return Clauses"@en .
+
+xqsem:Clause-section-15 a cov:Clause ;
+    cov:clauseNumber "section-15" ;
+    cov:clauseTitle "section-15"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-15"@en .
+
+xqsem:Clause-doc-xquery-UnorderedExpr a cov:Clause ;
+    cov:clauseNumber "doc-xquery-UnorderedExpr" ;
+    cov:clauseTitle "doc-xquery-UnorderedExpr"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-xquery-UnorderedExpr"@en .
+
+xqsem:Clause-conditional-expression a cov:Clause ;
+    cov:clauseNumber "conditional-expression" ;
+    cov:clauseTitle "Conditional Expression"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Conditional Expression"@en .
+
+xqsem:Clause-doc-xquery-IfExpr a cov:Clause ;
+    cov:clauseNumber "doc-xquery-IfExpr" ;
+    cov:clauseTitle "Core Conditional Expression"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Core Conditional Expression"@en .
+
+xqsem:Clause-quantified-expression a cov:Clause ;
+    cov:clauseNumber "quantified-expression" ;
+    cov:clauseTitle "Quantified Expression"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Quantified Expression"@en .
+
+xqsem:Clause-noid_d3e24520_doc-xpath-QuantifiedExpr a cov:Clause ;
+    cov:clauseNumber "noid_d3e24520.doc-xpath-QuantifiedExpr" ;
+    cov:clauseTitle "noid_d3e24520.doc-xpath-QuantifiedExpr"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "noid_d3e24520.doc-xpath-QuantifiedExpr"@en .
+
+xqsem:Clause-sequencetype-expressions-1 a cov:Clause ;
+    cov:clauseNumber "sequencetype-expressions-1" ;
+    cov:clauseTitle "SequenceType expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "SequenceType expressions"@en .
+
+xqsem:Clause-sequencetype-expressions-2 a cov:Clause ;
+    cov:clauseNumber "sequencetype-expressions-2" ;
+    cov:clauseTitle "SequenceType expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "SequenceType expressions"@en .
+
+xqsem:Clause-doc-xquery-CaseClause a cov:Clause ;
+    cov:clauseNumber "doc-xquery-CaseClause" ;
+    cov:clauseTitle "doc-xquery-CaseClause"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-xquery-CaseClause"@en .
+
+xqsem:Clause-doc-core-CaseClause a cov:Clause ;
+    cov:clauseNumber "doc-core-CaseClause" ;
+    cov:clauseTitle "doc-core-CaseClause"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-core-CaseClause"@en .
+
+xqsem:Clause-jd_map_case a cov:Clause ;
+    cov:clauseNumber "jd_map_case" ;
+    cov:clauseTitle "FormalCaseClauses"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "FormalCaseClauses"@en .
+
+xqsem:Clause-section-16 a cov:Clause ;
+    cov:clauseNumber "section-16" ;
+    cov:clauseTitle "section-16"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-16"@en .
+
+xqsem:Clause-doc-xquery-SingleType a cov:Clause ;
+    cov:clauseNumber "doc-xquery-SingleType" ;
+    cov:clauseTitle "doc-xquery-SingleType"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-xquery-SingleType"@en .
+
+xqsem:Clause-section-17 a cov:Clause ;
+    cov:clauseNumber "section-17" ;
+    cov:clauseTitle "section-17"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-17"@en .
+
+xqsem:Clause-doc-xquery-CastableExpr a cov:Clause ;
+    cov:clauseNumber "doc-xquery-CastableExpr" ;
+    cov:clauseTitle "doc-xquery-CastableExpr"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-xquery-CastableExpr"@en .
+
+xqsem:Clause-jd_can_be_cast_to a cov:Clause ;
+    cov:clauseNumber "jd_can_be_cast_to" ;
+    cov:clauseTitle "4.12.5 Constructor Functions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.12.5 Constructor Functions"@en .
+
+xqsem:Clause-section-18 a cov:Clause ;
+    cov:clauseNumber "section-18" ;
+    cov:clauseTitle "section-18"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-18"@en .
+
+xqsem:Clause-section-19 a cov:Clause ;
+    cov:clauseNumber "section-19" ;
+    cov:clauseTitle "section-19"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-19"@en .
+
+xqsem:Clause-doc-xquery-ValidationMode a cov:Clause ;
+    cov:clauseNumber "doc-xquery-ValidationMode" ;
+    cov:clauseTitle "doc-xquery-ValidationMode"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-xquery-ValidationMode"@en .
+
+xqsem:Clause-jd_vit a cov:Clause ;
+    cov:clauseNumber "jd_vit" ;
+    cov:clauseTitle "4.13.1 Validating an Element Node"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.13.1 Validating an Element Node"@en .
+
+xqsem:Clause-4-13-2-validating-a-document-node a cov:Clause ;
+    cov:clauseNumber "4-13-2-validating-a-document-node" ;
+    cov:clauseTitle "4.13.2 Validating a Document Node"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.13.2 Validating a Document Node"@en .
+
+xqsem:Clause-section-20 a cov:Clause ;
+    cov:clauseNumber "section-20" ;
+    cov:clauseTitle "section-20"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-20"@en .
+
+xqsem:Clause-doc-xquery-PragmaContents a cov:Clause ;
+    cov:clauseNumber "doc-xquery-PragmaContents" ;
+    cov:clauseTitle "doc-xquery-PragmaContents"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-xquery-PragmaContents"@en .
+
+xqsem:Clause-query-module a cov:Clause ;
+    cov:clauseNumber "query-module" ;
+    cov:clauseTitle "Query Module"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Query Module"@en .
+
+xqsem:Clause-jd_is_target_namespace_of_modules a cov:Clause ;
+    cov:clauseNumber "jd_is_target_namespace_of_modules" ;
+    cov:clauseTitle "Prolog Declarations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Prolog Declarations"@en .
+
+xqsem:Clause-section-21 a cov:Clause ;
+    cov:clauseNumber "section-21" ;
+    cov:clauseTitle "section-21"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-21"@en .
+
+xqsem:Clause-section-22 a cov:Clause ;
+    cov:clauseNumber "section-22" ;
+    cov:clauseTitle "section-22"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-22"@en .
+
+xqsem:Clause-doc-xquery-ModuleDecl a cov:Clause ;
+    cov:clauseNumber "doc-xquery-ModuleDecl" ;
+    cov:clauseTitle "doc-xquery-ModuleDecl"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-xquery-ModuleDecl"@en .
+
+xqsem:Clause-section-23 a cov:Clause ;
+    cov:clauseNumber "section-23" ;
+    cov:clauseTitle "section-23"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-23"@en .
+
+xqsem:Clause-section-24 a cov:Clause ;
+    cov:clauseNumber "section-24" ;
+    cov:clauseTitle "section-24"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-24"@en .
+
+xqsem:Clause-doc-xquery-DefaultCollationDecl a cov:Clause ;
+    cov:clauseNumber "doc-xquery-DefaultCollationDecl" ;
+    cov:clauseTitle "doc-xquery-DefaultCollationDecl"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-xquery-DefaultCollationDecl"@en .
+
+xqsem:Clause-section-25 a cov:Clause ;
+    cov:clauseNumber "section-25" ;
+    cov:clauseTitle "section-25"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-25"@en .
+
+xqsem:Clause-doc-xquery-BaseURIDecl a cov:Clause ;
+    cov:clauseNumber "doc-xquery-BaseURIDecl" ;
+    cov:clauseTitle "doc-xquery-BaseURIDecl"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-xquery-BaseURIDecl"@en .
+
+xqsem:Clause-section-26 a cov:Clause ;
+    cov:clauseNumber "section-26" ;
+    cov:clauseTitle "section-26"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-26"@en .
+
+xqsem:Clause-doc-xquery-ConstructionDecl a cov:Clause ;
+    cov:clauseNumber "doc-xquery-ConstructionDecl" ;
+    cov:clauseTitle "doc-xquery-ConstructionDecl"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-xquery-ConstructionDecl"@en .
+
+xqsem:Clause-doc-core-ConstructionDecl a cov:Clause ;
+    cov:clauseNumber "doc-core-ConstructionDecl" ;
+    cov:clauseTitle "Constr Mode"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Constr Mode"@en .
+
+xqsem:Clause-section-27 a cov:Clause ;
+    cov:clauseNumber "section-27" ;
+    cov:clauseTitle "section-27"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-27"@en .
+
+xqsem:Clause-doc-xquery-OrderingModeDecl a cov:Clause ;
+    cov:clauseNumber "doc-xquery-OrderingModeDecl" ;
+    cov:clauseTitle "doc-xquery-OrderingModeDecl"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-xquery-OrderingModeDecl"@en .
+
+xqsem:Clause-section-28 a cov:Clause ;
+    cov:clauseNumber "section-28" ;
+    cov:clauseTitle "section-28"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-28"@en .
+
+xqsem:Clause-doc-xquery-EmptyOrderDecl a cov:Clause ;
+    cov:clauseNumber "doc-xquery-EmptyOrderDecl" ;
+    cov:clauseTitle "doc-xquery-EmptyOrderDecl"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-xquery-EmptyOrderDecl"@en .
+
+xqsem:Clause-section-29 a cov:Clause ;
+    cov:clauseNumber "section-29" ;
+    cov:clauseTitle "section-29"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-29"@en .
+
+xqsem:Clause-doc-xquery-InheritMode a cov:Clause ;
+    cov:clauseNumber "doc-xquery-InheritMode" ;
+    cov:clauseTitle "doc-xquery-InheritMode"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-xquery-InheritMode"@en .
+
+xqsem:Clause-schema-imports a cov:Clause ;
+    cov:clauseNumber "schema-imports" ;
+    cov:clauseTitle "Schema Imports"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Schema Imports"@en .
+
+xqsem:Clause-doc-xquery-SchemaPrefix a cov:Clause ;
+    cov:clauseNumber "doc-xquery-SchemaPrefix" ;
+    cov:clauseTitle "Schema Imports"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Schema Imports"@en .
+
+xqsem:Clause-doc-core-SchemaPrefix a cov:Clause ;
+    cov:clauseNumber "doc-core-SchemaPrefix" ;
+    cov:clauseTitle "Location Hints"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Location Hints"@en .
+
+xqsem:Clause-section-30 a cov:Clause ;
+    cov:clauseNumber "section-30" ;
+    cov:clauseTitle "section-30"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-30"@en .
+
+xqsem:Clause-doc-xquery-ModuleImport a cov:Clause ;
+    cov:clauseNumber "doc-xquery-ModuleImport" ;
+    cov:clauseTitle "Module Import"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Module Import"@en .
+
+xqsem:Clause-section-31 a cov:Clause ;
+    cov:clauseNumber "section-31" ;
+    cov:clauseTitle "section-31"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-31"@en .
+
+xqsem:Clause-doc-xquery-NamespaceDecl a cov:Clause ;
+    cov:clauseNumber "doc-xquery-NamespaceDecl" ;
+    cov:clauseTitle "doc-xquery-NamespaceDecl"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-xquery-NamespaceDecl"@en .
+
+xqsem:Clause-section-32 a cov:Clause ;
+    cov:clauseNumber "section-32" ;
+    cov:clauseTitle "section-32"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-32"@en .
+
+xqsem:Clause-doc-xquery-DefaultNamespaceDecl a cov:Clause ;
+    cov:clauseNumber "doc-xquery-DefaultNamespaceDecl" ;
+    cov:clauseTitle "doc-xquery-DefaultNamespaceDecl"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-xquery-DefaultNamespaceDecl"@en .
+
+xqsem:Clause-section-33 a cov:Clause ;
+    cov:clauseNumber "section-33" ;
+    cov:clauseTitle "section-33"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-33"@en .
+
+xqsem:Clause-doc-xquery-VarDecl a cov:Clause ;
+    cov:clauseNumber "doc-xquery-VarDecl" ;
+    cov:clauseTitle "doc-xquery-VarDecl"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-xquery-VarDecl"@en .
+
+xqsem:Clause-function-declarations a cov:Clause ;
+    cov:clauseNumber "function-declarations" ;
+    cov:clauseTitle "Function declarations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Function declarations"@en .
+
+xqsem:Clause-doc-xquery-Param a cov:Clause ;
+    cov:clauseNumber "doc-xquery-Param" ;
+    cov:clauseTitle "Function declarations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Function declarations"@en .
+
+xqsem:Clause-section-34 a cov:Clause ;
+    cov:clauseNumber "section-34" ;
+    cov:clauseTitle "section-34"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-34"@en .
+
+xqsem:Clause-doc-xquery-OptionDecl a cov:Clause ;
+    cov:clauseNumber "doc-xquery-OptionDecl" ;
+    cov:clauseTitle "doc-xquery-OptionDecl"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "doc-xquery-OptionDecl"@en .
+
+xqsem:Clause-6-1-1-static-typing-extensions a cov:Clause ;
+    cov:clauseNumber "6-1-1-static-typing-extensions" ;
+    cov:clauseTitle "6.1.1 Static Typing Extensions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "6.1.1 Static Typing Extensions"@en .
+
+xqsem:Clause-7-1-1-the-fs-convert-operand-function a cov:Clause ;
+    cov:clauseNumber "7-1-1-the-fs-convert-operand-function" ;
+    cov:clauseTitle "7.1.1  The   fs:  convert-operand   function"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.1.1  The   fs:  convert-operand   function"@en .
+
+xqsem:Clause-jd_conv_op a cov:Clause ;
+    cov:clauseNumber "jd_conv_op" ;
+    cov:clauseTitle "7.1.2  The   fs:  convert-simple-operand   function"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.1.2  The   fs:  convert-simple-operand   function"@en .
+
+xqsem:Clause-7-1-3-the-fs-distinct-doc-order-function a cov:Clause ;
+    cov:clauseNumber "7-1-3-the-fs-distinct-doc-order-function" ;
+    cov:clauseTitle "7.1.3  The   fs:  distinct-doc-order   function"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.1.3  The   fs:  distinct-doc-order   function"@en .
+
+xqsem:Clause-7-1-4-the-fs-distinct-doc-order-or-atomic-sequence-function a cov:Clause ;
+    cov:clauseNumber "7-1-4-the-fs-distinct-doc-order-or-atomic-sequence-function" ;
+    cov:clauseTitle "7.1.4  The   fs:  distinct-doc-order-or-atomic-sequence   function"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.1.4  The   fs:  distinct-doc-order-or-atomic-sequence   function"@en .
+
+xqsem:Clause-7-1-5-the-fs-item-sequence-to-node-sequence-function a cov:Clause ;
+    cov:clauseNumber "7-1-5-the-fs-item-sequence-to-node-sequence-function" ;
+    cov:clauseTitle "7.1.5  The   fs:  item-sequence-to-node-sequence   function"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.1.5  The   fs:  item-sequence-to-node-sequence   function"@en .
+
+xqsem:Clause-7-1-6-the-fs-item-sequence-to-string-function a cov:Clause ;
+    cov:clauseNumber "7-1-6-the-fs-item-sequence-to-string-function" ;
+    cov:clauseTitle "7.1.6  The   fs:  item-sequence-to-string   function"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.1.6  The   fs:  item-sequence-to-string   function"@en .
+
+xqsem:Clause-7-1-7-the-fs-item-sequence-to-untypedatomic-pi-function a cov:Clause ;
+    cov:clauseNumber "7-1-7-the-fs-item-sequence-to-untypedatomic-pi-function" ;
+    cov:clauseTitle "7.1.7  The   fs:  item-sequence-to-untypedAtomic-PI   function"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.1.7  The   fs:  item-sequence-to-untypedAtomic-PI   function"@en .
+
+xqsem:Clause-7-1-8-the-fs-item-sequence-to-untypedatomic-text-function a cov:Clause ;
+    cov:clauseNumber "7-1-8-the-fs-item-sequence-to-untypedatomic-text-function" ;
+    cov:clauseTitle "7.1.8  The   fs:  item-sequence-to-untypedAtomic-text   function"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.1.8  The   fs:  item-sequence-to-untypedAtomic-text   function"@en .
+
+xqsem:Clause-7-1-9-the-fs-item-sequence-to-untypedatomic-comment-function a cov:Clause ;
+    cov:clauseNumber "7-1-9-the-fs-item-sequence-to-untypedatomic-comment-function" ;
+    cov:clauseTitle "7.1.9  The   fs:  item-sequence-to-untypedAtomic-comment   function"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.1.9  The   fs:  item-sequence-to-untypedAtomic-comment   function"@en .
+
+xqsem:Clause-7-1-10-the-fs-apply-ordering-mode-function a cov:Clause ;
+    cov:clauseNumber "7-1-10-the-fs-apply-ordering-mode-function" ;
+    cov:clauseTitle "7.1.10  The   fs:  apply-ordering-mode   function"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.1.10  The   fs:  apply-ordering-mode   function"@en .
+
+xqsem:Clause-7-1-11-the-fs-to-function a cov:Clause ;
+    cov:clauseNumber "7-1-11-the-fs-to-function" ;
+    cov:clauseTitle "7.1.11 The  fs:  to  function"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.1.11 The  fs:  to  function"@en .
+
+xqsem:Clause-7-1-12-the-fs-node-sequence-function a cov:Clause ;
+    cov:clauseNumber "7-1-12-the-fs-node-sequence-function" ;
+    cov:clauseTitle "7.1.12  The   fs:  node-sequence   function"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.1.12  The   fs:  node-sequence   function"@en .
+
+xqsem:Clause-7-1-13-the-fs-item-at-function a cov:Clause ;
+    cov:clauseNumber "7-1-13-the-fs-item-at-function" ;
+    cov:clauseTitle "7.1.13  The   fs:  item-at   function"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.1.13  The   fs:  item-at   function"@en .
+
+xqsem:Clause-7-2-1-the-fn-last-context-function a cov:Clause ;
+    cov:clauseNumber "7-2-1-the-fn-last-context-function" ;
+    cov:clauseTitle "7.2.1 The  fn:last  context function"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.2.1 The  fn:last  context function"@en .
+
+xqsem:Clause-7-2-2-the-fn-position-context-function a cov:Clause ;
+    cov:clauseNumber "7-2-2-the-fn-position-context-function" ;
+    cov:clauseTitle "7.2.2 The  fn:position  context function"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.2.2 The  fn:position  context function"@en .
+
+xqsem:Clause-7-2-3-the-fn-abs-fn-ceiling-fn-floor-fn-round-and-fn-round-half-to-even-functions a cov:Clause ;
+    cov:clauseNumber "7-2-3-the-fn-abs-fn-ceiling-fn-floor-fn-round-and-fn-round-half-to-even-functions" ;
+    cov:clauseTitle "7.2.3  The  fn:abs ,  fn:ceiling ,  fn:floor ,  fn:round , and  fn:round-half-to-even  functions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.2.3  The  fn:abs ,  fn:ceiling ,  fn:floor ,  fn:round , and  fn:round-half-to-even  functions"@en .
+
+xqsem:Clause-jd_has_base_atomic_type a cov:Clause ;
+    cov:clauseNumber "jd_has_base_atomic_type" ;
+    cov:clauseTitle "7.2.4  The  fn:boolean  and  fn:not  functions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.2.4  The  fn:boolean  and  fn:not  functions"@en .
+
+xqsem:Clause-7-2-5-the-fn-collection-and-fn-doc-functions a cov:Clause ;
+    cov:clauseNumber "7-2-5-the-fn-collection-and-fn-doc-functions" ;
+    cov:clauseTitle "7.2.5  The  fn:collection  and  fn:doc  functions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.2.5  The  fn:collection  and  fn:doc  functions"@en .
+
+xqsem:Clause-7-2-6-the-fn-data-function a cov:Clause ;
+    cov:clauseNumber "7-2-6-the-fn-data-function" ;
+    cov:clauseTitle "7.2.6 The  fn:data  function"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.2.6 The  fn:data  function"@en .
+
+xqsem:Clause-jd_data a cov:Clause ;
+    cov:clauseNumber "jd_data" ;
+    cov:clauseTitle "7.2.7  The  fn:distinct-values  function"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.2.7  The  fn:distinct-values  function"@en .
+
+xqsem:Clause-7-2-8-the-fn-unordered-function a cov:Clause ;
+    cov:clauseNumber "7-2-8-the-fn-unordered-function" ;
+    cov:clauseTitle "7.2.8  The  fn:unordered  function"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.2.8  The  fn:unordered  function"@en .
+
+xqsem:Clause-7-2-9-the-fn-error-function a cov:Clause ;
+    cov:clauseNumber "7-2-9-the-fn-error-function" ;
+    cov:clauseTitle "7.2.9  The  fn:error  function"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.2.9  The  fn:error  function"@en .
+
+xqsem:Clause-7-2-10-the-fn-min-fn-max-fn-avg-and-fn-sum-functions a cov:Clause ;
+    cov:clauseNumber "7-2-10-the-fn-min-fn-max-fn-avg-and-fn-sum-functions" ;
+    cov:clauseTitle "7.2.10  The  fn:min ,  fn:max ,  fn:avg , and  fn:sum  functions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.2.10  The  fn:min ,  fn:max ,  fn:avg , and  fn:sum  functions"@en .
+
+xqsem:Clause-jd_sacfsw a cov:Clause ;
+    cov:clauseNumber "jd_sacfsw" ;
+    cov:clauseTitle "7.2.11  The  fn:remove  function"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.2.11  The  fn:remove  function"@en .
+
+xqsem:Clause-7-2-12-the-fn-reverse-function a cov:Clause ;
+    cov:clauseNumber "7-2-12-the-fn-reverse-function" ;
+    cov:clauseTitle "7.2.12  The  fn:reverse  function"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.2.12  The  fn:reverse  function"@en .
+
+xqsem:Clause-7-2-13-the-fn-subsequence-function a cov:Clause ;
+    cov:clauseNumber "7-2-13-the-fn-subsequence-function" ;
+    cov:clauseTitle "7.2.13  The  fn:subsequence  function"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.2.13  The  fn:subsequence  function"@en .
+
+xqsem:Clause-7-2-14-the-op-union-op-intersect-and-op-except-operators a cov:Clause ;
+    cov:clauseNumber "7-2-14-the-op-union-op-intersect-and-op-except-operators" ;
+    cov:clauseTitle "7.2.14  The  op:union ,  op:intersect , and  op:except  operators"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.2.14  The  op:union ,  op:intersect , and  op:except  operators"@en .
+
+xqsem:Clause-7-2-15-the-fn-insert-before-function a cov:Clause ;
+    cov:clauseNumber "7-2-15-the-fn-insert-before-function" ;
+    cov:clauseTitle "7.2.15  The  fn:insert-before  function"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.2.15  The  fn:insert-before  function"@en .
+
+xqsem:Clause-7-2-16-the-fn-zero-or-one-fn-one-or-more-and-fn-exactly-one-functions a cov:Clause ;
+    cov:clauseNumber "7-2-16-the-fn-zero-or-one-fn-one-or-more-and-fn-exactly-one-functions" ;
+    cov:clauseTitle "7.2.16  The  fn:zero-or-one ,  fn:one-or-more , and  fn:exactly-one  functions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.2.16  The  fn:zero-or-one ,  fn:one-or-more , and  fn:exactly-one  functions"@en .
+
+xqsem:Clause-8-1-1-derives-from a cov:Clause ;
+    cov:clauseNumber "8-1-1-derives-from" ;
+    cov:clauseTitle "8.1.1 Derives from"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.1.1 Derives from"@en .
+
+xqsem:Clause-jd_derives_from a cov:Clause ;
+    cov:clauseNumber "jd_derives_from" ;
+    cov:clauseTitle "8.1.2 Substitutes for"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.1.2 Substitutes for"@en .
+
+xqsem:Clause-jd_substitutes_for a cov:Clause ;
+    cov:clauseNumber "jd_substitutes_for" ;
+    cov:clauseTitle "8.1.3 Element and attribute name lookup (Dynamic)"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.1.3 Element and attribute name lookup (Dynamic)"@en .
+
+xqsem:Clause-jd_attribute_lookup a cov:Clause ;
+    cov:clauseNumber "jd_attribute_lookup" ;
+    cov:clauseTitle "8.1.4 Element and attribute type lookup (Static)"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.1.4 Element and attribute type lookup (Static)"@en .
+
+xqsem:Clause-jd_attribute_static_lookup a cov:Clause ;
+    cov:clauseNumber "jd_attribute_static_lookup" ;
+    cov:clauseTitle "8.1.5 Extension"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.1.5 Extension"@en .
+
+xqsem:Clause-jd_extended_by a cov:Clause ;
+    cov:clauseNumber "jd_extended_by" ;
+    cov:clauseTitle "8.1.6 Mixed content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.1.6 Mixed content"@en .
+
+xqsem:Clause-jd_mixes_to a cov:Clause ;
+    cov:clauseNumber "jd_mixes_to" ;
+    cov:clauseTitle "8.1.7 Type adjustment"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.1.7 Type adjustment"@en .
+
+xqsem:Clause-jd_adjusts_to a cov:Clause ;
+    cov:clauseNumber "jd_adjusts_to" ;
+    cov:clauseTitle "8.1.8 Builtin attributes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.1.8 Builtin attributes"@en .
+
+xqsem:Clause-8-1-9-type-expansion a cov:Clause ;
+    cov:clauseNumber "8-1-9-type-expansion" ;
+    cov:clauseTitle "8.1.9 Type expansion"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.1.9 Type expansion"@en .
+
+xqsem:Clause-jd_expands_to a cov:Clause ;
+    cov:clauseNumber "jd_expands_to" ;
+    cov:clauseTitle "8.1.10 Union interpretation of derived types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.1.10 Union interpretation of derived types"@en .
+
+xqsem:Clause-principalnodekind a cov:Clause ;
+    cov:clauseNumber "principalnodekind" ;
+    cov:clauseTitle "PrincipalNodeKind"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "PrincipalNodeKind"@en .
+
+xqsem:Clause-jd_has_attribute_content a cov:Clause ;
+    cov:clauseNumber "jd_has_attribute_content" ;
+    cov:clauseTitle "8.2.2.1.1 Inference rules for all axes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.2.2.1.1 Inference rules for all axes"@en .
+
+xqsem:Clause-8-2-2-1-2-inference-rules-for-the-self-axis a cov:Clause ;
+    cov:clauseNumber "8-2-2-1-2-inference-rules-for-the-self-axis" ;
+    cov:clauseTitle "8.2.2.1.2 Inference rules for the  self  axis"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.2.2.1.2 Inference rules for the  self  axis"@en .
+
+xqsem:Clause-8-2-2-1-3-inference-rules-for-the-child-axis a cov:Clause ;
+    cov:clauseNumber "8-2-2-1-3-inference-rules-for-the-child-axis" ;
+    cov:clauseTitle "8.2.2.1.3 Inference rules for the  child  axis"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.2.2.1.3 Inference rules for the  child  axis"@en .
+
+xqsem:Clause-8-2-2-1-4-inference-rules-for-the-attribute-axis a cov:Clause ;
+    cov:clauseNumber "8-2-2-1-4-inference-rules-for-the-attribute-axis" ;
+    cov:clauseTitle "8.2.2.1.4 Inference rules for the  attribute  axis"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.2.2.1.4 Inference rules for the  attribute  axis"@en .
+
+xqsem:Clause-8-2-2-1-5-inference-rules-for-the-parent-axis a cov:Clause ;
+    cov:clauseNumber "8-2-2-1-5-inference-rules-for-the-parent-axis" ;
+    cov:clauseTitle "8.2.2.1.5 Inference rules for the  parent  axis"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.2.2.1.5 Inference rules for the  parent  axis"@en .
+
+xqsem:Clause-8-2-2-1-6-inference-rules-for-the-namespace-axis a cov:Clause ;
+    cov:clauseNumber "8-2-2-1-6-inference-rules-for-the-namespace-axis" ;
+    cov:clauseTitle "8.2.2.1.6 Inference rules for the  namespace  axis"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.2.2.1.6 Inference rules for the  namespace  axis"@en .
+
+xqsem:Clause-8-2-2-1-7-inference-rules-for-the-descendant-axis a cov:Clause ;
+    cov:clauseNumber "8-2-2-1-7-inference-rules-for-the-descendant-axis" ;
+    cov:clauseTitle "8.2.2.1.7 Inference rules for the  descendant  axis"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.2.2.1.7 Inference rules for the  descendant  axis"@en .
+
+xqsem:Clause-8-2-2-1-8-inference-rules-for-the-descendant-or-self-axis a cov:Clause ;
+    cov:clauseNumber "8-2-2-1-8-inference-rules-for-the-descendant-or-self-axis" ;
+    cov:clauseTitle "8.2.2.1.8 Inference rules for the  descendant-or-self  axis"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.2.2.1.8 Inference rules for the  descendant-or-self  axis"@en .
+
+xqsem:Clause-8-2-2-1-9-inference-rules-for-the-ancestor-axis a cov:Clause ;
+    cov:clauseNumber "8-2-2-1-9-inference-rules-for-the-ancestor-axis" ;
+    cov:clauseTitle "8.2.2.1.9 Inference rules for the  ancestor  axis"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.2.2.1.9 Inference rules for the  ancestor  axis"@en .
+
+xqsem:Clause-8-2-2-1-10-inference-rules-for-the-ancestor-or-self-axis a cov:Clause ;
+    cov:clauseNumber "8-2-2-1-10-inference-rules-for-the-ancestor-or-self-axis" ;
+    cov:clauseTitle "8.2.2.1.10 Inference rules for the  ancestor-or-self  axis"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.2.2.1.10 Inference rules for the  ancestor-or-self  axis"@en .
+
+xqsem:Clause-8-2-2-2-dynamic-semantics-of-axes a cov:Clause ;
+    cov:clauseNumber "8-2-2-2-dynamic-semantics-of-axes" ;
+    cov:clauseTitle "8.2.2.2 Dynamic semantics of axes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.2.2.2 Dynamic semantics of axes"@en .
+
+xqsem:Clause-jd_test_type a cov:Clause ;
+    cov:clauseNumber "jd_test_type" ;
+    cov:clauseTitle "8.2.3.1.1 Name Tests"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.2.3.1.1 Name Tests"@en .
+
+xqsem:Clause-8-2-3-1-2-kind-tests a cov:Clause ;
+    cov:clauseNumber "8-2-3-1-2-kind-tests" ;
+    cov:clauseTitle "8.2.3.1.2 Kind Tests"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.2.3.1.2 Kind Tests"@en .
+
+xqsem:Clause-jd_test a cov:Clause ;
+    cov:clauseNumber "jd_test" ;
+    cov:clauseTitle "8.2.3.2.1 Name Tests"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.2.3.2.1 Name Tests"@en .
+
+xqsem:Clause-8-2-3-2-2-kind-tests a cov:Clause ;
+    cov:clauseNumber "8-2-3-2-2-kind-tests" ;
+    cov:clauseTitle "8.2.3.2.2 Kind Tests"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.2.3.2.2 Kind Tests"@en .
+
+xqsem:Clause-8-3-1-matches a cov:Clause ;
+    cov:clauseNumber "8-3-1-matches" ;
+    cov:clauseTitle "8.3.1 Matches"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.3.1 Matches"@en .
+
+xqsem:Clause-jd_matches a cov:Clause ;
+    cov:clauseNumber "jd_matches" ;
+    cov:clauseTitle "8.3.2 Subtyping (<:)"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.3.2 Subtyping (<:)"@en .
+
+xqsem:Clause-term-prime-type a cov:Clause ;
+    cov:clauseNumber "term-prime-type" ;
+    cov:clauseTitle "Prime Types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Prime Types"@en .
+
+xqsem:Clause-8-5-1-type-promotion a cov:Clause ;
+    cov:clauseNumber "8-5-1-type-promotion" ;
+    cov:clauseTitle "8.5.1 Type promotion"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.5.1 Type promotion"@en .
+
+xqsem:Clause-8-6-1-elements-in-validation-mode a cov:Clause ;
+    cov:clauseNumber "8-6-1-elements-in-validation-mode" ;
+    cov:clauseTitle "8.6.1 Elements in validation mode"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.6.1 Elements in validation mode"@en .
+
+xqsem:Clause-named-terminals-1 a cov:Clause ;
+    cov:clauseNumber "named-terminals-1" ;
+    cov:clauseTitle "Named Terminals"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Named Terminals"@en .
+
+xqsem:Clause-prod-core-Char a cov:Clause ;
+    cov:clauseNumber "prod-core-Char" ;
+    cov:clauseTitle "Non-Terminals"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Non-Terminals"@en .
+
+xqsem:Clause-prod-core-LocalNamespaceDecls a cov:Clause ;
+    cov:clauseNumber "prod-core-LocalNamespaceDecls" ;
+    cov:clauseTitle "prod-core-LocalNamespaceDecls"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "prod-core-LocalNamespaceDecls"@en .
+
+xqsem:Clause-named-terminals-2 a cov:Clause ;
+    cov:clauseNumber "named-terminals-2" ;
+    cov:clauseTitle "Named Terminals"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Named Terminals"@en .
+
+xqsem:Clause-prod-fs-Char a cov:Clause ;
+    cov:clauseNumber "prod-fs-Char" ;
+    cov:clauseTitle "Non-Terminals"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Non-Terminals"@en .
+
+xqsem:Clause-prod-fs-OptDerivation a cov:Clause ;
+    cov:clauseNumber "prod-fs-OptDerivation" ;
+    cov:clauseTitle "B Index of judgments"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "B Index of judgments"@en .
+
+xqsem:Clause-c-1-functions-and-operators-used-in-the-formal-semantics a cov:Clause ;
+    cov:clauseNumber "c-1-functions-and-operators-used-in-the-formal-semantics" ;
+    cov:clauseTitle "C.1 Functions and Operators used in the Formal Semantics"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "C.1 Functions and Operators used in the Formal Semantics"@en .
+
+xqsem:Clause-optatomictype a cov:Clause ;
+    cov:clauseNumber "optatomictype" ;
+    cov:clauseTitle "OptAtomicType"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "OptAtomicType"@en .
+
+xqsem:Clause-d-1-1-features a cov:Clause ;
+    cov:clauseNumber "d-1-1-features" ;
+    cov:clauseTitle "D.1.1 Features"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.1.1 Features"@en .
+
+xqsem:Clause-complex-type-content-1 a cov:Clause ;
+    cov:clauseNumber "complex-type-content-1" ;
+    cov:clauseTitle "Complex type content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Complex type content"@en .
+
+xqsem:Clause-noid_d3e72033_doc-fs-ChildrenContent a cov:Clause ;
+    cov:clauseNumber "noid_d3e72033.doc-fs-ChildrenContent" ;
+    cov:clauseTitle "D.1.3 Main mapping rules"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.1.3 Main mapping rules"@en .
+
+xqsem:Clause-d-1-4-1-use-default-and-fixed a cov:Clause ;
+    cov:clauseNumber "d-1-4-1-use-default-and-fixed" ;
+    cov:clauseTitle "D.1.4.1 use, default, and fixed"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.1.4.1 use, default, and fixed"@en .
+
+xqsem:Clause-use-default-and-fixed-attributes a cov:Clause ;
+    cov:clauseNumber "use-default-and-fixed-attributes" ;
+    cov:clauseTitle "Use, default, and fixed attributes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Use, default, and fixed attributes"@en .
+
+xqsem:Clause-jd_map_use a cov:Clause ;
+    cov:clauseNumber "jd_map_use" ;
+    cov:clauseTitle "D.1.4.2 minOccurs, maxOccurs, minLength, maxLength, and length"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.1.4.2 minOccurs, maxOccurs, minLength, maxLength, and length"@en .
+
+xqsem:Clause-occurrence-attributes a cov:Clause ;
+    cov:clauseNumber "occurrence-attributes" ;
+    cov:clauseTitle "Occurrence attributes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Occurrence attributes"@en .
+
+xqsem:Clause-jd_map_occurs a cov:Clause ;
+    cov:clauseNumber "jd_map_occurs" ;
+    cov:clauseTitle "D.1.4.3 mixed"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.1.4.3 mixed"@en .
+
+xqsem:Clause-mixed-attribute a cov:Clause ;
+    cov:clauseNumber "mixed-attribute" ;
+    cov:clauseTitle "Mixed attribute"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Mixed attribute"@en .
+
+xqsem:Clause-jd_map_mixed a cov:Clause ;
+    cov:clauseNumber "jd_map_mixed" ;
+    cov:clauseTitle "D.1.4.4 nillable"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.1.4.4 nillable"@en .
+
+xqsem:Clause-nillable-attribute a cov:Clause ;
+    cov:clauseNumber "nillable-attribute" ;
+    cov:clauseTitle "Nillable attribute"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Nillable attribute"@en .
+
+xqsem:Clause-jd_map_nillable a cov:Clause ;
+    cov:clauseNumber "jd_map_nillable" ;
+    cov:clauseTitle "D.1.4.5 substitutionGroup"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.1.4.5 substitutionGroup"@en .
+
+xqsem:Clause-substitutiongroup-attribute a cov:Clause ;
+    cov:clauseNumber "substitutiongroup-attribute" ;
+    cov:clauseTitle "substitutionGroup attribute"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "substitutionGroup attribute"@en .
+
+xqsem:Clause-jd_map_substitution a cov:Clause ;
+    cov:clauseNumber "jd_map_substitution" ;
+    cov:clauseTitle "D.1.5 Anonymous type names"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.1.5 Anonymous type names"@en .
+
+xqsem:Clause-xml-schema-pragma-and-content a cov:Clause ;
+    cov:clauseNumber "xml-schema-pragma-and-content" ;
+    cov:clauseTitle "XML Schema Pragma and Content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "XML Schema Pragma and Content"@en .
+
+xqsem:Clause-jd_map_pragma a cov:Clause ;
+    cov:clauseNumber "jd_map_pragma" ;
+    cov:clauseTitle "D.2.2 Include"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.2.2 Include"@en .
+
+xqsem:Clause-d-2-3-redefine a cov:Clause ;
+    cov:clauseNumber "d-2-3-redefine" ;
+    cov:clauseTitle "D.2.3 Redefine"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.2.3 Redefine"@en .
+
+xqsem:Clause-d-2-4-import a cov:Clause ;
+    cov:clauseNumber "d-2-4-import" ;
+    cov:clauseTitle "D.2.4 Import"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.2.4 Import"@en .
+
+xqsem:Clause-d-3-1-global-attributes-declarations a cov:Clause ;
+    cov:clauseNumber "d-3-1-global-attributes-declarations" ;
+    cov:clauseTitle "D.3.1 Global attributes declarations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.3.1 Global attributes declarations"@en .
+
+xqsem:Clause-d-3-2-local-attribute-declarations a cov:Clause ;
+    cov:clauseNumber "d-3-2-local-attribute-declarations" ;
+    cov:clauseTitle "D.3.2 Local attribute declarations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.3.2 Local attribute declarations"@en .
+
+xqsem:Clause-d-4-1-global-element-declarations a cov:Clause ;
+    cov:clauseNumber "d-4-1-global-element-declarations" ;
+    cov:clauseTitle "D.4.1 Global element declarations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.4.1 Global element declarations"@en .
+
+xqsem:Clause-d-4-2-local-element-declarations a cov:Clause ;
+    cov:clauseNumber "d-4-2-local-element-declarations" ;
+    cov:clauseTitle "D.4.2 Local element declarations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.4.2 Local element declarations"@en .
+
+xqsem:Clause-complex-type-content-2 a cov:Clause ;
+    cov:clauseNumber "complex-type-content-2" ;
+    cov:clauseTitle "Complex type content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Complex type content"@en .
+
+xqsem:Clause-doc-fs-ChildrenContent a cov:Clause ;
+    cov:clauseNumber "doc-fs-ChildrenContent" ;
+    cov:clauseTitle "D.5.1 Global complex type"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.5.1 Global complex type"@en .
+
+xqsem:Clause-d-5-2-local-complex-type a cov:Clause ;
+    cov:clauseNumber "d-5-2-local-complex-type" ;
+    cov:clauseTitle "D.5.2 Local complex type"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.5.2 Local complex type"@en .
+
+xqsem:Clause-d-5-3-complex-type-with-simple-content a cov:Clause ;
+    cov:clauseNumber "d-5-3-complex-type-with-simple-content" ;
+    cov:clauseTitle "D.5.3 Complex type with simple content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.5.3 Complex type with simple content"@en .
+
+xqsem:Clause-jd_map_mixed_content a cov:Clause ;
+    cov:clauseNumber "jd_map_mixed_content" ;
+    cov:clauseTitle "D.5.4 Complex type with complex content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.5.4 Complex type with complex content"@en .
+
+xqsem:Clause-d-6-attribute-uses a cov:Clause ;
+    cov:clauseNumber "d-6-attribute-uses" ;
+    cov:clauseTitle "D.6 Attribute Uses"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.6 Attribute Uses"@en .
+
+xqsem:Clause-d-7-1-attribute-group-definitions a cov:Clause ;
+    cov:clauseNumber "d-7-1-attribute-group-definitions" ;
+    cov:clauseTitle "D.7.1 Attribute group definitions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.7.1 Attribute group definitions"@en .
+
+xqsem:Clause-d-7-2-attribute-group-reference a cov:Clause ;
+    cov:clauseNumber "d-7-2-attribute-group-reference" ;
+    cov:clauseTitle "D.7.2 Attribute group reference"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.7.2 Attribute group reference"@en .
+
+xqsem:Clause-d-8-model-group-definitions a cov:Clause ;
+    cov:clauseNumber "d-8-model-group-definitions" ;
+    cov:clauseTitle "D.8 Model Group Definitions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.8 Model Group Definitions"@en .
+
+xqsem:Clause-d-9-1-all-groups a cov:Clause ;
+    cov:clauseNumber "d-9-1-all-groups" ;
+    cov:clauseTitle "D.9.1 All groups"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.9.1 All groups"@en .
+
+xqsem:Clause-group-component a cov:Clause ;
+    cov:clauseNumber "group-component" ;
+    cov:clauseTitle "Group Component"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Group Component"@en .
+
+xqsem:Clause-doc-fs-GroupComponent a cov:Clause ;
+    cov:clauseNumber "doc-fs-GroupComponent" ;
+    cov:clauseTitle "D.9.3 Sequence groups"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.9.3 Sequence groups"@en .
+
+xqsem:Clause-d-10-1-element-reference a cov:Clause ;
+    cov:clauseNumber "d-10-1-element-reference" ;
+    cov:clauseTitle "D.10.1 Element reference"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.10.1 Element reference"@en .
+
+xqsem:Clause-d-10-2-group-reference a cov:Clause ;
+    cov:clauseNumber "d-10-2-group-reference" ;
+    cov:clauseTitle "D.10.2 Group reference"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.10.2 Group reference"@en .
+
+xqsem:Clause-d-11-1-attribute-wildcards a cov:Clause ;
+    cov:clauseNumber "d-11-1-attribute-wildcards" ;
+    cov:clauseTitle "D.11.1 Attribute wildcards"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.11.1 Attribute wildcards"@en .
+
+xqsem:Clause-d-11-2-element-wildcards a cov:Clause ;
+    cov:clauseNumber "d-11-2-element-wildcards" ;
+    cov:clauseTitle "D.11.2 Element wildcards"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.11.2 Element wildcards"@en .
+
+xqsem:Clause-d-12-identity-constraint-definitions a cov:Clause ;
+    cov:clauseNumber "d-12-identity-constraint-definitions" ;
+    cov:clauseTitle "D.12 Identity-constraint Definitions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.12 Identity-constraint Definitions"@en .
+
+xqsem:Clause-d-13-notation-declarations a cov:Clause ;
+    cov:clauseNumber "d-13-notation-declarations" ;
+    cov:clauseTitle "D.13 Notation Declarations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.13 Notation Declarations"@en .
+
+xqsem:Clause-d-14-annotation a cov:Clause ;
+    cov:clauseNumber "d-14-annotation" ;
+    cov:clauseTitle "D.14 Annotation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.14 Annotation"@en .
+
+xqsem:Clause-d-15-1-global-simple-type-definition a cov:Clause ;
+    cov:clauseNumber "d-15-1-global-simple-type-definition" ;
+    cov:clauseTitle "D.15.1 Global simple type definition"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.15.1 Global simple type definition"@en .
+
+xqsem:Clause-d-15-2-local-simple-type-definition a cov:Clause ;
+    cov:clauseNumber "d-15-2-local-simple-type-definition" ;
+    cov:clauseTitle "D.15.2 Local simple type definition"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.15.2 Local simple type definition"@en .
+
+xqsem:Clause-d-15-3-simple-type-content a cov:Clause ;
+    cov:clauseNumber "d-15-3-simple-type-content" ;
+    cov:clauseTitle "D.15.3 Simple type content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.15.3 Simple type content"@en .
+
+xqsem:Clause-e-1-normative-references a cov:Clause ;
+    cov:clauseNumber "e-1-normative-references" ;
+    cov:clauseTitle "E.1 Normative References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "E.1 Normative References"@en .
+
+xqsem:Clause-xpath-functions a cov:Clause ;
+    cov:clauseNumber "xpath-functions" ;
+    cov:clauseTitle "E.2 Non-normative References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "E.2 Non-normative References"@en .
+
+xqsem:Clause-xquery-requirements a cov:Clause ;
+    cov:clauseNumber "xquery-requirements" ;
+    cov:clauseTitle "E.3 Background References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "E.3 Background References"@en .
+
+xqsem:Clause-f-1-1-type-resolution a cov:Clause ;
+    cov:clauseNumber "f-1-1-type-resolution" ;
+    cov:clauseTitle "F.1.1 Type resolution"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "F.1.1 Type resolution"@en .
+
+xqsem:Clause-jd_resolves_to a cov:Clause ;
+    cov:clauseNumber "jd_resolves_to" ;
+    cov:clauseTitle "F.1.2 Interleaving"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "F.1.2 Interleaving"@en .
+
+xqsem:Clause-jd_interleave a cov:Clause ;
+    cov:clauseNumber "jd_interleave" ;
+    cov:clauseTitle "F.1.3 Attribute filtering"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "F.1.3 Attribute filtering"@en .
+
+xqsem:Clause-f-1-4-1-simply-erases a cov:Clause ;
+    cov:clauseNumber "f-1-4-1-simply-erases" ;
+    cov:clauseTitle "F.1.4.1 Simply erases"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "F.1.4.1 Simply erases"@en .
+
+xqsem:Clause-jd_simply_erases_to a cov:Clause ;
+    cov:clauseNumber "jd_simply_erases_to" ;
+    cov:clauseTitle "F.1.4.2 Erases"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "F.1.4.2 Erases"@en .
+
+xqsem:Clause-f-1-5-1-simply-annotate a cov:Clause ;
+    cov:clauseNumber "f-1-5-1-simply-annotate" ;
+    cov:clauseTitle "F.1.5.1 Simply annotate"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "F.1.5.1 Simply annotate"@en .
+
+xqsem:Clause-jd_cast_as a cov:Clause ;
+    cov:clauseNumber "jd_cast_as" ;
+    cov:clauseTitle "F.1.5.2 Nil-annotate"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "F.1.5.2 Nil-annotate"@en .
+
+xqsem:Clause-jd_nil_annotate_as a cov:Clause ;
+    cov:clauseNumber "jd_nil_annotate_as" ;
+    cov:clauseTitle "F.1.5.3 Annotate"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "F.1.5.3 Annotate"@en .
+
+xqsem:Clause-jd_annotate_as a cov:Clause ;
+    cov:clauseNumber "jd_annotate_as" ;
+    cov:clauseTitle "G Changes since the First Edition (Non-Normative)"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "G Changes since the First Edition (Non-Normative)"@en .
+

@@ -1,0 +1,422 @@
+FILE references/REC-xquery-semantics-20101214.html
+SECTIONS
+xquery-1-0-and-xpath-2-0-formal-semantics-second-edition		  XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition)
+w3c-recommendation-14-december-2010-revised-7-september-2015	xquery-1-0-and-xpath-2-0-formal-semantics-second-edition	  W3C Recommendation 14 December 2010 (revised 7 September 2015)
+abstract	xquery-1-0-and-xpath-2-0-formal-semantics-second-edition	  Abstract
+status-of-this-document	xquery-1-0-and-xpath-2-0-formal-semantics-second-edition	  Status of this Document
+table-of-contents	xquery-1-0-and-xpath-2-0-formal-semantics-second-edition	  Table of Contents
+appendices	table-of-contents	  Appendices
+1-introduction	xquery-1-0-and-xpath-2-0-formal-semantics-second-edition	  1 Introduction
+1-1-normative-and-informative-sections	1-introduction	  1.1 Normative and Informative Sections
+dt-implementation-dependent	xquery-1-0-and-xpath-2-0-formal-semantics-second-edition	  2 Preliminaries
+2-1-introduction-to-the-formal-semantics	dt-implementation-dependent	  2.1 Introduction to the Formal Semantics
+2-1-1-notations-from-grammar-productions	2-1-introduction-to-the-formal-semantics	  2.1.1 Notations from grammar productions
+for-flwor-expressions	2-1-1-notations-from-grammar-productions	  [For/FLWOR] Expressions
+noid_d3e619.doc-xquery-FLWORExpr	2-1-1-notations-from-grammar-productions	  [For/FLWOR] Expressions
+noid_d3e631.doc-xpath-ForExpr	2-1-1-notations-from-grammar-productions	  Core FLWOR Expressions
+noid_d3e647.doc-core-FLWORExpr	2-1-1-notations-from-grammar-productions	  Type Definitions
+noid_d3e668.doc-fs-Definition	2-1-introduction-to-the-formal-semantics	  2.1.2 Notations for judgments
+jd_isin	2-1-introduction-to-the-formal-semantics	  2.1.3 Notations for environments
+xq_environment	2-1-introduction-to-the-formal-semantics	  2.1.4 Notations for inference rules
+2-1-5-putting-it-together	2-1-introduction-to-the-formal-semantics	  2.1.5 Putting it together
+2-2-uris-namespaces-and-prefixes	dt-implementation-dependent	  2.2 URIs, Namespaces, and Prefixes
+2-3-xml-values	dt-implementation-dependent	  2.3 XML Values
+2-3-1-formal-values	2-3-xml-values	  2.3.1 Formal values
+values	2-3-1-formal-values	  Values
+doc-fs-NamespaceBinding	2-3-xml-values	  2.3.2 Examples of values
+2-4-the-xpath-xquery-type-system	dt-implementation-dependent	  2.4 The [XPath/XQuery] Type System
+2-4-1-xml-schema-and-the-xpath-xquery-type-system	2-4-the-xpath-xquery-type-system	  2.4.1 XML Schema and the [XPath/XQuery] Type System
+2-4-2-item-types	2-4-the-xpath-xquery-type-system	  2.4.2 Item types
+item-types	2-4-2-item-types	  Item Types
+doc-fs-DocumentType	2-4-the-xpath-xquery-type-system	  2.4.3 Content models
+types	doc-fs-DocumentType	  Types
+doc-fs-Type	doc-fs-DocumentType	  
+doc-fs-ElementModel	2-4-the-xpath-xquery-type-system	  2.4.4 Top level definitions
+type-definitions	doc-fs-ElementModel	  Type Definitions
+doc-fs-Mixed	2-4-the-xpath-xquery-type-system	  2.4.5 Example of a complete Schema
+2-5-functions-and-operators	dt-implementation-dependent	  2.5 Functions and operators
+3-basics	xquery-1-0-and-xpath-2-0-formal-semantics-second-edition	  3 Basics
+3-1-expression-context	3-basics	  3.1 Expression Context
+3-1-1-static-context	3-1-expression-context	  3.1.1 Static Context
+section	3-1-1-static-context	  
+doc-fs-TypeList	3-1-1-static-context	  
+fs_ns_from_items	3-1-1-static-context	  3.1.1.1 Resolving QNames to Expanded QNames
+jd_func_qname_expands_to	3-1-expression-context	  3.1.2 Dynamic Context
+fs_builtin_vars	3-basics	  3.2 Processing Model
+3-2-1-processing-model	fs_builtin_vars	  3.2.1 Processing model
+processing_dynamic	fs_builtin_vars	  3.2.2 Normalization mapping rules
+jd_map_expr	fs_builtin_vars	  3.2.3 Static typing judgment
+jd_has_type	fs_builtin_vars	  3.2.4 Dynamic evaluation judgment
+jd_yields	3-basics	  3.3 Error Handling
+3-4-concepts	3-basics	  3.4 Concepts
+3-4-1-document-order	3-4-concepts	  3.4.1 Document Order
+3-4-2-atomization	3-4-concepts	  3.4.2 Atomization
+3-4-3-effective-boolean-value	3-4-concepts	  3.4.3 Effective Boolean Value
+3-4-4-input-sources	3-4-concepts	  3.4.4 Input Sources
+3-4-5-uri-literals	3-4-concepts	  3.4.5 URI Literals
+3-5-types	3-basics	  3.5 Types
+3-5-1-predefined-schema-types	3-5-types	  3.5.1 Predefined Schema Types
+dt-fs_numeric	3-5-types	  3.5.2 Typed Value and String Value
+3-5-3-sequencetype-syntax	3-5-types	  3.5.3 SequenceType Syntax
+sequencetype	3-5-3-sequencetype-syntax	  SequenceType
+doc-xquery-AnyKindTest	3-5-3-sequencetype-syntax	  
+doc-core-AnyKindTest	3-5-types	  3.5.4 SequenceType Matching
+jd_map_sequencetype	3-basics	  3.6 Comments
+section	jd_map_sequencetype	  
+doc-xquery-CommentContents	3-basics	  3.7 XML-defined Terminals
+section	doc-xquery-CommentContents	  
+prod-xquery-Char	xquery-1-0-and-xpath-2-0-formal-semantics-second-edition	  4 Expressions
+section	prod-xquery-Char	  
+doc-xpath-XPath	prod-xquery-Char	  
+doc-core-ExprSingle	prod-xquery-Char	  4.1 Primary Expressions
+primary-expressions	doc-core-ExprSingle	  Primary Expressions
+doc-xquery-PrimaryExpr	doc-core-ExprSingle	  Primary Expressions
+doc-core-PrimaryExpr	doc-core-ExprSingle	  4.1.1 Literals
+literals	doc-core-PrimaryExpr	  Literals
+doc-xquery-Digits	doc-core-PrimaryExpr	  Literals
+jd_has_atomic_value	doc-core-ExprSingle	  4.1.2 Variable References
+variable-references	jd_has_atomic_value	  Variable References
+doc-xquery-VarName	jd_has_atomic_value	  Primary Expressions
+doc-core-VarName	doc-core-ExprSingle	  4.1.3 Parenthesized Expressions
+section	doc-core-VarName	  
+doc-xquery-ParenthesizedExpr	doc-core-VarName	  
+doc-core-ParenthesizedExpr	doc-core-ExprSingle	  4.1.4 Context Item Expression
+section	doc-core-ParenthesizedExpr	  
+doc-xquery-ContextItemExpr	doc-core-ExprSingle	  4.1.5 Function Calls
+function-calls	doc-xquery-ContextItemExpr	  Function Calls
+doc-xquery-FunctionCall	doc-xquery-ContextItemExpr	  Function Calls
+jd_function_with_types	prod-xquery-Char	  4.2 Path Expressions
+path-expressions	jd_function_with_types	  Path Expressions
+doc-xquery-RelativePathExpr	jd_function_with_types	  4.2.1 Steps
+steps	doc-xquery-RelativePathExpr	  Steps
+doc-xquery-PredicateList	doc-xquery-RelativePathExpr	  Steps
+doc-core-ReverseStep	doc-xquery-RelativePathExpr	  4.2.1.1 Axes
+axes	doc-xquery-RelativePathExpr	  Axes
+doc-xquery-ReverseAxis	doc-xquery-RelativePathExpr	  Axes
+noid_d3e12619.doc-xpath-ForwardAxis	doc-xquery-RelativePathExpr	  Axes
+doc-core-ReverseAxis	doc-xquery-RelativePathExpr	  
+jd_map_axis	doc-xquery-RelativePathExpr	  4.2.1.2 Node Tests
+node-tests	doc-xquery-RelativePathExpr	  Node Tests
+doc-xquery-Wildcard	doc-xquery-RelativePathExpr	  Node Tests
+doc-core-Wildcard	doc-xquery-RelativePathExpr	  Prefix and LocalPart
+doc-fs-LocalPart	jd_function_with_types	  4.2.2 Predicates
+section	doc-fs-LocalPart	  
+jd_map_predicates	jd_function_with_types	  4.2.3 Unabbreviated Syntax
+4-2-4-abbreviated-syntax	jd_function_with_types	  4.2.4 Abbreviated Syntax
+abbreviated-syntax	4-2-4-abbreviated-syntax	  Abbreviated Syntax
+doc-xquery-AbbrevReverseStep	prod-xquery-Char	  4.3 Sequence Expressions
+4-3-1-constructing-sequences	doc-xquery-AbbrevReverseStep	  4.3.1 Constructing Sequences
+constructing-sequences	4-3-1-constructing-sequences	  Constructing Sequences
+doc-xquery-RangeExpr	4-3-1-constructing-sequences	  Core Sequence Expressions
+noid_d3e13169.doc-core-Expr	doc-xquery-AbbrevReverseStep	  4.3.2 Filter Expressions
+filter-expression	noid_d3e13169.doc-core-Expr	  Filter Expression
+doc-xquery-FilterExpr	doc-xquery-AbbrevReverseStep	  4.3.3 Combining Node Sequences
+combining-sequences	doc-xquery-FilterExpr	  Combining Sequences
+jd_map_sequenceop	prod-xquery-Char	  4.4 Arithmetic Expressions
+arithmetic-expressions	jd_map_sequenceop	  Arithmetic Expressions
+doc-xquery-ValueExpr	jd_map_sequenceop	  
+jd_map_arithop	prod-xquery-Char	  4.5 Comparison Expressions
+comparison-expressions	jd_map_arithop	  Comparison Expressions
+doc-xquery-NodeComp	jd_map_arithop	  4.5.1 Value Comparisons
+jd_map_valuecomp	jd_map_arithop	  4.5.2 General Comparisons
+jd_map_generalcomp	jd_map_arithop	  4.5.3 Node Comparisons
+4-6-logical-expressions	prod-xquery-Char	  4.6 Logical Expressions
+logical-expressions	4-6-logical-expressions	  Logical Expressions
+doc-xquery-AndExpr	4-6-logical-expressions	  Core Logical Expressions
+doc-core-AndExpr	prod-xquery-Char	  4.7 Constructors
+constructors	doc-core-AndExpr	  Constructors
+doc-xquery-EnclosedExpr	doc-core-AndExpr	  Constructors
+doc-core-EnclosedExpr	doc-core-AndExpr	  4.7.1 Direct Element Constructors
+jd_map_element_content	doc-core-EnclosedExpr	  
+doc-fs-DirCharsUnit	doc-core-EnclosedExpr	  4.7.1.1 Attributes
+jd_map_attr_content	doc-core-EnclosedExpr	  
+jd_map_attribute_chars_unit	doc-core-EnclosedExpr	  4.7.1.2 Namespace Declaration Attributes
+jd_map_namespace_attr	doc-core-EnclosedExpr	  4.7.1.3 Content
+4-7-1-4-boundary-whitespace	doc-core-EnclosedExpr	  4.7.1.4 Boundary Whitespace
+4-7-2-other-direct-constructors	doc-core-AndExpr	  4.7.2 Other Direct Constructors
+other-constructors	4-7-2-other-direct-constructors	  Other Constructors
+jd_map_characters	doc-core-AndExpr	  4.7.3 Computed Constructors
+computed-constructors	jd_map_characters	  Computed Constructors
+doc-xquery-ComputedConstructor	jd_map_characters	  4.7.3.1 Computed Element Constructors
+section	jd_map_characters	  
+doc-xquery-ContentExpr	jd_map_characters	  Computed Element Constructors
+jd_with_text_nodes_processed_is	jd_map_characters	  4.7.3.2 Computed Attribute Constructors
+section	jd_map_characters	  
+doc-xquery-CompAttrConstructor	jd_map_characters	  Computed Attribute Constructors
+doc-core-CompAttrConstructor	jd_map_characters	  4.7.3.3 Document Node Constructors
+section	jd_map_characters	  
+doc-xquery-CompDocConstructor	jd_map_characters	  Core computed document constructor
+doc-core-CompDocConstructor	jd_map_characters	  4.7.3.4 Text Node Constructors
+section	jd_map_characters	  
+doc-xquery-CompTextConstructor	jd_map_characters	  
+doc-core-CompTextConstructor	jd_map_characters	  4.7.3.5 Computed Processing Instruction Constructors
+section	jd_map_characters	  
+doc-xquery-CompPIConstructor	jd_map_characters	  
+doc-core-CompPIConstructor	jd_map_characters	  4.7.3.6 Computed Comment Constructors
+section	jd_map_characters	  
+doc-xquery-CompCommentConstructor	jd_map_characters	  
+doc-core-CompCommentConstructor	doc-core-AndExpr	  4.7.4 In-scope Namespaces of a Constructed Element
+4-8-for-flwor-expressions	prod-xquery-Char	  4.8 [For/FLWOR] Expressions
+for-flwor-expressions	4-8-for-flwor-expressions	  [For/FLWOR] Expressions
+doc-xpath-SimpleForClause	4-8-for-flwor-expressions	  For Expressions
+doc-core-OrderModifier	4-8-for-flwor-expressions	  4.8.1 FLWOR expressions
+section	doc-core-OrderModifier	  
+doc-fs-OptPositionalVar	doc-core-OrderModifier	  
+doc-fs-FormalFLWORExpr	4-8-for-flwor-expressions	  4.8.2 For expression
+4-8-3-let-expression	4-8-for-flwor-expressions	  4.8.3 Let Expression
+4-8-4-order-by-and-return-clauses	4-8-for-flwor-expressions	  4.8.4 Order By and Return Clauses
+jd_map_orderspeclist	prod-xquery-Char	  4.9 Ordered and Unordered Expressions
+section	jd_map_orderspeclist	  
+doc-xquery-UnorderedExpr	jd_map_orderspeclist	  
+doc-core-UnorderedExpr	prod-xquery-Char	  4.10 Conditional Expressions
+conditional-expression	doc-core-UnorderedExpr	  Conditional Expression
+doc-xquery-IfExpr	doc-core-UnorderedExpr	  Core Conditional Expression
+doc-core-IfExpr	prod-xquery-Char	  4.11 Quantified Expressions
+quantified-expression	doc-core-IfExpr	  Quantified Expression
+noid_d3e24520.doc-xpath-QuantifiedExpr	doc-core-IfExpr	  
+doc-core-QuantifiedExpr	prod-xquery-Char	  4.12 Expressions on SequenceTypes
+4-12-1-instance-of	doc-core-QuantifiedExpr	  4.12.1 Instance Of
+sequencetype-expressions	4-12-1-instance-of	  SequenceType expressions
+doc-xquery-InstanceofExpr	doc-core-QuantifiedExpr	  4.12.2 Typeswitch
+sequencetype-expressions	doc-xquery-InstanceofExpr	  SequenceType expressions
+doc-xquery-CaseClause	doc-xquery-InstanceofExpr	  
+doc-core-CaseClause	doc-xquery-InstanceofExpr	  
+jd_map_case	doc-xquery-InstanceofExpr	  FormalCaseClauses
+jd_against	doc-core-QuantifiedExpr	  4.12.3 Cast
+section	jd_against	  
+doc-xquery-SingleType	jd_against	  
+jd_cast_value_to	doc-core-QuantifiedExpr	  4.12.4 Castable
+section	jd_cast_value_to	  
+doc-xquery-CastableExpr	jd_cast_value_to	  
+jd_can_be_cast_to	doc-core-QuantifiedExpr	  4.12.5 Constructor Functions
+jd_denotes_a_constructor_function	doc-core-QuantifiedExpr	  4.12.6 Treat
+section	jd_denotes_a_constructor_function	  
+doc-xquery-TreatExpr	prod-xquery-Char	  4.13 Validate Expressions
+section	doc-xquery-TreatExpr	  
+doc-xquery-ValidationMode	doc-xquery-TreatExpr	  
+jd_vit	doc-xquery-TreatExpr	  4.13.1 Validating an Element Node
+4-13-2-validating-a-document-node	doc-xquery-TreatExpr	  4.13.2 Validating a Document Node
+4-14-extension-expressions	prod-xquery-Char	  4.14 Extension Expressions
+section	4-14-extension-expressions	  
+doc-xquery-PragmaContents	4-14-extension-expressions	  
+doc-core-PragmaContents	xquery-1-0-and-xpath-2-0-formal-semantics-second-edition	  5 Modules and Prologs
+query-module	doc-core-PragmaContents	  Query Module
+jd_is_target_namespace_of_modules	doc-core-PragmaContents	  Prolog Declarations
+jd_module_dynEnv	doc-core-PragmaContents	  5.1 Version Declaration
+section	jd_module_dynEnv	  
+doc-xquery-VersionDecl	doc-core-PragmaContents	  5.2 Module Declaration
+section	doc-xquery-VersionDecl	  
+doc-xquery-ModuleDecl	doc-xquery-VersionDecl	  
+doc-core-Separator	doc-core-PragmaContents	  5.3 Boundary-space Declaration
+section	doc-core-Separator	  
+doc-xquery-BoundarySpaceDecl	doc-core-PragmaContents	  5.4 Default Collation Declaration
+section	doc-xquery-BoundarySpaceDecl	  
+doc-xquery-DefaultCollationDecl	doc-xquery-BoundarySpaceDecl	  
+doc-core-DefaultCollationDecl	doc-core-PragmaContents	  5.5 Base URI Declaration
+section	doc-core-DefaultCollationDecl	  
+doc-xquery-BaseURIDecl	doc-core-DefaultCollationDecl	  
+doc-core-BaseURIDecl	doc-core-PragmaContents	  5.6 Construction Declaration
+section	doc-core-BaseURIDecl	  
+doc-xquery-ConstructionDecl	doc-core-BaseURIDecl	  
+doc-core-ConstructionDecl	doc-core-BaseURIDecl	  Constr Mode
+doc-fs-ConstructionMode	doc-core-PragmaContents	  5.7 Ordering Mode Declaration
+section	doc-fs-ConstructionMode	  
+doc-xquery-OrderingModeDecl	doc-fs-ConstructionMode	  
+doc-core-OrderingModeDecl	doc-core-PragmaContents	  5.8 Empty Order Declaration
+section	doc-core-OrderingModeDecl	  
+doc-xquery-EmptyOrderDecl	doc-core-OrderingModeDecl	  
+doc-core-EmptyOrderDecl	doc-core-PragmaContents	  5.9 Copy-Namespaces Declaration
+section	doc-core-EmptyOrderDecl	  
+doc-xquery-InheritMode	doc-core-EmptyOrderDecl	  
+doc-core-InheritMode	doc-core-PragmaContents	  5.10 Schema Import
+schema-imports	doc-core-InheritMode	  Schema Imports
+doc-xquery-SchemaPrefix	doc-core-InheritMode	  Schema Imports
+doc-core-SchemaPrefix	doc-core-InheritMode	  Location Hints
+jd_yields_type_context	doc-core-PragmaContents	  5.11 Module Import
+section	jd_yields_type_context	  
+doc-xquery-ModuleImport	jd_yields_type_context	  Module Import
+jd_extended_with_dynamic_environment	doc-core-PragmaContents	  5.12 Namespace Declaration
+section	jd_extended_with_dynamic_environment	  
+doc-xquery-NamespaceDecl	jd_extended_with_dynamic_environment	  
+doc-core-NamespaceDecl	doc-core-PragmaContents	  5.13 Default Namespace Declaration
+section	doc-core-NamespaceDecl	  
+doc-xquery-DefaultNamespaceDecl	doc-core-NamespaceDecl	  
+doc-core-DefaultNamespaceDecl	doc-core-PragmaContents	  5.14 Variable Declaration
+section	doc-core-DefaultNamespaceDecl	  
+doc-xquery-VarDecl	doc-core-DefaultNamespaceDecl	  
+doc-core-VarDecl	doc-core-PragmaContents	  5.15 Function Declaration
+function-declarations	doc-core-VarDecl	  Function declarations
+doc-xquery-Param	doc-core-VarDecl	  Function declarations
+jd_function_declaration	doc-core-PragmaContents	  5.16 Option Declaration
+section	jd_function_declaration	  
+doc-xquery-OptionDecl	jd_function_declaration	  
+doc-core-OptionDecl	xquery-1-0-and-xpath-2-0-formal-semantics-second-edition	  6 Conformance
+6-1-static-typing-feature	doc-core-OptionDecl	  6.1 Static Typing Feature
+6-1-1-static-typing-extensions	6-1-static-typing-feature	  6.1.1 Static Typing Extensions
+jd_has_type_extension	xquery-1-0-and-xpath-2-0-formal-semantics-second-edition	  7 Additional Semantics of Functions
+7-1-formal-semantics-functions	jd_has_type_extension	  7.1 Formal Semantics Functions
+7-1-1-the-fs-convert-operand-function	7-1-formal-semantics-functions	  7.1.1  The   fs:  convert-operand   function 
+jd_conv_op	7-1-formal-semantics-functions	  7.1.2  The   fs:  convert-simple-operand   function 
+7-1-3-the-fs-distinct-doc-order-function	7-1-formal-semantics-functions	  7.1.3  The   fs:  distinct-doc-order   function 
+7-1-4-the-fs-distinct-doc-order-or-atomic-sequence-function	7-1-formal-semantics-functions	  7.1.4  The   fs:  distinct-doc-order-or-atomic-sequence   function 
+7-1-5-the-fs-item-sequence-to-node-sequence-function	7-1-formal-semantics-functions	  7.1.5  The   fs:  item-sequence-to-node-sequence   function 
+7-1-6-the-fs-item-sequence-to-string-function	7-1-formal-semantics-functions	  7.1.6  The   fs:  item-sequence-to-string   function 
+7-1-7-the-fs-item-sequence-to-untypedatomic-pi-function	7-1-formal-semantics-functions	  7.1.7  The   fs:  item-sequence-to-untypedAtomic-PI   function 
+7-1-8-the-fs-item-sequence-to-untypedatomic-text-function	7-1-formal-semantics-functions	  7.1.8  The   fs:  item-sequence-to-untypedAtomic-text   function 
+7-1-9-the-fs-item-sequence-to-untypedatomic-comment-function	7-1-formal-semantics-functions	  7.1.9  The   fs:  item-sequence-to-untypedAtomic-comment   function 
+7-1-10-the-fs-apply-ordering-mode-function	7-1-formal-semantics-functions	  7.1.10  The   fs:  apply-ordering-mode   function 
+7-1-11-the-fs-to-function	7-1-formal-semantics-functions	  7.1.11 The  fs:  to  function
+7-1-12-the-fs-node-sequence-function	7-1-formal-semantics-functions	  7.1.12  The   fs:  node-sequence   function 
+7-1-13-the-fs-item-at-function	7-1-formal-semantics-functions	  7.1.13  The   fs:  item-at   function 
+7-2-standard-functions-with-specific-static-typing-rules	jd_has_type_extension	  7.2 Standard functions with specific static typing rules
+7-2-1-the-fn-last-context-function	7-2-standard-functions-with-specific-static-typing-rules	  7.2.1 The  fn:last  context function
+7-2-2-the-fn-position-context-function	7-2-standard-functions-with-specific-static-typing-rules	  7.2.2 The  fn:position  context function
+7-2-3-the-fn-abs-fn-ceiling-fn-floor-fn-round-and-fn-round-half-to-even-functions	7-2-standard-functions-with-specific-static-typing-rules	  7.2.3  The  fn:abs ,  fn:ceiling ,  fn:floor ,  fn:round , and  fn:round-half-to-even  functions 
+jd_has_base_atomic_type	7-2-standard-functions-with-specific-static-typing-rules	  7.2.4  The  fn:boolean  and  fn:not  functions 
+7-2-5-the-fn-collection-and-fn-doc-functions	7-2-standard-functions-with-specific-static-typing-rules	  7.2.5  The  fn:collection  and  fn:doc  functions 
+7-2-6-the-fn-data-function	7-2-standard-functions-with-specific-static-typing-rules	  7.2.6 The  fn:data  function
+jd_data	7-2-standard-functions-with-specific-static-typing-rules	  7.2.7  The  fn:distinct-values  function 
+7-2-8-the-fn-unordered-function	7-2-standard-functions-with-specific-static-typing-rules	  7.2.8  The  fn:unordered  function 
+7-2-9-the-fn-error-function	7-2-standard-functions-with-specific-static-typing-rules	  7.2.9  The  fn:error  function 
+7-2-10-the-fn-min-fn-max-fn-avg-and-fn-sum-functions	7-2-standard-functions-with-specific-static-typing-rules	  7.2.10  The  fn:min ,  fn:max ,  fn:avg , and  fn:sum  functions 
+jd_sacfsw	7-2-standard-functions-with-specific-static-typing-rules	  7.2.11  The  fn:remove  function 
+7-2-12-the-fn-reverse-function	7-2-standard-functions-with-specific-static-typing-rules	  7.2.12  The  fn:reverse  function 
+7-2-13-the-fn-subsequence-function	7-2-standard-functions-with-specific-static-typing-rules	  7.2.13  The  fn:subsequence  function 
+7-2-14-the-op-union-op-intersect-and-op-except-operators	7-2-standard-functions-with-specific-static-typing-rules	  7.2.14  The  op:union ,  op:intersect , and  op:except  operators 
+7-2-15-the-fn-insert-before-function	7-2-standard-functions-with-specific-static-typing-rules	  7.2.15  The  fn:insert-before  function 
+7-2-16-the-fn-zero-or-one-fn-one-or-more-and-fn-exactly-one-functions	7-2-standard-functions-with-specific-static-typing-rules	  7.2.16  The  fn:zero-or-one ,  fn:one-or-more , and  fn:exactly-one  functions 
+8-auxiliary-judgments	xquery-1-0-and-xpath-2-0-formal-semantics-second-edition	  8 Auxiliary Judgments
+8-1-judgments-for-accessing-types	8-auxiliary-judgments	  8.1 Judgments for accessing types
+8-1-1-derives-from	8-1-judgments-for-accessing-types	  8.1.1 Derives from
+jd_derives_from	8-1-judgments-for-accessing-types	  8.1.2 Substitutes for
+jd_substitutes_for	8-1-judgments-for-accessing-types	  8.1.3 Element and attribute name lookup (Dynamic)
+jd_attribute_lookup	8-1-judgments-for-accessing-types	  8.1.4 Element and attribute type lookup (Static)
+jd_attribute_static_lookup	8-1-judgments-for-accessing-types	  8.1.5 Extension
+jd_extended_by	8-1-judgments-for-accessing-types	  8.1.6 Mixed content
+jd_mixes_to	8-1-judgments-for-accessing-types	  8.1.7 Type adjustment
+jd_adjusts_to	8-1-judgments-for-accessing-types	  8.1.8 Builtin attributes
+8-1-9-type-expansion	8-1-judgments-for-accessing-types	  8.1.9 Type expansion
+jd_expands_to	8-1-judgments-for-accessing-types	  8.1.10 Union interpretation of derived types
+jd_tddfa	8-auxiliary-judgments	  8.2 Judgments for step expressions and filtering
+8-2-1-principal-node-kind	jd_tddfa	  8.2.1 Principal Node Kind
+principalnodekind	8-2-1-principal-node-kind	  PrincipalNodeKind
+jd_principal	jd_tddfa	  8.2.2 Auxiliary judgments for axes
+8-2-2-1-static-semantics-of-axes	jd_principal	  8.2.2.1 Static semantics of axes
+jd_has_attribute_content	8-2-2-1-static-semantics-of-axes	  8.2.2.1.1 Inference rules for all axes
+8-2-2-1-2-inference-rules-for-the-self-axis	8-2-2-1-static-semantics-of-axes	  8.2.2.1.2 Inference rules for the  self  axis
+8-2-2-1-3-inference-rules-for-the-child-axis	8-2-2-1-static-semantics-of-axes	  8.2.2.1.3 Inference rules for the  child  axis
+8-2-2-1-4-inference-rules-for-the-attribute-axis	8-2-2-1-static-semantics-of-axes	  8.2.2.1.4 Inference rules for the  attribute  axis
+8-2-2-1-5-inference-rules-for-the-parent-axis	8-2-2-1-static-semantics-of-axes	  8.2.2.1.5 Inference rules for the  parent  axis
+8-2-2-1-6-inference-rules-for-the-namespace-axis	8-2-2-1-static-semantics-of-axes	  8.2.2.1.6 Inference rules for the  namespace  axis
+8-2-2-1-7-inference-rules-for-the-descendant-axis	8-2-2-1-static-semantics-of-axes	  8.2.2.1.7 Inference rules for the  descendant  axis
+8-2-2-1-8-inference-rules-for-the-descendant-or-self-axis	8-2-2-1-static-semantics-of-axes	  8.2.2.1.8 Inference rules for the  descendant-or-self  axis
+8-2-2-1-9-inference-rules-for-the-ancestor-axis	8-2-2-1-static-semantics-of-axes	  8.2.2.1.9 Inference rules for the  ancestor  axis
+8-2-2-1-10-inference-rules-for-the-ancestor-or-self-axis	8-2-2-1-static-semantics-of-axes	  8.2.2.1.10 Inference rules for the  ancestor-or-self  axis
+8-2-2-2-dynamic-semantics-of-axes	jd_principal	  8.2.2.2 Dynamic semantics of axes
+jd_axis	jd_tddfa	  8.2.3 Auxiliary judgments for node tests
+8-2-3-1-static-semantics-of-node-tests	jd_axis	  8.2.3.1 Static semantics of node tests
+jd_test_type	8-2-3-1-static-semantics-of-node-tests	  8.2.3.1.1 Name Tests
+8-2-3-1-2-kind-tests	8-2-3-1-static-semantics-of-node-tests	  8.2.3.1.2 Kind Tests
+8-2-3-2-dynamic-semantics-of-node-tests	jd_axis	  8.2.3.2 Dynamic semantics of node tests
+jd_test	8-2-3-2-dynamic-semantics-of-node-tests	  8.2.3.2.1 Name Tests
+8-2-3-2-2-kind-tests	8-2-3-2-dynamic-semantics-of-node-tests	  8.2.3.2.2 Kind Tests
+8-3-judgments-for-type-matching	8-auxiliary-judgments	  8.3 Judgments for type matching
+8-3-1-matches	8-3-judgments-for-type-matching	  8.3.1 Matches
+jd_matches	8-3-judgments-for-type-matching	  8.3.2 Subtyping (<:)
+jd_subtype_of	8-auxiliary-judgments	  8.4 Judgments for FLWOR and other expressions on sequences
+term-prime-type	jd_subtype_of	  Prime Types
+jd_quantifier	8-auxiliary-judgments	  8.5 Judgments for function calls
+8-5-1-type-promotion	jd_quantifier	  8.5.1 Type promotion
+jd_promotes_to	8-auxiliary-judgments	  8.6 Judgments for validation modes and contexts
+8-6-1-elements-in-validation-mode	jd_promotes_to	  8.6.1 Elements in validation mode
+jd_in_validation_context	xquery-1-0-and-xpath-2-0-formal-semantics-second-edition	  A Normalized core and formal grammars
+a-1-core-bnf	jd_in_validation_context	  A.1 Core BNF
+named-terminals	a-1-core-bnf	  Named Terminals
+prod-core-Char	a-1-core-bnf	  Non-Terminals
+prod-core-LocalNamespaceDecls	a-1-core-bnf	  
+prod-core-Digits	jd_in_validation_context	  A.2 Formal BNF
+named-terminals	prod-core-Digits	  Named Terminals
+prod-fs-Char	prod-core-Digits	  Non-Terminals
+prod-fs-OptDerivation	xquery-1-0-and-xpath-2-0-formal-semantics-second-edition	  B Index of judgments
+c-functions-and-operators	xquery-1-0-and-xpath-2-0-formal-semantics-second-edition	  C Functions and Operators
+c-1-functions-and-operators-used-in-the-formal-semantics	c-functions-and-operators	  C.1 Functions and Operators used in the Formal Semantics
+func-yearMonthDuration-less-than	c-functions-and-operators	  C.2 Mapping of Overloaded Internal Functions
+optatomictype	func-yearMonthDuration-less-than	  OptAtomicType
+jd_operator_type_for	xquery-1-0-and-xpath-2-0-formal-semantics-second-edition	  D Importing Schemas
+d-1-introduction	jd_operator_type_for	  D.1 Introduction
+d-1-1-features	d-1-introduction	  D.1.1 Features
+d-1-2-organization	d-1-introduction	  D.1.2 Organization
+complex-type-content	d-1-2-organization	  Complex type content
+noid_d3e72033.doc-fs-ChildrenContent	d-1-introduction	  D.1.3 Main mapping rules
+jd_map_content	d-1-introduction	  D.1.4 Special attributes
+d-1-4-1-use-default-and-fixed	jd_map_content	  D.1.4.1 use, default, and fixed
+use-default-and-fixed-attributes	jd_map_content	  Use, default, and fixed attributes
+jd_map_use	jd_map_content	  D.1.4.2 minOccurs, maxOccurs, minLength, maxLength, and length
+occurrence-attributes	jd_map_content	  Occurrence attributes
+jd_map_occurs	jd_map_content	  D.1.4.3 mixed
+mixed-attribute	jd_map_content	  Mixed attribute
+jd_map_mixed	jd_map_content	  D.1.4.4 nillable
+nillable-attribute	jd_map_content	  Nillable attribute
+jd_map_nillable	jd_map_content	  D.1.4.5 substitutionGroup
+substitutiongroup-attribute	jd_map_content	  substitutionGroup attribute
+jd_map_substitution	d-1-introduction	  D.1.5 Anonymous type names
+d-2-schemas-as-a-whole	jd_operator_type_for	  D.2 Schemas as a whole
+d-2-1-schema	d-2-schemas-as-a-whole	  D.2.1 Schema
+xml-schema-pragma-and-content	d-2-1-schema	  XML Schema Pragma and Content
+jd_map_pragma	d-2-schemas-as-a-whole	  D.2.2 Include
+d-2-3-redefine	d-2-schemas-as-a-whole	  D.2.3 Redefine
+d-2-4-import	d-2-schemas-as-a-whole	  D.2.4 Import
+d-3-attribute-declarations	jd_operator_type_for	  D.3 Attribute Declarations
+d-3-1-global-attributes-declarations	d-3-attribute-declarations	  D.3.1 Global attributes declarations
+d-3-2-local-attribute-declarations	d-3-attribute-declarations	  D.3.2 Local attribute declarations
+d-4-element-declarations	jd_operator_type_for	  D.4 Element Declarations
+d-4-1-global-element-declarations	d-4-element-declarations	  D.4.1 Global element declarations
+d-4-2-local-element-declarations	d-4-element-declarations	  D.4.2 Local element declarations
+d-5-complex-type-definitions	jd_operator_type_for	  D.5 Complex Type Definitions
+complex-type-content	d-5-complex-type-definitions	  Complex type content
+doc-fs-ChildrenContent	d-5-complex-type-definitions	  D.5.1 Global complex type
+d-5-2-local-complex-type	d-5-complex-type-definitions	  D.5.2 Local complex type
+d-5-3-complex-type-with-simple-content	d-5-complex-type-definitions	  D.5.3 Complex type with simple content
+jd_map_mixed_content	d-5-complex-type-definitions	  D.5.4 Complex type with complex content
+d-6-attribute-uses	jd_operator_type_for	  D.6 Attribute Uses
+d-7-attribute-group-definitions	jd_operator_type_for	  D.7 Attribute Group Definitions
+d-7-1-attribute-group-definitions	d-7-attribute-group-definitions	  D.7.1 Attribute group definitions
+d-7-2-attribute-group-reference	d-7-attribute-group-definitions	  D.7.2 Attribute group reference
+d-8-model-group-definitions	jd_operator_type_for	  D.8 Model Group Definitions
+d-9-model-groups	jd_operator_type_for	  D.9 Model Groups
+d-9-1-all-groups	d-9-model-groups	  D.9.1 All groups
+d-9-2-choice-groups	d-9-model-groups	  D.9.2 Choice groups
+group-component	d-9-2-choice-groups	  Group Component
+doc-fs-GroupComponent	d-9-model-groups	  D.9.3 Sequence groups
+d-10-particles	jd_operator_type_for	  D.10 Particles
+d-10-1-element-reference	d-10-particles	  D.10.1 Element reference
+d-10-2-group-reference	d-10-particles	  D.10.2 Group reference
+d-11-wildcards	jd_operator_type_for	  D.11 Wildcards
+d-11-1-attribute-wildcards	d-11-wildcards	  D.11.1 Attribute wildcards
+d-11-2-element-wildcards	d-11-wildcards	  D.11.2 Element wildcards
+d-12-identity-constraint-definitions	jd_operator_type_for	  D.12 Identity-constraint Definitions
+d-13-notation-declarations	jd_operator_type_for	  D.13 Notation Declarations
+d-14-annotation	jd_operator_type_for	  D.14 Annotation
+d-15-simple-type-definitions	jd_operator_type_for	  D.15 Simple Type Definitions
+d-15-1-global-simple-type-definition	d-15-simple-type-definitions	  D.15.1 Global simple type definition
+d-15-2-local-simple-type-definition	d-15-simple-type-definitions	  D.15.2 Local simple type definition
+d-15-3-simple-type-content	d-15-simple-type-definitions	  D.15.3 Simple type content
+jd_map_simple_content	xquery-1-0-and-xpath-2-0-formal-semantics-second-edition	  E References
+e-1-normative-references	jd_map_simple_content	  E.1 Normative References
+xpath-functions	jd_map_simple_content	  E.2 Non-normative References
+xquery-requirements	jd_map_simple_content	  E.3 Background References
+TATA	xquery-1-0-and-xpath-2-0-formal-semantics-second-edition	  F Auxiliary Judgments for Validation (Non-Normative)
+f-1-judgments-for-the-validate-expression	TATA	  F.1 Judgments for the validate expression
+f-1-1-type-resolution	f-1-judgments-for-the-validate-expression	  F.1.1 Type resolution
+jd_resolves_to	f-1-judgments-for-the-validate-expression	  F.1.2 Interleaving
+jd_interleave	f-1-judgments-for-the-validate-expression	  F.1.3 Attribute filtering
+jd_filter	f-1-judgments-for-the-validate-expression	  F.1.4 Erasure
+f-1-4-1-simply-erases	jd_filter	  F.1.4.1 Simply erases
+jd_simply_erases_to	jd_filter	  F.1.4.2 Erases
+jd_erases_to	f-1-judgments-for-the-validate-expression	  F.1.5 Annotate
+f-1-5-1-simply-annotate	jd_erases_to	  F.1.5.1 Simply annotate
+jd_cast_as	jd_erases_to	  F.1.5.2 Nil-annotate
+jd_nil_annotate_as	jd_erases_to	  F.1.5.3 Annotate
+jd_annotate_as	xquery-1-0-and-xpath-2-0-formal-semantics-second-edition	  G Changes since the First Edition (Non-Normative)
+PRODUCTIONS
+PROVISIONS
