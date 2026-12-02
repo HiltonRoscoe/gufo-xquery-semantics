@@ -12,6 +12,13 @@ extracted/
 .classpath
 .project
 .factorypath
+*.buc
+*.bum
+*.bpr
+*.bps
+*.bpo
+*.bcm
+*.bcc
 Thumbs.db
 .DS_Store
 references/*.pdf

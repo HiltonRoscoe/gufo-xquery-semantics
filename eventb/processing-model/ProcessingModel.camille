@@ -1,0 +1,70 @@
+machine ProcessingModel /* Abstract processing model. prepare completes prolog context processing. normalize is xqsem:Normalization. analyze is xqsem:StaticAnalysis. evaluate is xqsem:DynamicEvaluation of one expression. evaluateModule is xqsem:ModuleEvaluation. Individuals stay distinct from the phase. */
+
+sees FormalProcessing
+
+variables
+  phase /* Current processing phase. Machine state, not a gUFO class. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  end
+
+  event prepare /* Prolog context processing completes before the body. Not an EventType. */
+  any m g p
+  where
+  @grd_phase phase=idle
+  @grd_m m∈Module
+  @grd_g g∈Prolog
+  @grd_p p∈Processor
+  then
+  @act_phase phase ≔ prologReady
+  end
+
+  event normalize /* xqsem:Normalization. A surface phrase is rewritten to a distinct core phrase. */
+  any s c p
+  where
+  @grd_phase phase∈{idle,prologReady}
+  @grd_s s∈SurfacePhrase
+  @grd_c c∈CorePhrase
+  @grd_p p∈Processor
+  then
+  @act_phase phase:∈{exprNormalized,bodyNormalized}
+  end
+
+  event analyze /* xqsem:StaticAnalysis. Success types the phrase. Failure is a static type error. */
+  any c p
+  where
+  @grd_phase phase∈{exprNormalized,bodyNormalized}
+  @grd_c c∈CorePhrase
+  @grd_p p∈Processor
+  then
+  @act_phase phase:∈{exprTyped,bodyTyped,staticFailed}
+  end
+
+  event evaluate /* xqsem:DynamicEvaluation of one expression. Disabled after a static type error. */
+  any c p
+  where
+  @grd_phase phase∈{exprNormalized,exprTyped}
+  @grd_c c∈CorePhrase
+  @grd_p p∈Processor
+  then
+  @act_phase phase:∈{done,dynamicFailed}
+  end
+
+  event evaluateModule /* xqsem:ModuleEvaluation. Not the evaluation of one expression. */
+  any m c p
+  where
+  @grd_phase phase∈{bodyNormalized,bodyTyped}
+  @grd_m m∈Module
+  @grd_c c∈CorePhrase
+  @grd_p p∈Processor
+  then
+  @act_phase phase:∈{done,dynamicFailed}
+  end
+
+end
