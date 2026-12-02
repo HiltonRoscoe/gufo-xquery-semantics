@@ -1,0 +1,615 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xqsem: <https://hiltonroscoe.com/ns/gufo/xqsem#> .
+
+# Sentences of the formal-semantics processing model.
+# Not a reasoned module. The language module does not import this document.
+
+<https://hiltonroscoe.com/ns/gufo/xqsem#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XQuery formal semantics Event-B coverage"@en ;
+    rdfs:comment "Processing-model development in eventb/processing-model/. Other leaves are in eventb/obligations-coverage.ttl."@en .
+
+xqsem:EventB-SurfacePhrase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:status "context" ;
+    ebcov:subject xqsem:SurfaceExpression ;
+    ebcov:rodinComponent "FormalProcessing.buc" ;
+    ebcov:rodinElement "SurfacePhrase" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqsem#SurfaceExpression; class: Transition; claim: carrier set for normalization. Clause 3-2-1-processing-model. The set is the individuals of the surface-expression class. The class stays in the language module."@en .
+xqsem:EventB-CorePhrase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "prod-core-Char" ;
+    ebcov:status "context" ;
+    ebcov:subject xqsem:CoreExpression ;
+    ebcov:rodinComponent "FormalProcessing.buc" ;
+    ebcov:rodinElement "CorePhrase" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqsem#CoreExpression; class: Transition; claim: carrier set for a core phrase. Clause prod-core-Char. The set is the individuals of the core-expression class. The class is not redeclared."@en .
+xqsem:EventB-Module a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "query-module" ;
+    ebcov:status "context" ;
+    ebcov:subject xqsem:QueryModule ;
+    ebcov:rodinComponent "FormalProcessing.buc" ;
+    ebcov:rodinElement "Module" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqsem#QueryModule; class: Transition; claim: carrier set for a main module. Clause query-module. A module individual stays distinct from the phase and from a core expression."@en .
+xqsem:EventB-Prolog a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "jd_is_target_namespace_of_modules" ;
+    ebcov:status "context" ;
+    ebcov:subject xqsem:Prolog ;
+    ebcov:rodinComponent "FormalProcessing.buc" ;
+    ebcov:rodinElement "Prolog" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqsem#Prolog; class: Transition; claim: carrier set for a prolog. Clause jd_is_target_namespace_of_modules. The prolog stays distinct from the module and from the static environment."@en .
+xqsem:EventB-Processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:status "context" ;
+    ebcov:subject xqsem:FormalSemanticsProcessor ;
+    ebcov:rodinComponent "FormalProcessing.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqsem#FormalSemanticsProcessor; class: Transition; claim: carrier set for a processor. Clause 3-2-1-processing-model. The processor is the bearer of the modes. It is not an event."@en .
+xqsem:EventB-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "FormalProcessing.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition. Clause 3-2-1-processing-model. Idle, prolog-ready, normalized, typed, failed, and done are machine state. carrier: none means this set is not a gUFO class."@en .
+xqsem:EventB-TypingSupport a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "FormalProcessing.buc" ;
+    ebcov:rodinElement "TypingSupport" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: supported or unsupported. Clause 3-2-1-processing-model. The two cases record whether static type analysis is attempted. They are not the individuals of StaticTypingFeature, which has no closed enumeration."@en .
+xqsem:EventB-CompatibilityCase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "FormalProcessing.buc" ;
+    ebcov:rodinElement "CompatibilityCase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: rulesOff or rulesOn. Clause 3-2-1-processing-model. The two cases record whether compatibility rules are in effect. They do not copy an OWL enumeration."@en .
+xqsem:EventB-axiom-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "FormalProcessing.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: partition(Phase,{idle},{prologReady},{exprNormalized},{bodyNormalized},{exprTyped},{bodyTyped},{staticFailed},{done},{dynamicFailed}). Clause 3-2-1-processing-model. The partition axiom types the machine-state constants. It copies no OWL individual."@en .
+xqsem:EventB-axiom-typing_support a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "FormalProcessing.buc" ;
+    ebcov:rodinElement "typing_support" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: partition(TypingSupport,{supported},{unsupported}). Clause 3-2-1-processing-model. The partition axiom types the machine-state constants. It copies no OWL individual."@en .
+xqsem:EventB-axiom-compatibility_cases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "FormalProcessing.buc" ;
+    ebcov:rodinElement "compatibility_cases" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: partition(CompatibilityCase,{rulesOff},{rulesOn}). Clause 3-2-1-processing-model. The partition axiom types the machine-state constants. It copies no OWL individual."@en .
+xqsem:EventB-phase-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ProcessingModel.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase variable. Clause 3-2-1-processing-model. The variable is machine state. It is not a second class beside the processor."@en .
+xqsem:EventB-typing-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ProcessingModel.bum" ;
+    ebcov:rodinElement "typing_phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase in Phase. Clause 3-2-1-processing-model. Every reachable phase is one of the nine constants."@en .
+xqsem:EventB-prepare a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "jd_is_target_namespace_of_modules" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ProcessingModel.bum" ;
+    ebcov:rodinElement "prepare" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "m∈Module" ;
+    ebcov:guard "g∈Prolog" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ prologReady" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=idle to prologReady. Clause jd_is_target_namespace_of_modules. Context processing of the prolog completes before the query body is normalized. The module, the prolog, and the processor stay distinct. This step is not Normalization."@en .
+xqsem:EventB-normalize a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:status "machine" ;
+    ebcov:subject xqsem:Normalization ;
+    ebcov:rodinComponent "ProcessingModel.bum" ;
+    ebcov:rodinElement "normalize" ;
+    ebcov:guard "phase∈{idle,prologReady}" ;
+    ebcov:guard "s∈SurfacePhrase" ;
+    ebcov:guard "c∈CorePhrase" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase:∈{exprNormalized,bodyNormalized}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#Normalization; carrier: none; class: Transition; claim: phase in {idle, prologReady} to {exprNormalized, bodyNormalized}. Clause 3-2-1-processing-model. Normalization rewrites one surface phrase to a distinct core phrase and leaves the phase normalized. The per-rule premises are a different sentence."@en .
+xqsem:EventB-analyze a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:clauseNumber "jd_map_expr" ;
+    ebcov:clauseNumber "jd_yields" ;
+    ebcov:clauseNumber "2-1-5-putting-it-together" ;
+    ebcov:status "machine" ;
+    ebcov:subject xqsem:StaticAnalysis ;
+    ebcov:rodinComponent "ProcessingModel.bum" ;
+    ebcov:rodinElement "analyze" ;
+    ebcov:guard "phase∈{exprNormalized,bodyNormalized}" ;
+    ebcov:guard "c∈CorePhrase" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase:∈{exprTyped,bodyTyped,staticFailed}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#StaticAnalysis; carrier: none; class: Transition; claim: phase in {exprNormalized, bodyNormalized} to {exprTyped, bodyTyped, staticFailed}. Clauses 3-2-1-processing-model, jd_map_expr, jd_yields, and 2-1-5-putting-it-together. Static analysis ends typed or with a static type error. A failed judgment does not start dynamic evaluation."@en .
+xqsem:EventB-evaluate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:clauseNumber "jd_has_type" ;
+    ebcov:clauseNumber "jd_yields" ;
+    ebcov:status "machine" ;
+    ebcov:subject xqsem:DynamicEvaluation ;
+    ebcov:rodinComponent "ProcessingModel.bum" ;
+    ebcov:rodinElement "evaluate" ;
+    ebcov:guard "phase∈{exprNormalized,exprTyped}" ;
+    ebcov:guard "c∈CorePhrase" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase:∈{done,dynamicFailed}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#DynamicEvaluation; carrier: none; class: Transition; claim: phase in {exprNormalized, exprTyped} to {done, dynamicFailed}. Clauses 3-2-1-processing-model, jd_has_type, and jd_yields. Dynamic evaluation of one expression is enabled from the normalized or typed expression phase and ends finished or with a dynamic error. The yielded value is a different sentence."@en .
+xqsem:EventB-evaluateModule a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "query-module" ;
+    ebcov:clauseNumber "jd_is_target_namespace_of_modules" ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:status "machine" ;
+    ebcov:subject xqsem:ModuleEvaluation ;
+    ebcov:rodinComponent "ProcessingModel.bum" ;
+    ebcov:rodinElement "evaluateModule" ;
+    ebcov:guard "phase∈{bodyNormalized,bodyTyped}" ;
+    ebcov:guard "m∈Module" ;
+    ebcov:guard "c∈CorePhrase" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase:∈{done,dynamicFailed}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#ModuleEvaluation; carrier: none; class: Transition; claim: phase in {bodyNormalized, bodyTyped} to {done, dynamicFailed}. Clauses query-module, jd_is_target_namespace_of_modules, and 3-2-1-processing-model. Module evaluation follows prolog processing and is not DynamicEvaluation of one expression."@en .
+xqsem:EventB-prepare_rules a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "jd_is_target_namespace_of_modules" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ProcessingModel_flags.bum" ;
+    ebcov:rodinElement "prepare_rules" ;
+    ebcov:refines "prepare" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "m∈Module" ;
+    ebcov:guard "g∈Prolog" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "compat∈CompatibilityCase" ;
+    ebcov:guard "compat=rulesOff" ;
+    ebcov:action "phase ≔ prologReady" ;
+    ebcov:action "staticTypeError ≔ FALSE" ;
+    ebcov:action "dynamicError ≔ FALSE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: guard strengthening of prepare. Prolog completion is enabled only when compatibility rules are off. Compatibility rules in effect enable no step."@en .
+xqsem:EventB-normalize_expr a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqsem:Normalization ;
+    ebcov:rodinComponent "ProcessingModel_flags.bum" ;
+    ebcov:rodinElement "normalize_expr" ;
+    ebcov:refines "normalize" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "s∈SurfacePhrase" ;
+    ebcov:guard "c∈CorePhrase" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "compat∈CompatibilityCase" ;
+    ebcov:guard "compat=rulesOff" ;
+    ebcov:action "phase ≔ exprNormalized" ;
+    ebcov:action "staticTypeError ≔ FALSE" ;
+    ebcov:action "dynamicError ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#Normalization; carrier: none; class: Transition; claim: guard strengthening of normalize. An expression is normalized from idle, and only when compatibility rules are off. Compatibility rules in effect enable no step."@en .
+xqsem:EventB-normalize_body a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqsem:Normalization ;
+    ebcov:rodinComponent "ProcessingModel_flags.bum" ;
+    ebcov:rodinElement "normalize_body" ;
+    ebcov:refines "normalize" ;
+    ebcov:guard "phase=prologReady" ;
+    ebcov:guard "s∈SurfacePhrase" ;
+    ebcov:guard "c∈CorePhrase" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "m∈Module" ;
+    ebcov:guard "compat∈CompatibilityCase" ;
+    ebcov:guard "compat=rulesOff" ;
+    ebcov:action "phase ≔ bodyNormalized" ;
+    ebcov:action "staticTypeError ≔ FALSE" ;
+    ebcov:action "dynamicError ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#Normalization; carrier: none; class: Transition; claim: guard strengthening of normalize. A module body is normalized only after the prolog is ready, and only when compatibility rules are off. Compatibility rules in effect enable no step."@en .
+xqsem:EventB-analyze_expr_ok a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:clauseNumber "jd_map_expr" ;
+    ebcov:clauseNumber "jd_yields" ;
+    ebcov:clauseNumber "2-1-5-putting-it-together" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqsem:StaticAnalysis ;
+    ebcov:rodinComponent "ProcessingModel_flags.bum" ;
+    ebcov:rodinElement "analyze_expr_ok" ;
+    ebcov:refines "analyze" ;
+    ebcov:guard "phase=exprNormalized" ;
+    ebcov:guard "c∈CorePhrase" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "support∈TypingSupport" ;
+    ebcov:guard "support=supported" ;
+    ebcov:guard "compat∈CompatibilityCase" ;
+    ebcov:guard "compat=rulesOff" ;
+    ebcov:action "phase ≔ exprTyped" ;
+    ebcov:action "staticTypeError ≔ FALSE" ;
+    ebcov:action "dynamicError ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#StaticAnalysis; carrier: none; class: Transition; claim: guard strengthening of analyze. Static analysis of an expression is attempted only when static typing is supported, and it ends typed. Compatibility rules in effect enable no step."@en .
+xqsem:EventB-analyze_expr_fail a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:clauseNumber "jd_map_expr" ;
+    ebcov:clauseNumber "jd_yields" ;
+    ebcov:clauseNumber "2-1-5-putting-it-together" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqsem:StaticAnalysis ;
+    ebcov:rodinComponent "ProcessingModel_flags.bum" ;
+    ebcov:rodinElement "analyze_expr_fail" ;
+    ebcov:refines "analyze" ;
+    ebcov:guard "phase=exprNormalized" ;
+    ebcov:guard "c∈CorePhrase" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "support∈TypingSupport" ;
+    ebcov:guard "support=supported" ;
+    ebcov:guard "compat∈CompatibilityCase" ;
+    ebcov:guard "compat=rulesOff" ;
+    ebcov:action "phase ≔ staticFailed" ;
+    ebcov:action "staticTypeError ≔ TRUE" ;
+    ebcov:action "dynamicError ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#StaticAnalysis; carrier: none; class: Transition; claim: guard strengthening of analyze. Supported static analysis of an expression may end in a static type error. Later evaluation stays disabled. Compatibility rules in effect enable no step."@en .
+xqsem:EventB-analyze_body_ok a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:clauseNumber "jd_map_expr" ;
+    ebcov:clauseNumber "jd_yields" ;
+    ebcov:clauseNumber "2-1-5-putting-it-together" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqsem:StaticAnalysis ;
+    ebcov:rodinComponent "ProcessingModel_flags.bum" ;
+    ebcov:rodinElement "analyze_body_ok" ;
+    ebcov:refines "analyze" ;
+    ebcov:guard "phase=bodyNormalized" ;
+    ebcov:guard "c∈CorePhrase" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "support∈TypingSupport" ;
+    ebcov:guard "support=supported" ;
+    ebcov:guard "compat∈CompatibilityCase" ;
+    ebcov:guard "compat=rulesOff" ;
+    ebcov:action "phase ≔ bodyTyped" ;
+    ebcov:action "staticTypeError ≔ FALSE" ;
+    ebcov:action "dynamicError ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#StaticAnalysis; carrier: none; class: Transition; claim: guard strengthening of analyze. Static analysis of a module body is attempted only when static typing is supported, and it ends typed. Compatibility rules in effect enable no step."@en .
+xqsem:EventB-analyze_body_fail a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:clauseNumber "jd_map_expr" ;
+    ebcov:clauseNumber "jd_yields" ;
+    ebcov:clauseNumber "2-1-5-putting-it-together" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqsem:StaticAnalysis ;
+    ebcov:rodinComponent "ProcessingModel_flags.bum" ;
+    ebcov:rodinElement "analyze_body_fail" ;
+    ebcov:refines "analyze" ;
+    ebcov:guard "phase=bodyNormalized" ;
+    ebcov:guard "c∈CorePhrase" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "support∈TypingSupport" ;
+    ebcov:guard "support=supported" ;
+    ebcov:guard "compat∈CompatibilityCase" ;
+    ebcov:guard "compat=rulesOff" ;
+    ebcov:action "phase ≔ staticFailed" ;
+    ebcov:action "staticTypeError ≔ TRUE" ;
+    ebcov:action "dynamicError ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#StaticAnalysis; carrier: none; class: Transition; claim: guard strengthening of analyze. Supported static analysis of a module body may end in a static type error. Compatibility rules in effect enable no step."@en .
+xqsem:EventB-evaluate_expr_skip_ok a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:clauseNumber "jd_has_type" ;
+    ebcov:clauseNumber "jd_yields" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqsem:DynamicEvaluation ;
+    ebcov:rodinComponent "ProcessingModel_flags.bum" ;
+    ebcov:rodinElement "evaluate_expr_skip_ok" ;
+    ebcov:refines "evaluate" ;
+    ebcov:guard "phase=exprNormalized" ;
+    ebcov:guard "c∈CorePhrase" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "support∈TypingSupport" ;
+    ebcov:guard "support=unsupported" ;
+    ebcov:guard "compat∈CompatibilityCase" ;
+    ebcov:guard "compat=rulesOff" ;
+    ebcov:action "phase ≔ done" ;
+    ebcov:action "staticTypeError ≔ FALSE" ;
+    ebcov:action "dynamicError ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#DynamicEvaluation; carrier: none; class: Transition; claim: guard strengthening of evaluate. When static typing is not supported, expression evaluation follows normalization and may finish. Compatibility rules in effect enable no step."@en .
+xqsem:EventB-evaluate_expr_skip_fail a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:clauseNumber "jd_has_type" ;
+    ebcov:clauseNumber "jd_yields" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqsem:DynamicEvaluation ;
+    ebcov:rodinComponent "ProcessingModel_flags.bum" ;
+    ebcov:rodinElement "evaluate_expr_skip_fail" ;
+    ebcov:refines "evaluate" ;
+    ebcov:guard "phase=exprNormalized" ;
+    ebcov:guard "c∈CorePhrase" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "support∈TypingSupport" ;
+    ebcov:guard "support=unsupported" ;
+    ebcov:guard "compat∈CompatibilityCase" ;
+    ebcov:guard "compat=rulesOff" ;
+    ebcov:action "phase ≔ dynamicFailed" ;
+    ebcov:action "staticTypeError ≔ FALSE" ;
+    ebcov:action "dynamicError ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#DynamicEvaluation; carrier: none; class: Transition; claim: guard strengthening of evaluate. When static typing is not supported, expression evaluation follows normalization and may raise a dynamic error. Compatibility rules in effect enable no step."@en .
+xqsem:EventB-evaluate_expr_typed_ok a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:clauseNumber "jd_has_type" ;
+    ebcov:clauseNumber "jd_yields" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqsem:DynamicEvaluation ;
+    ebcov:rodinComponent "ProcessingModel_flags.bum" ;
+    ebcov:rodinElement "evaluate_expr_typed_ok" ;
+    ebcov:refines "evaluate" ;
+    ebcov:guard "phase=exprTyped" ;
+    ebcov:guard "c∈CorePhrase" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "support∈TypingSupport" ;
+    ebcov:guard "support=supported" ;
+    ebcov:guard "compat∈CompatibilityCase" ;
+    ebcov:guard "compat=rulesOff" ;
+    ebcov:action "phase ≔ done" ;
+    ebcov:action "staticTypeError ≔ FALSE" ;
+    ebcov:action "dynamicError ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#DynamicEvaluation; carrier: none; class: Transition; claim: guard strengthening of evaluate. After a successful static analysis, expression evaluation may finish. The flag does not split DynamicError. Compatibility rules in effect enable no step."@en .
+xqsem:EventB-evaluate_expr_typed_fail a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:clauseNumber "jd_has_type" ;
+    ebcov:clauseNumber "jd_yields" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqsem:DynamicEvaluation ;
+    ebcov:rodinComponent "ProcessingModel_flags.bum" ;
+    ebcov:rodinElement "evaluate_expr_typed_fail" ;
+    ebcov:refines "evaluate" ;
+    ebcov:guard "phase=exprTyped" ;
+    ebcov:guard "c∈CorePhrase" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "support∈TypingSupport" ;
+    ebcov:guard "support=supported" ;
+    ebcov:guard "compat∈CompatibilityCase" ;
+    ebcov:guard "compat=rulesOff" ;
+    ebcov:action "phase ≔ dynamicFailed" ;
+    ebcov:action "staticTypeError ≔ FALSE" ;
+    ebcov:action "dynamicError ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#DynamicEvaluation; carrier: none; class: Transition; claim: guard strengthening of evaluate. After a successful static analysis, a non-type dynamic error may still be raised. A separate dynamic-type-error carrier is not added. Compatibility rules in effect enable no step."@en .
+xqsem:EventB-evaluate_module_skip_ok a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "query-module" ;
+    ebcov:clauseNumber "jd_is_target_namespace_of_modules" ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqsem:ModuleEvaluation ;
+    ebcov:rodinComponent "ProcessingModel_flags.bum" ;
+    ebcov:rodinElement "evaluate_module_skip_ok" ;
+    ebcov:refines "evaluateModule" ;
+    ebcov:guard "phase=bodyNormalized" ;
+    ebcov:guard "m∈Module" ;
+    ebcov:guard "c∈CorePhrase" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "support∈TypingSupport" ;
+    ebcov:guard "support=unsupported" ;
+    ebcov:guard "compat∈CompatibilityCase" ;
+    ebcov:guard "compat=rulesOff" ;
+    ebcov:action "phase ≔ done" ;
+    ebcov:action "staticTypeError ≔ FALSE" ;
+    ebcov:action "dynamicError ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#ModuleEvaluation; carrier: none; class: Transition; claim: guard strengthening of evaluateModule. When static typing is not supported, module evaluation follows body normalization and may finish. Compatibility rules in effect enable no step."@en .
+xqsem:EventB-evaluate_module_skip_fail a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "query-module" ;
+    ebcov:clauseNumber "jd_is_target_namespace_of_modules" ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqsem:ModuleEvaluation ;
+    ebcov:rodinComponent "ProcessingModel_flags.bum" ;
+    ebcov:rodinElement "evaluate_module_skip_fail" ;
+    ebcov:refines "evaluateModule" ;
+    ebcov:guard "phase=bodyNormalized" ;
+    ebcov:guard "m∈Module" ;
+    ebcov:guard "c∈CorePhrase" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "support∈TypingSupport" ;
+    ebcov:guard "support=unsupported" ;
+    ebcov:guard "compat∈CompatibilityCase" ;
+    ebcov:guard "compat=rulesOff" ;
+    ebcov:action "phase ≔ dynamicFailed" ;
+    ebcov:action "staticTypeError ≔ FALSE" ;
+    ebcov:action "dynamicError ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#ModuleEvaluation; carrier: none; class: Transition; claim: guard strengthening of evaluateModule. When static typing is not supported, module evaluation may raise a dynamic error. Compatibility rules in effect enable no step."@en .
+xqsem:EventB-evaluate_module_typed_ok a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "query-module" ;
+    ebcov:clauseNumber "jd_is_target_namespace_of_modules" ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqsem:ModuleEvaluation ;
+    ebcov:rodinComponent "ProcessingModel_flags.bum" ;
+    ebcov:rodinElement "evaluate_module_typed_ok" ;
+    ebcov:refines "evaluateModule" ;
+    ebcov:guard "phase=bodyTyped" ;
+    ebcov:guard "m∈Module" ;
+    ebcov:guard "c∈CorePhrase" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "support∈TypingSupport" ;
+    ebcov:guard "support=supported" ;
+    ebcov:guard "compat∈CompatibilityCase" ;
+    ebcov:guard "compat=rulesOff" ;
+    ebcov:action "phase ≔ done" ;
+    ebcov:action "staticTypeError ≔ FALSE" ;
+    ebcov:action "dynamicError ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#ModuleEvaluation; carrier: none; class: Transition; claim: guard strengthening of evaluateModule. After the body is typed, module evaluation may finish. Compatibility rules in effect enable no step."@en .
+xqsem:EventB-evaluate_module_typed_fail a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "query-module" ;
+    ebcov:clauseNumber "jd_is_target_namespace_of_modules" ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqsem:ModuleEvaluation ;
+    ebcov:rodinComponent "ProcessingModel_flags.bum" ;
+    ebcov:rodinElement "evaluate_module_typed_fail" ;
+    ebcov:refines "evaluateModule" ;
+    ebcov:guard "phase=bodyTyped" ;
+    ebcov:guard "m∈Module" ;
+    ebcov:guard "c∈CorePhrase" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "support∈TypingSupport" ;
+    ebcov:guard "support=supported" ;
+    ebcov:guard "compat∈CompatibilityCase" ;
+    ebcov:guard "compat=rulesOff" ;
+    ebcov:action "phase ≔ dynamicFailed" ;
+    ebcov:action "staticTypeError ≔ FALSE" ;
+    ebcov:action "dynamicError ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#ModuleEvaluation; carrier: none; class: Transition; claim: guard strengthening of evaluateModule. After the body is typed, module evaluation may raise a dynamic error. Compatibility rules in effect enable no step."@en .
+xqsem:EventB-staticTypeError a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "jd_yields" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqsem:StaticTypeError ;
+    ebcov:rodinComponent "ProcessingModel_flags.bum" ;
+    ebcov:rodinElement "staticTypeError" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#StaticAnalysis; carrier: https://hiltonroscoe.com/ns/gufo/xqsem#StaticTypeError; class: Transition; claim: flag for staticFailed. Clause jd_yields. The flag is this machine's view of a static type error. The situation class stays in the language module and is not split."@en .
+xqsem:EventB-dynamicError a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "jd_yields" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqsem:DynamicError ;
+    ebcov:rodinComponent "ProcessingModel_flags.bum" ;
+    ebcov:rodinElement "dynamicError" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#DynamicEvaluation; carrier: https://hiltonroscoe.com/ns/gufo/xqsem#DynamicError; class: Transition; claim: flag for dynamicFailed. Clause jd_yields. The flag is this machine's view of a dynamic error. It is not a second carrier for a dynamic type error."@en .
+xqsem:EventB-glue-static a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "jd_yields" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqsem:StaticTypeError ;
+    ebcov:rodinComponent "ProcessingModel_flags.bum" ;
+    ebcov:rodinElement "glue_static" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#StaticAnalysis; carrier: https://hiltonroscoe.com/ns/gufo/xqsem#StaticTypeError; class: Transition; claim: phase=staticFailed exactly when the static flag is true. Clause jd_yields. The gluing invariant links the phase to StaticTypeError."@en .
+xqsem:EventB-glue-dynamic a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "jd_yields" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqsem:DynamicError ;
+    ebcov:rodinComponent "ProcessingModel_flags.bum" ;
+    ebcov:rodinElement "glue_dynamic" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#DynamicEvaluation; carrier: https://hiltonroscoe.com/ns/gufo/xqsem#DynamicError; class: Transition; claim: phase=dynamicFailed exactly when the dynamic flag is true. Clause jd_yields. The gluing invariant links the phase to DynamicError."@en .
+xqsem:EventB-typing_static a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "jd_yields" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqsem:StaticTypeError ;
+    ebcov:rodinComponent "ProcessingModel_flags.bum" ;
+    ebcov:rodinElement "typing_static" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqsem#StaticTypeError; class: Transition; claim: flag is boolean. Clause jd_yields. The flag is a boolean machine variable, not a new error class."@en .
+xqsem:EventB-typing_dynamic a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "jd_yields" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqsem:DynamicError ;
+    ebcov:rodinComponent "ProcessingModel_flags.bum" ;
+    ebcov:rodinElement "typing_dynamic" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqsem#DynamicError; class: Transition; claim: flag is boolean. Clause jd_yields. The flag is a boolean machine variable, not a new error class."@en .
+xqsem:EventB-parse a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xquery#. Clause 3-2-1-processing-model. Parsing is left to the XQuery and XPath grammars. Those 21 March 2017 ontologies are not the 14 December 2010 grammars, so they are not imported."@en .
+xqsem:EventB-parse-xpath a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath31#. Clause 3-2-1-processing-model. The surface syntax this phase consumes is specified by XPath 2.0, and the XPath 3.1 ontology is not imported."@en .
+xqsem:EventB-schema-str a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsdstr#. Clause 3-2-1-processing-model. Schema import during static analysis names schema components. The schema-structures ontology is a different edition and is not imported."@en .
+xqsem:EventB-schema-dt a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsddt#. Clause 3-2-1-processing-model. Schema import also names datatypes. The datatype ontology is not imported, and no schema type is a carrier."@en .
+xqsem:EventB-data-model a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xdm#. Clause 3-2-1-processing-model. Building an instance before evaluation yields nodes and atomic values. That data-model ontology is not imported."@en .
+xqsem:EventB-serialization a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/serialization#. Clause 3-2-1-processing-model. Serialization of the result is a different specification. Its ontology is not imported, so this phase has no serialization event."@en .
+xqsem:EventB-technique a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 3-2-1-processing-model. The section does not choose an implementation technique. There is no single after-state for how a processor realizes the phases."@en .
+xqsem:EventB-mutual a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 3-2-1-processing-model. While a prolog is processed, the phases may depend on one another, so their internal order is not a single sequence. Completion of the prolog before the body is the prepare event."@en .
+xqsem:EventB-conflict-1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-processing-model" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqsem:DynamicError ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#DynamicEvaluation; carrier: https://hiltonroscoe.com/ns/gufo/xqsem#DynamicError; class: Conflict; claim: conflict 1. Clause 3-2-1-processing-model. The section says successful static typing prevents a dynamic type error and still allows other dynamic errors. Recording those as two carriers would split DynamicError, which the language module keeps as one class disjoint from StaticTypeError."@en .
+xqsem:EventB-norm-rules a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "processing_dynamic" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqsem:Normalization ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#Normalization; carrier: https://hiltonroscoe.com/ns/gufo/xqsem#CoreExpression; class: Transition; claim: translator-rejection. Clause processing_dynamic. Each mapping rule is an inference with its own premises. The formula fragment accepted here has no turnstile, so the rule is not a guard. The normalize event is only the phase step."@en .
+xqsem:EventB-static-sample a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "jd_map_expr" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqsem:StaticAnalysis ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#StaticAnalysis; carrier: https://hiltonroscoe.com/ns/gufo/xqsem#FormalSequenceType; class: Transition; claim: translator-rejection. Clause jd_map_expr. The sample static-typing inference is a turnstile the formula checker rejects. The analyze event records only the typed and failed outcomes."@en .
+xqsem:EventB-yield-value a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "jd_has_type" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqsem:DynamicEvaluation ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#DynamicEvaluation; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xdm#. Clause jd_has_type. Dynamic evaluation yields a value. No item, node, sequence, or atomic value is in the import closure. The done phase means the step finished, not that a data-model value was stored."@en .
+xqsem:EventB-dynamic-codes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "jd_yields" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#DynamicEvaluation; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xquery#. Clause jd_yields. Dynamic error conditions and codes are specified in the XQuery recommendation, which is not imported. The dynamicError flag does not name those codes."@en .
+xqsem:EventB-dynamic-codes-xpath a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "jd_yields" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#DynamicEvaluation; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath31#. Clause jd_yields. The same error conditions are also specified by XPath, and that ontology is not imported."@en .
+xqsem:EventB-module-value a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "jd_is_target_namespace_of_modules" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqsem:ModuleEvaluation ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#ModuleEvaluation; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xdm#. Clause jd_is_target_namespace_of_modules. The value of the query body is the query result. That value is outside the closure. evaluateModule ends in done or dynamicFailed and does not store the value."@en .
+xqsem:EventB-query-shape a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "query-module" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqsem:QueryModule ;
+    ebcov:rationale "event: none; carrier: none; class: Shape; claim: order https://hiltonroscoe.com/ns/gufo/xqsem#Prolog https://hiltonroscoe.com/ns/gufo/xqsem#CoreExpression. Clause query-module. A main module lists a prolog and a query body together. The shape is not a phase. The processing order is evaluateModule."@en .
+xqsem:EventB-defined a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-1-normative-and-informative-sections" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqsem:ImplementationDefinedAspect ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqsem#ImplementationDefinedAspect; class: Undetermined; claim: unresolved. Clause 1-1-normative-and-informative-sections. An implementation-defined aspect may differ and the section does not choose one after-state."@en .
+xqsem:EventB-dependent a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-1-normative-and-informative-sections" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqsem:ImplementationDependentAspect ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqsem#ImplementationDependentAspect; class: Undetermined; claim: unresolved. Clause 1-1-normative-and-informative-sections. An implementation-dependent aspect need not have a documented single choice."@en .
+xqsem:EventB-dynamic-elsewhere a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-1-normative-and-informative-sections" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#DynamicEvaluation; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xquery#. Clause 1-1-normative-and-informative-sections. Normative dynamic rules of expressions are defined by the XQuery recommendation, which is not imported. The phase enablement in the processing model remains the evaluate event."@en .
+xqsem:EventB-dynamic-elsewhere-xpath a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-1-normative-and-informative-sections" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#DynamicEvaluation; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath31#. Clause 1-1-normative-and-informative-sections. Those dynamic rules are also defined by XPath, and that ontology is not imported."@en .
+xqsem:EventB-extension-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-1-1-static-typing-extensions" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqsem:StaticTypingFeature ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#StaticAnalysis; carrier: https://hiltonroscoe.com/ns/gufo/xqsem#FormalSequenceType; class: Undetermined; claim: unresolved. Clause 6-1-1-static-typing-extensions. A static typing extension must be some more precise subtype, and the section does not choose which type. The optional static phase is the support guard of clause 3-2-1-processing-model."@en .
+xqsem:EventB-atomization-value a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-4-2-atomization" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqsem:Atomization ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#Atomization; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xdm#. Clause 3-4-2-atomization. Atomization replaces items by atomic values. Those classes are outside the closure, so there is no atomization machine."@en .
+xqsem:EventB-atomization-fn a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-4-2-atomization" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqsem:Atomization ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#Atomization; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath-functions#. Clause 3-4-2-atomization. The step is the fn:data function. The functions ontology is not imported."@en .
+xqsem:EventB-together-rule a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-5-putting-it-together" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqsem:StaticAnalysis ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqsem#StaticAnalysis; carrier: https://hiltonroscoe.com/ns/gufo/xqsem#FormalSequenceType; class: Transition; claim: translator-rejection. Clause 2-1-5-putting-it-together. The worked static-typing derivation is a turnstile the formula checker rejects. Success or a static type error is the analyze event."@en .
+xqsem:EventB-together-env a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-5-putting-it-together" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqsem:StaticEnvironment ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqsem#StaticEnvironment; class: Undetermined; claim: unresolved. Clause 2-1-5-putting-it-together. Some derivations change the static environment, and the section does not name one resulting environment."@en .
