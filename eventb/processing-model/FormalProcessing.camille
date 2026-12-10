@@ -1,0 +1,33 @@
+context FormalProcessing /* Shallow carriers for the 14 December 2010 processing model. SurfacePhrase, CorePhrase, Module, Prolog, and Processor name classes in the language module. Phase, TypingSupport, and CompatibilityCase are machine state. They are not gUFO classes and they are not copies of an OWL enumeration. No subclass axiom is copied. */
+
+sets
+  SurfacePhrase /* Individuals of xqsem:SurfaceExpression. */
+  CorePhrase /* Individuals of xqsem:CoreExpression. */
+  Module /* Individuals of xqsem:QueryModule. */
+  Prolog /* Individuals of xqsem:Prolog. */
+  Processor /* Individuals of xqsem:FormalSemanticsProcessor. */
+  Phase /* Processing phase. Not an OWL class. */
+  TypingSupport /* Whether static type analysis is attempted. Not a copy of xqsem:StaticTypingFeature. */
+  CompatibilityCase /* Whether XPath 1.0 compatibility rules are in effect. Not a copy of xqsem:CompatibilityMode. */
+
+constants
+  idle
+  prologReady
+  exprNormalized
+  bodyNormalized
+  exprTyped
+  bodyTyped
+  staticFailed
+  done
+  dynamicFailed
+  supported
+  unsupported
+  rulesOff
+  rulesOn
+
+axioms
+  @phases partition(Phase,{idle},{prologReady},{exprNormalized},{bodyNormalized},{exprTyped},{bodyTyped},{staticFailed},{done},{dynamicFailed}) /* The nine phases are distinct and exhaust Phase. */
+  @typing_support partition(TypingSupport,{supported},{unsupported}) /* supported attempts static type analysis. unsupported skips it. */
+  @compatibility_cases partition(CompatibilityCase,{rulesOff},{rulesOn}) /* Judgments of this recommendation are enabled only for rulesOff. */
+
+end

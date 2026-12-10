@@ -1,0 +1,284 @@
+machine ProcessingModel_flags /* Refines ProcessingModel. Splits each nondeterministic phase step. Static type analysis runs only when support is supported. Compatibility rules off is required for every step. A static type error disables later evaluation. Flags record xqsem:StaticTypeError and xqsem:DynamicError without splitting either class. */
+
+refines ProcessingModel
+
+sees FormalProcessing
+
+variables
+  phase /* Retained from ProcessingModel. */
+  staticTypeError /* TRUE exactly in staticFailed. */
+  dynamicError /* TRUE exactly in dynamicFailed. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_static staticTypeError∈BOOL
+  @typing_dynamic dynamicError∈BOOL
+  @glue_static phase=staticFailed⇔staticTypeError=TRUE /* Static type error flag. */
+  @glue_dynamic phase=dynamicFailed⇔dynamicError=TRUE /* Dynamic error flag. One carrier, not a second type-error class. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  @init_static staticTypeError ≔ FALSE
+  @init_dynamic dynamicError ≔ FALSE
+  end
+
+  event prepare_rules
+  refines prepare
+  any m g p compat
+  where
+  @grd_phase phase=idle
+  @grd_m m∈Module
+  @grd_g g∈Prolog
+  @grd_p p∈Processor
+  @grd_compat_ty compat∈CompatibilityCase
+  @grd_compat compat=rulesOff
+  then
+  @act_phase phase ≔ prologReady
+  @act_static staticTypeError ≔ FALSE
+  @act_dynamic dynamicError ≔ FALSE
+  end
+
+  event normalize_expr
+  refines normalize
+  any s c p compat
+  where
+  @grd_phase phase=idle
+  @grd_s s∈SurfacePhrase
+  @grd_c c∈CorePhrase
+  @grd_p p∈Processor
+  @grd_compat_ty compat∈CompatibilityCase
+  @grd_compat compat=rulesOff
+  then
+  @act_phase phase ≔ exprNormalized
+  @act_static staticTypeError ≔ FALSE
+  @act_dynamic dynamicError ≔ FALSE
+  end
+
+  event normalize_body
+  refines normalize
+  any s c p m compat
+  where
+  @grd_phase phase=prologReady
+  @grd_s s∈SurfacePhrase
+  @grd_c c∈CorePhrase
+  @grd_p p∈Processor
+  @grd_m m∈Module
+  @grd_compat_ty compat∈CompatibilityCase
+  @grd_compat compat=rulesOff
+  then
+  @act_phase phase ≔ bodyNormalized
+  @act_static staticTypeError ≔ FALSE
+  @act_dynamic dynamicError ≔ FALSE
+  end
+
+  event analyze_expr_ok
+  refines analyze
+  any c p support compat
+  where
+  @grd_phase phase=exprNormalized
+  @grd_c c∈CorePhrase
+  @grd_p p∈Processor
+  @grd_support_ty support∈TypingSupport
+  @grd_support support=supported
+  @grd_compat_ty compat∈CompatibilityCase
+  @grd_compat compat=rulesOff
+  then
+  @act_phase phase ≔ exprTyped
+  @act_static staticTypeError ≔ FALSE
+  @act_dynamic dynamicError ≔ FALSE
+  end
+
+  event analyze_expr_fail
+  refines analyze
+  any c p support compat
+  where
+  @grd_phase phase=exprNormalized
+  @grd_c c∈CorePhrase
+  @grd_p p∈Processor
+  @grd_support_ty support∈TypingSupport
+  @grd_support support=supported
+  @grd_compat_ty compat∈CompatibilityCase
+  @grd_compat compat=rulesOff
+  then
+  @act_phase phase ≔ staticFailed
+  @act_static staticTypeError ≔ TRUE
+  @act_dynamic dynamicError ≔ FALSE
+  end
+
+  event analyze_body_ok
+  refines analyze
+  any c p support compat
+  where
+  @grd_phase phase=bodyNormalized
+  @grd_c c∈CorePhrase
+  @grd_p p∈Processor
+  @grd_support_ty support∈TypingSupport
+  @grd_support support=supported
+  @grd_compat_ty compat∈CompatibilityCase
+  @grd_compat compat=rulesOff
+  then
+  @act_phase phase ≔ bodyTyped
+  @act_static staticTypeError ≔ FALSE
+  @act_dynamic dynamicError ≔ FALSE
+  end
+
+  event analyze_body_fail
+  refines analyze
+  any c p support compat
+  where
+  @grd_phase phase=bodyNormalized
+  @grd_c c∈CorePhrase
+  @grd_p p∈Processor
+  @grd_support_ty support∈TypingSupport
+  @grd_support support=supported
+  @grd_compat_ty compat∈CompatibilityCase
+  @grd_compat compat=rulesOff
+  then
+  @act_phase phase ≔ staticFailed
+  @act_static staticTypeError ≔ TRUE
+  @act_dynamic dynamicError ≔ FALSE
+  end
+
+  event evaluate_expr_skip_ok
+  refines evaluate
+  any c p support compat
+  where
+  @grd_phase phase=exprNormalized
+  @grd_c c∈CorePhrase
+  @grd_p p∈Processor
+  @grd_support_ty support∈TypingSupport
+  @grd_support support=unsupported
+  @grd_compat_ty compat∈CompatibilityCase
+  @grd_compat compat=rulesOff
+  then
+  @act_phase phase ≔ done
+  @act_static staticTypeError ≔ FALSE
+  @act_dynamic dynamicError ≔ FALSE
+  end
+
+  event evaluate_expr_skip_fail
+  refines evaluate
+  any c p support compat
+  where
+  @grd_phase phase=exprNormalized
+  @grd_c c∈CorePhrase
+  @grd_p p∈Processor
+  @grd_support_ty support∈TypingSupport
+  @grd_support support=unsupported
+  @grd_compat_ty compat∈CompatibilityCase
+  @grd_compat compat=rulesOff
+  then
+  @act_phase phase ≔ dynamicFailed
+  @act_static staticTypeError ≔ FALSE
+  @act_dynamic dynamicError ≔ TRUE
+  end
+
+  event evaluate_expr_typed_ok
+  refines evaluate
+  any c p support compat
+  where
+  @grd_phase phase=exprTyped
+  @grd_c c∈CorePhrase
+  @grd_p p∈Processor
+  @grd_support_ty support∈TypingSupport
+  @grd_support support=supported
+  @grd_compat_ty compat∈CompatibilityCase
+  @grd_compat compat=rulesOff
+  then
+  @act_phase phase ≔ done
+  @act_static staticTypeError ≔ FALSE
+  @act_dynamic dynamicError ≔ FALSE
+  end
+
+  event evaluate_expr_typed_fail
+  refines evaluate
+  any c p support compat
+  where
+  @grd_phase phase=exprTyped
+  @grd_c c∈CorePhrase
+  @grd_p p∈Processor
+  @grd_support_ty support∈TypingSupport
+  @grd_support support=supported
+  @grd_compat_ty compat∈CompatibilityCase
+  @grd_compat compat=rulesOff
+  then
+  @act_phase phase ≔ dynamicFailed
+  @act_static staticTypeError ≔ FALSE
+  @act_dynamic dynamicError ≔ TRUE
+  end
+
+  event evaluate_module_skip_ok
+  refines evaluateModule
+  any m c p support compat
+  where
+  @grd_phase phase=bodyNormalized
+  @grd_m m∈Module
+  @grd_c c∈CorePhrase
+  @grd_p p∈Processor
+  @grd_support_ty support∈TypingSupport
+  @grd_support support=unsupported
+  @grd_compat_ty compat∈CompatibilityCase
+  @grd_compat compat=rulesOff
+  then
+  @act_phase phase ≔ done
+  @act_static staticTypeError ≔ FALSE
+  @act_dynamic dynamicError ≔ FALSE
+  end
+
+  event evaluate_module_skip_fail
+  refines evaluateModule
+  any m c p support compat
+  where
+  @grd_phase phase=bodyNormalized
+  @grd_m m∈Module
+  @grd_c c∈CorePhrase
+  @grd_p p∈Processor
+  @grd_support_ty support∈TypingSupport
+  @grd_support support=unsupported
+  @grd_compat_ty compat∈CompatibilityCase
+  @grd_compat compat=rulesOff
+  then
+  @act_phase phase ≔ dynamicFailed
+  @act_static staticTypeError ≔ FALSE
+  @act_dynamic dynamicError ≔ TRUE
+  end
+
+  event evaluate_module_typed_ok
+  refines evaluateModule
+  any m c p support compat
+  where
+  @grd_phase phase=bodyTyped
+  @grd_m m∈Module
+  @grd_c c∈CorePhrase
+  @grd_p p∈Processor
+  @grd_support_ty support∈TypingSupport
+  @grd_support support=supported
+  @grd_compat_ty compat∈CompatibilityCase
+  @grd_compat compat=rulesOff
+  then
+  @act_phase phase ≔ done
+  @act_static staticTypeError ≔ FALSE
+  @act_dynamic dynamicError ≔ FALSE
+  end
+
+  event evaluate_module_typed_fail
+  refines evaluateModule
+  any m c p support compat
+  where
+  @grd_phase phase=bodyTyped
+  @grd_m m∈Module
+  @grd_c c∈CorePhrase
+  @grd_p p∈Processor
+  @grd_support_ty support∈TypingSupport
+  @grd_support support=supported
+  @grd_compat_ty compat∈CompatibilityCase
+  @grd_compat compat=rulesOff
+  then
+  @act_phase phase ≔ dynamicFailed
+  @act_static staticTypeError ≔ FALSE
+  @act_dynamic dynamicError ≔ TRUE
+  end
+
+end
