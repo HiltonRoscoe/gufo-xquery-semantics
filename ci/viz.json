@@ -1,0 +1,8 @@
+{
+  "title": "gufo-xquery-semantics",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "alignment": "alignment.ttl",
+    "language": "language.ttl"
+  }
+}
